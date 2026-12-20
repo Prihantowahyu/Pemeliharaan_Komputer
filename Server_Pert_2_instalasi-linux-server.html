@@ -57,6 +57,21 @@
   .btn{font-family:var(--fm);font-size:12px;font-weight:700;padding:8px 16px;border-radius:var(--r1);text-decoration:none;transition:.2s;display:inline-flex;align-items:center;gap:8px}
   .btn.pr{background:var(--cyan);color:#030712;box-shadow:0 0 16px rgba(0,240,255,.3)}
   .btn.se{background:rgba(13,27,54,.85);border:1px solid var(--border);color:var(--t2)}
+
+  /* ===== VIDEO PEMBELAJARAN ===== */
+  .video-intro{color:var(--t2);font-size:13.5px;margin-bottom:16px}
+  .video-card{position:relative;border-radius:var(--r2);padding:10px;background:linear-gradient(135deg,rgba(0,240,255,.35),rgba(16,185,129,.25) 50%,rgba(139,92,246,.35));box-shadow:0 0 28px rgba(0,240,255,.12)}
+  .video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .video-tag{font-family:var(--fm);font-size:11px;color:var(--t3);display:flex;align-items:center;gap:8px}
+  .video-tag .live{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+  .btn.yt{background:rgba(239,68,68,.15);border:1px solid var(--red);color:#fecaca}
+  .btn.yt:hover{background:var(--red);color:#fff}
+  .watch-task{margin-top:16px;padding:14px 16px;border-radius:var(--r1);background:rgba(139,92,246,.08);border-left:3px solid var(--vi)}
+  .watch-task h5{font-family:var(--fh);font-size:14px;font-weight:700;color:var(--t1);margin-bottom:8px}
+  .watch-task ul{padding-left:20px}
+  .watch-task li{font-size:13.5px;color:var(--t2);margin-bottom:5px}
 </style>
 <link rel="stylesheet" href="theme.css?v=28">
 </head>
@@ -81,7 +96,7 @@
   <div class="meta-g">
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
-    <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
+    <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Video + Praktik</div></div>
     <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
@@ -148,14 +163,49 @@ ls -la</pre></div>
     </div>
   </section>
 
+  <!-- ===== SECTION VIDEO PEMBELAJARAN ===== -->
+  <section class="sc" id="video">
+    <h2 class="st"><span class="sn">2</span> 🎬 Video Pembelajaran: Instalasi Ubuntu Server</h2>
+    <p class="video-intro">Tonton video berikut sebagai pendamping materi. Lihat langsung bagaimana proses instalasi berjalan, lalu cocokkan dengan urutan langkah di atas.</p>
+
+    <div class="video-card">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/Ysj-6Tyx_OY?rel=0&modestbranding=1"
+          title="Video Pembelajaran Instalasi Ubuntu Server"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="video-bar">
+      <div class="video-tag"><span class="live"></span>VIDEO PENDAMPING · PERTEMUAN 2</div>
+      <a href="https://youtu.be/Ysj-6Tyx_OY" target="_blank" rel="noopener" class="btn yt">▶ Buka di YouTube</a>
+    </div>
+
+    <div class="watch-task">
+      <h5>📝 Tugas Menonton</h5>
+      <ul>
+        <li>Perhatikan urutan langkah instalasi dari awal booting sampai login pertama.</li>
+        <li>Catat bagian pengaturan jaringan dan pemilihan partisi disk.</li>
+        <li>Perhatikan kapan opsi <strong>OpenSSH Server</strong> dicentang.</li>
+        <li>Bandingkan dengan langkah di Materi 1, lalu diskusikan perbedaannya bersama guru.</li>
+      </ul>
+    </div>
+
+    <div class="tip-box info"><strong>💡 Tips:</strong> Tap ikon layar penuh pada video dan putar HP ke mode landscape agar tampilan terminal lebih jelas terbaca.</div>
+  </section>
+
   <section class="sc">
-    <h2 class="st"><span class="sn">2</span> Lab Praktik Langsung di HP (Simulator Interaktif)</h2>
+    <h2 class="st"><span class="sn">3</span> Lab Praktik Langsung di HP (Simulator Interaktif)</h2>
     <p style="color:var(--t2);font-size:13.5px;margin-bottom:10px">Tidak punya PC atau belum install aplikasi? Tenang! Kamu bisa langsung praktik perintah server di simulator bawah ini lewat layar HP-mu. Tap tombol perintah cepat atau ketik manual untuk menyelesaikan semua misi.</p>
     <div id="hpLabContainer"></div>
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <h2 class="st"><span class="sn">4</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
     <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
     <div id="essayLabContainer"></div>
   </section>
