@@ -99,7 +99,8 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Saat ujian sekolah, 300 HP siswa membuka web ujian di detik yang sama. Jika hanya ada 1 server (1 kasir), antrean macet dan web menjadi lambat/down. <strong>Load Balancer</strong> (seperti <code>Nginx</code>) bertindak seperti satpam pengarah antrean yang membagi pengunjung secara adil ke Server 1 dan Server 2.</p>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +113,17 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="cb"><pre>upstream web_ujian {
+    server 192.168.10.11;  # Server Cadangan 1
+    server 192.168.10.12;  # Server Cadangan 2
+}
+server {
+    listen 80;
+    location / {
+        proxy_pass http://web_ujian;
+    }
+}</pre></div>
       </div>
     </div>
   </section>

@@ -99,7 +99,16 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Sebelum menginstal OS Server, teknisi TKJ wajib memastikan perangkat keras dan lunak sudah sesuai agar server berjalan lancar.</p>
+        <table class="tc">
+          <tr><th>Kebutuhan</th><th>Minimal Praktik Sekolah (Ubuntu Server 22.04)</th><th>Keterangan</th></tr>
+          <tr><td><strong>Prosesor (CPU)</strong></td><td>2 Core (64-bit / x86_64)</td><td>Cukup pakai PC lab lama atau laptop bekas yang masih layak.</td></tr>
+          <tr><td><strong>Memori (RAM)</strong></td><td>Minimal 2 GB (Disarankan 4 GB)</td><td>Karena tanpa tampilan grafis (CLI), 2 GB sudah sangat ringan.</td></tr>
+          <tr><td><strong>Penyimpanan</strong></td><td>Minimal 20 GB (HDD / SSD)</td><td>Untuk sistem OS, paket layanan, dan file latihan siswa.</td></tr>
+          <tr><td><strong>Jaringan (NIC)</strong></td><td>1 Port LAN RJ45 / WiFi</td><td>Untuk menghubungkan server ke switch/router dan HP siswa.</td></tr>
+          <tr><td><strong>Software</strong></td><td>File ISO Ubuntu Server + Rufus / Ventoy</td><td>Untuk membuat flashdisk bootable instalasi.</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +121,12 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="step-row"><span class="step-num">1</span><div style="color:var(--t2);font-size:14px"><strong>Booting &amp; Pilih Bahasa:</strong> Masuk BIOS, arahkan boot ke Flashdisk, lalu pilih bahasa <em>English</em> dan layout keyboard <em>US</em>.</div></div>
+        <div class="step-row"><span class="step-num">2</span><div style="color:var(--t2);font-size:14px"><strong>Atur Jaringan (IP Statis):</strong> Server sebaiknya memakai IP Statis (misal <code>192.168.10.1/24</code>) agar alamatnya tidak berubah-ubah saat diakses HP/Client.</div></div>
+        <div class="step-row"><span class="step-num">3</span><div style="color:var(--t2);font-size:14px"><strong>Partisi Disk Sederhana:</strong> Pilih <em>Use an entire disk</em> agar sistem membagi partisi otomatis dengan aman bagi pemula.</div></div>
+        <div class="step-row"><span class="step-num">4</span><div style="color:var(--t2);font-size:14px"><strong>Buat Akun &amp; Password:</strong> Isi nama server (misal <code>server-smk</code>), username (misal <code>admin</code>), dan password yang kuat.</div></div>
+        <div class="step-row"><span class="step-num">5</span><div style="color:var(--t2);font-size:14px"><strong>Centang OpenSSH Server:</strong> Wajib dicentang agar server bisa diremote dari HP siswa lewat WiFi menggunakan JuiceSSH/Termux!</div></div>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +138,13 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="cb"><pre>hostname
+ip a
+sudo apt update
+ls -la</pre></div>
+        <div class="tip-box ok"><strong>📱 Praktik di HP:</strong> Jalankan perintah di atas pada Simulator Terminal di bawah, atau coba langsung di aplikasi <strong>Termux</strong> HP-mu (untuk cek IP dan daftar file).</div>
       </div>
     </div>
   </section>

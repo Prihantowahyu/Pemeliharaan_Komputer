@@ -99,7 +99,13 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Setiap hari siswa memakai Gmail. Di balik layar, pengiriman email membutuhkan 2 tugas berbeda:</p>
+        <table class="tc">
+          <tr><th>Protokol</th><th>Port</th><th>Tugas Sederhana</th><th>Software di Linux</th></tr>
+          <tr><td><strong>SMTP</strong></td><td>25</td><td><strong>Mengantar/Mengirim</strong> surat dari pengirim ke server tujuan (kurir).</td><td><code>Postfix</code></td></tr>
+          <tr><td><strong>IMAP / POP3</strong></td><td>143 / 110</td><td><strong>Mengambil/Membaca</strong> surat dari kotak masuk (kotak pos).</td><td><code>Dovecot</code></td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +118,11 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <ul class="materi">
+          <li><strong>IMAP:</strong> Email tetap tersimpan di server, jadi kalau kamu buka di HP dan di laptop, isinya selalu sama (sinkron). Ini yang dipakai HP modern.</li>
+          <li><strong>POP3:</strong> Email diunduh ke 1 perangkat saja lalu biasanya dihapus dari server.</li>
+        </ul>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +134,11 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="cb"><pre>sudo apt install postfix -y
+sudo systemctl status postfix
+echo "Tes tugas server" | mail -s "Laporan" guru@smk.local</pre></div>
       </div>
     </div>
   </section>

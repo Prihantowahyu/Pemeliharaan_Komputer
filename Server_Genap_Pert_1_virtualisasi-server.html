@@ -99,7 +99,14 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Daripada membeli 3 komputer fisik untuk Web Server, File Server, dan DNS Server, kita bisa membeli <strong>1 PC Server yang cukup kuat</strong> lalu membaginya menjadi 3 <strong>Mesin Virtual (VM)</strong> menggunakan software <em>VirtualBox</em> atau <em>Proxmox</em>. Ibarat 1 rumah besar yang disekat menjadi beberapa kamar kos mandiri.</p>
+        <table class="tc">
+          <tr><th>Istilah</th><th>Arti Sederhana</th></tr>
+          <tr><td><strong>Host</strong></td><td>Komputer fisik asli yang menampung semua mesin virtual.</td></tr>
+          <tr><td><strong>Guest (VM)</strong></td><td>Server virtual di dalamnya (punya OS, IP, dan penyimpanan sendiri).</td></tr>
+          <tr><td><strong>Hypervisor</strong></td><td>Software pembagi resource CPU &amp; RAM (contoh: VirtualBox, VMware, Proxmox).</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +119,12 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Di lingkungan sekolah, printer sering dipasang di 1 server (fisik atau VM) lalu dibagikan lewat <strong>CUPS</strong> pada port <code>631</code> agar komputer lab dan HP Android bisa mencetak langsung lewat WiFi.</p>
+        <div class="cb"><pre>sudo apt install cups -y
+sudo usermod -aG lpadmin siswa
+sudo cupsctl --remote-any
+sudo systemctl restart cups</pre></div>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +136,11 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="cb"><pre>lpstat -p -d
+lpq
+lscpu | grep Virtualization</pre></div>
       </div>
     </div>
   </section>

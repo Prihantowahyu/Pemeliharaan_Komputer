@@ -99,7 +99,14 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Kepala Lab TKJ meminta kamu menyiapkan 1 Ubuntu Server dengan IP <code>192.168.10.1</code> yang memiliki 4 layanan aktif sekaligus:</p>
+        <ol class="materi">
+          <li><strong>Web Server (Apache2)</strong> → Menampilkan portal kelas di port <code>80</code>.</li>
+          <li><strong>File Server (Samba)</strong> → Berbagi folder <code>/srv/sharing_tkj</code> agar bisa dibuka dari HP siswa.</li>
+          <li><strong>Print Server (CUPS)</strong> → Membagikan 1 printer lab di port <code>631</code>.</li>
+          <li><strong>Firewall (UFW)</strong> → Hanya membuka port <code>22</code>, <code>80</code>, <code>445</code> (Samba), dan <code>631</code>.</li>
+        </ol>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +119,10 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="cb"><pre>sudo systemctl status apache2 smbd cups
+sudo ufw status
+curl http://192.168.10.1</pre></div>
       </div>
     </div>
   </section>

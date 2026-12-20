@@ -99,7 +99,12 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <table class="tc">
+          <tr><th>Layanan</th><th>Cocok Untuk Perangkat Apa?</th><th>Contoh Penggunaan</th></tr>
+          <tr><td><strong>Samba (SMB)</strong></td><td>Windows, <strong>HP Android</strong>, macOS, dan Linux</td><td>Berbagi folder tugas agar bisa dibuka langsung dari File Manager HP &amp; PC Windows.</td></tr>
+          <tr><td><strong>NFS</strong></td><td>Khusus sesama Linux / Server Linux</td><td>Berbagi folder antar dua server Ubuntu di ruang lab.</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +117,26 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <h4 class="sub">A. Konfigurasi Samba (<code>/etc/samba/smb.conf</code>)</h4>
+        <div class="cb"><pre>sudo apt install samba -y
+sudo mkdir -p /srv/sharing_tkj
+sudo chmod 777 /srv/sharing_tkj
+
+# Tambahkan di bagian paling bawah /etc/samba/smb.conf:
+[MateriTKJ]
+   path = /srv/sharing_tkj
+   browsable = yes
+   writable = yes
+   guest ok = yes</pre></div>
+        <h4 class="sub">B. Konfigurasi NFS (<code>/etc/exports</code>)</h4>
+        <div class="cb"><pre>sudo apt install nfs-kernel-server -y
+# Tambahkan di /etc/exports:
+/srv/sharing_tkj 192.168.10.0/24(rw,sync,no_subtree_check)</pre></div>
+        <div class="hp-guide-box">
+          <h5>📱 Buka Folder Samba Langsung dari HP Android!</h5>
+          <p style="color:var(--t2);font-size:13.5px">Buka aplikasi File Manager (seperti <strong>CX File Explorer</strong> atau <strong>Files</strong>) di HP → pilih <strong>Jaringan / SMB</strong> → masukkan IP Server <code>192.168.10.1</code> → folder <code>MateriTKJ</code> langsung muncul di layar HP!</p>
+        </div>
       </div>
     </div>
     <div class="fase-box f3">
@@ -125,7 +149,12 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Agar 1 printer yang terpasang di server bisa dipakai mencetak oleh banyak komputer dan HP di jaringan, kita menggunakan layanan <strong>CUPS (Common Unix Printing System)</strong> pada port <strong>631</strong>.</p>
+        <div class="cb"><pre>sudo apt install cups -y
+sudo cupsctl --remote-any
+sudo systemctl restart cups</pre></div>
+        <p style="color:var(--t2);font-size:13.5px">Setelah itu, guru atau siswa cukup membuka browser Chrome di HP ke alamat <code>http://192.168.10.1:631</code> untuk menambah printer dan memantau antrean cetak!</p>
       </div>
     </div>
   </section>

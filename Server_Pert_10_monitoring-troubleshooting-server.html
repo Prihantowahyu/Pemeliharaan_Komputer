@@ -99,7 +99,14 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <table class="tc">
+          <tr><th>Perintah</th><th>Apa yang Dicek?</th><th>Kapan Dipakai?</th></tr>
+          <tr><td><code>top</code> / <code>htop</code></td><td>Beban CPU &amp; RAM secara langsung (live).</td><td>Saat server terasa lambat atau macet.</td></tr>
+          <tr><td><code>free -h</code></td><td>Sisa kapasitas memori RAM.</td><td>Saat aplikasi sering tertutup sendiri (hang).</td></tr>
+          <tr><td><code>df -h</code></td><td>Sisa ruang penyimpanan Hard Disk / SSD.</td><td>Saat gagal simpan file atau database error.</td></tr>
+          <tr><td><code>systemctl status ...</code></td><td>Apakah layanan (apache2, smbd, cups) aktif atau mati.</td><td>Saat web/file sharing tidak bisa dibuka dari HP.</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +119,10 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="step-row"><span class="step-num">1</span><div style="color:var(--t2);font-size:14px"><strong>Cek Jaringan Dulu:</strong> Pastikan HP terhubung ke WiFi yang benar dan bisa <code>ping 192.168.10.1</code>.</div></div>
+        <div class="step-row"><span class="step-num">2</span><div style="color:var(--t2);font-size:14px"><strong>Cek Status Layanan:</strong> Jalankan <code>sudo systemctl status nama_layanan</code>. Jika statusnya <em>inactive/failed</em>, jalankan <code>sudo systemctl restart nama_layanan</code>.</div></div>
+        <div class="step-row"><span class="step-num">3</span><div style="color:var(--t2);font-size:14px"><strong>Baca Catatan Error (Log):</strong> Jalankan <code>sudo journalctl -xe -n 20</code> untuk melihat baris pesan kesalahan terakhir.</div></div>
       </div>
     </div>
   </section>

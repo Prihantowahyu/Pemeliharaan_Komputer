@@ -99,7 +99,15 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Bayangkan sebuah <strong>warung makan</strong>: pelanggan yang memesan makanan disebut <strong>Client</strong> (HP atau laptop kita), sedangkan dapur yang melayani pesanan banyak orang sekaligus disebut <strong>Server</strong>.</p>
+        <div class="tip-box info"><strong>💡 Inti Sederhana:</strong> Server adalah komputer (atau perangkat) yang tugasnya <strong>melayani permintaan data</strong> dari banyak perangkat lain secara bersamaan, dan biasanya menyala terus 24 jam.</div>
+        <table class="tc">
+          <tr><th>Perbandingan</th><th>PC / HP Biasa (Client)</th><th>Komputer Server</th></tr>
+          <tr><td><strong>Tugas Utama</strong></td><td>Dipakai 1 orang untuk mengetik, browsing, atau belajar.</td><td>Melayani banyak pengguna sekaligus lewat jaringan.</td></tr>
+          <tr><td><strong>Jam Nyala</strong></td><td>Dipakai seperlunya lalu dimatikan.</td><td>Menyala terus-menerus (24 jam) agar layanan selalu siap.</td></tr>
+          <tr><td><strong>Tampilan</strong></td><td>Pakai layar grafis (Windows / Android).</td><td>Umumnya teks hitam-putih (CLI) agar ringan dan cepat.</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +120,14 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <table class="tc">
+          <tr><th>Jenis Server</th><th>Fungsi Utama</th><th>Contoh Nyata di Sekolah</th></tr>
+          <tr><td><strong>1. File Server</strong></td><td>Menyimpan dan berbagi file/dokumen agar bisa diakses bersama lewat jaringan.</td><td>Folder bersama untuk mengumpulkan tugas atau berbagi modul PDF.</td></tr>
+          <tr><td><strong>2. Print Server</strong></td><td>Mengatur agar <strong>1 printer</strong> bisa dipakai mencetak oleh banyak komputer/HP bersama-sama.</td><td>1 printer di ruang guru dipakai mencetak oleh 10 komputer sekaligus.</td></tr>
+          <tr><td><strong>3. Web Server</strong></td><td>Menyajikan halaman website (HTML/PHP) agar bisa dibuka lewat browser (Chrome).</td><td>Website portal sekolah, e-learning, atau CBT ujian online.</td></tr>
+          <tr><td><strong>4. DHCP &amp; DNS Server</strong></td><td>DHCP memberi IP otomatis; DNS mengubah alamat IP menjadi nama domain.</td><td>HP otomatis dapat WiFi sekolah &amp; bisa buka <code>ujian.smk.local</code>.</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +139,17 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="hp-guide-box">
+          <h5>📱 Praktik Tanpa PC Lab (Pakai Aplikasi Termux di HP Android)</h5>
+          <p style="color:var(--t2);font-size:13.5px">HP Android sebenarnya memakai sistem Linux! Kamu bisa mengecek spesifikasi CPU, RAM, dan penyimpanan HP-mu layaknya mengecek spesifikasi server sungguhan.</p>
+        </div>
+        <div class="cb"><pre>uname -a
+nproc
+free -h
+df -h</pre></div>
+        <p style="color:var(--t2);font-size:13px">Penjelasan: <code>uname -a</code> melihat info sistem, <code>nproc</code> melihat jumlah core CPU, <code>free -h</code> melihat kapasitas RAM, dan <code>df -h</code> melihat sisa penyimpanan.</p>
       </div>
     </div>
   </section>

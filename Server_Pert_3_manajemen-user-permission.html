@@ -99,7 +99,16 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Di server, akun tertinggi disebut <code>root</code> (pemilik penuh). Untuk keamanan, siswa atau staf tidak boleh memakai <code>root</code> setiap saat. Masing-masing diberi akun sendiri (misal <code>siswa01</code>, <code>guru</code>) dan hanya memakai <code>sudo</code> jika butuh izin admin.</p>
+        <div class="cb"><pre># Membuat user baru
+sudo adduser siswa01
+
+# Membuat grup kelas
+sudo groupadd tkj
+
+# Memasukkan siswa01 ke grup tkj
+sudo usermod -aG tkj siswa01</pre></div>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +121,16 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <table class="tc">
+          <tr><th>Huruf</th><th>Angka</th><th>Arti pada File / Folder</th></tr>
+          <tr><td><code>r</code> (Read)</td><td><strong>4</strong></td><td>Boleh membaca isi file atau melihat daftar file di folder.</td></tr>
+          <tr><td><code>w</code> (Write)</td><td><strong>2</strong></td><td>Boleh mengedit, menambah, atau menghapus file.</td></tr>
+          <tr><td><code>x</code> (Execute)</td><td><strong>1</strong></td><td>Boleh menjalankan program atau masuk ke dalam folder.</td></tr>
+        </table>
+        <div class="tip-box info"><strong>Contoh Kode Angka Populer:</strong><br>
+        • <code>chmod 755 folder_web</code> → Pemilik bebas edit (7 = 4+2+1), orang lain hanya boleh baca &amp; masuk (5 = 4+1).<br>
+        • <code>chmod 700 rahasia.txt</code> → Hanya pemilik yang boleh buka, orang lain ditolak total!</div>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +142,13 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="cb"><pre>mkdir folder_tugas
+touch folder_tugas/nilai.txt
+chmod 750 folder_tugas
+ls -l</pre></div>
+        <p style="color:var(--t2);font-size:13.5px">Perintah di atas bisa langsung kamu coba di aplikasi <strong>Termux</strong> HP Android maupun di Simulator Terminal di bawah.</p>
       </div>
     </div>
   </section>

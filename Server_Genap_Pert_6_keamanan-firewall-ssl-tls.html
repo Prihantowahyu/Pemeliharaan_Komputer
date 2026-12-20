@@ -99,7 +99,14 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Setiap layanan server punya nomor pintu (port): SSH = 22, Web = 80, HTTPS = 443. Tanpa Firewall, semua pintu terbuka bebas. Dengan <strong>UFW</strong>, kita menutup semua pintu secara default lalu hanya membuka pintu yang memang dibutuhkan.</p>
+        <div class="cb"><pre>sudo ufw allow 22/tcp     # Buka pintu SSH (wajib agar remote HP tidak putus!)
+sudo ufw allow 80/tcp     # Buka pintu Web HTTP
+sudo ufw allow 443/tcp    # Buka pintu Web Aman HTTPS
+sudo ufw enable           # Aktifkan Firewall
+sudo ufw status           # Lihat daftar izin</pre></div>
+        <div class="tip-box warn"><strong>⚠️ Tips Penting Anak SMK:</strong> Selalu jalankan <code>sudo ufw allow 22</code> <strong>sebelum</strong> <code>sudo ufw enable</code> agar koneksi SSH dari HP-mu tidak ikut terblokir!</div>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +119,8 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Saat membuka web dengan <code>http://</code>, password yang diketik di HP dikirim dalam bentuk teks biasa. Dengan <strong>HTTPS (SSL/TLS)</strong>, data diacak (dienkripsi) sehingga aman meskipun ada penyadap di jaringan WiFi publik.</p>
       </div>
     </div>
   </section>

@@ -99,7 +99,8 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Di dunia kerja, server biasanya disimpan di ruang AC yang terkunci tanpa monitor dan keyboard. Teknisi mengelolanya dari jarak jauh menggunakan <strong>SSH (port 22)</strong> karena semua perintahnya terenkripsi (aman dari penyadapan).</p>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +113,16 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="hp-guide-box">
+          <h5>📱 Langkah Koneksi dari HP ke Server Guru</h5>
+          <ol class="materi">
+            <li>Sambungkan HP ke WiFi lab yang sama dengan Server.</li>
+            <li>Buka aplikasi <strong>Termux</strong> atau <strong>JuiceSSH</strong> di HP.</li>
+            <li>Ketik perintah: <code>ssh siswa01@192.168.10.1</code> lalu masukkan password.</li>
+            <li>Berhasil! Layar HP-mu kini menjadi terminal server sungguhan.</li>
+          </ol>
+        </div>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +134,13 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="cb"><pre># Pastikan layanan SSH aktif di server:
+sudo systemctl status ssh
+
+# Ubah pengaturan di /etc/ssh/sshd_config agar root tidak bisa login langsung:
+PermitRootLogin no</pre></div>
       </div>
     </div>
   </section>

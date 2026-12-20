@@ -99,7 +99,15 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <table class="tc">
+          <tr><th>Kompetensi Diuji</th><th>Perintah / File Kunci</th><th>Cara Cek Berhasil</th></tr>
+          <tr><td><strong>1. IP &amp; OS Server</strong></td><td><code>ip a</code>, <code>sudo apt update</code></td><td>Server punya IP statis <code>192.168.10.1</code></td></tr>
+          <tr><td><strong>2. DNS Server</strong></td><td><code>/etc/bind/db.smk</code></td><td><code>nslookup smk.local</code> menjawab IP server</td></tr>
+          <tr><td><strong>3. Web Server</strong></td><td><code>/var/www/html/index.html</code></td><td><code>curl http://localhost</code> tampil halaman web</td></tr>
+          <tr><td><strong>4. File Sharing</strong></td><td><code>/etc/samba/smb.conf</code> &amp; <code>testparm</code></td><td>Folder terbuka dari File Manager HP/Windows</td></tr>
+          <tr><td><strong>5. Print Server</strong></td><td><code>cups</code> port <code>631</code></td><td><code>lpstat -p</code> menampilkan printer siap pakai</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +120,8 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Selesaikan seluruh misi di Simulator Terminal bawah ini dan raih skor minimal <strong>80</strong> pada Evaluasi CBT UKK!</p>
       </div>
     </div>
   </section>

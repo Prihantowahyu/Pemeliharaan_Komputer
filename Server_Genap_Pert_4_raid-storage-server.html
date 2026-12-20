@@ -99,7 +99,14 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Server menyimpan data penting sekolah. Bagaimana jika tiba-tiba 1 hard disk rusak? Teknologi <strong>RAID</strong> menggabungkan beberapa hard disk agar lebih cepat atau lebih aman:</p>
+        <table class="tc">
+          <tr><th>Jenis RAID</th><th>Minimal Disk</th><th>Cara Kerja Sederhana</th><th>Kelebihan / Kekurangan</th></tr>
+          <tr><td><strong>RAID 0 (Striping)</strong></td><td>2 Disk</td><td>Data dipecah ke 2 disk agar baca/tulis cepat.</td><td>Cepat, tapi jika 1 disk rusak semua data hilang!</td></tr>
+          <tr><td><strong>RAID 1 (Mirroring)</strong></td><td>2 Disk</td><td>Isi Disk A diduplikasi persis ke Disk B (cermin).</td><td><strong>Sangat Aman!</strong> Jika 1 disk rusak, data masih utuh di disk satunya.</td></tr>
+          <tr><td><strong>RAID 5 (Parity)</strong></td><td>3 Disk</td><td>Data + cadangan paritas disebar ke 3+ disk.</td><td>Seimbang antara kapasitas besar dan tahan 1 disk rusak.</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +119,11 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="cb"><pre>lsblk
+df -h
+cat /proc/mdstat</pre></div>
+        <p style="color:var(--t2);font-size:13.5px"><code>lsblk</code> menampilkan daftar semua hard disk/flashdisk yang terpasang beserta kapasitasnya.</p>
       </div>
     </div>
   </section>

@@ -99,7 +99,8 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Saat kamu mengetik alamat web di browser Chrome HP, HP mengirim permintaan lewat port <strong>80 (HTTP)</strong> atau <strong>443 (HTTPS)</strong>. Web Server (seperti <code>Apache2</code> atau <code>Nginx</code>) mengambil file <code>index.html</code> dari folder utama (<code>/var/www/html</code>) dan menampilkannya di layar HP-mu.</p>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +113,11 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="cb"><pre>sudo apt install apache2 -y
+echo "&lt;h1&gt;Halo dari Server SMK!&lt;/h1&gt;" | sudo tee /var/www/html/index.html
+sudo systemctl status apache2</pre></div>
+        <p style="color:var(--t2);font-size:13.5px">Setelah itu, buka browser di HP yang terhubung WiFi sama, ketik IP Server: <code>http://192.168.10.1</code>.</p>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +129,15 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="hp-guide-box">
+          <h5>📱 Praktik Tanpa PC Lab — Langsung di HP Android (Termux)</h5>
+          <p style="color:var(--t2);font-size:13.5px">Di aplikasi <strong>Termux</strong> HP, cukup jalankan 3 baris ini dan buka Chrome HP ke <code>http://localhost:8080</code>!</p>
+        </div>
+        <div class="cb"><pre>mkdir webku && cd webku
+echo "&lt;h1&gt;Web Server HP Berjalan!&lt;/h1&gt;" &gt; index.html
+python3 -m http.server 8080</pre></div>
       </div>
     </div>
   </section>

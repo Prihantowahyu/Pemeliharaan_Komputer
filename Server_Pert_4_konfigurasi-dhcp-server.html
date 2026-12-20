@@ -99,7 +99,15 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Saat HP-mu tersambung ke WiFi sekolah, kamu tidak perlu mengetik IP Address satu per satu. <strong>DHCP Server</strong> bertindak seperti resepsionis hotel yang langsung memberi nomor kamar (IP Address) yang kosong kepada tamu (HP/Laptop).</p>
+        <table class="tc">
+          <tr><th>Tahap</th><th>Arti Sederhana</th></tr>
+          <tr><td><strong>1. Discover</strong></td><td>HP berteriak di jaringan: "Halo, ada DHCP Server? Saya butuh IP!"</td></tr>
+          <tr><td><strong>2. Offer</strong></td><td>Server menjawab: "Ada! Mau pakai IP <code>192.168.10.50</code>?"</td></tr>
+          <tr><td><strong>3. Request</strong></td><td>HP membalas: "Oke, saya pakai IP <code>192.168.10.50</code> itu ya."</td></tr>
+          <tr><td><strong>4. Acknowledge</strong></td><td>Server mencatat: "Sip, IP itu resmi kamu sewa sementara."</td></tr>
+        </table>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +120,18 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Di Ubuntu Server, paket DHCP yang umum dipakai di SMK adalah <code>isc-dhcp-server</code>. File pengaturannya ada di <code>/etc/dhcp/dhcpd.conf</code>:</p>
+        <div class="cb"><pre>subnet 192.168.10.0 netmask 255.255.255.0 {
+  range 192.168.10.50 192.168.10.150;
+  option routers 192.168.10.1;
+  option domain-name-servers 192.168.10.1, 8.8.8.8;
+}</pre></div>
+        <ul class="materi">
+          <li><code>range</code>: Rentang IP yang dibagikan otomatis ke HP/PC siswa (dari .50 sampai .150).</li>
+          <li><code>option routers</code>: Alamat Gateway/Router untuk keluar jaringan.</li>
+          <li><code>option domain-name-servers</code>: Alamat DNS Server agar bisa buka nama domain.</li>
+        </ul>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +143,12 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="hp-guide-box">
+          <h5>📱 Cek DHCP di HP-mu Sekarang</h5>
+          <p style="color:var(--t2);font-size:13.5px">Buka <strong>Pengaturan WiFi</strong> di HP → ketuk nama WiFi yang sedang terhubung → lihat bagian <strong>Alamat IP</strong> dan <strong>Gateway</strong>. Itulah hasil kerja DHCP Server yang sedang aktif!</p>
+        </div>
       </div>
     </div>
   </section>

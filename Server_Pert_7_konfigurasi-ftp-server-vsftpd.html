@@ -99,7 +99,8 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px"><strong>FTP (File Transfer Protocol)</strong> adalah layanan khusus untuk mengunggah (<em>upload</em>) dan mengunduh (<em>download</em>) file antara client dan server melalui port <strong>21</strong>. Misalnya, siswa mengunggah file tugas website dari HP ke folder web server sekolah.</p>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +113,17 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="cb"><pre>sudo apt install vsftpd -y
+# Pengaturan penting di /etc/vsftpd.conf:
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES</pre></div>
+        <ul class="materi">
+          <li><code>anonymous_enable=NO</code>: Orang asing tanpa akun dilarang masuk.</li>
+          <li><code>local_enable=YES</code>: User yang punya akun Linux boleh login FTP.</li>
+          <li><code>write_enable=YES</code>: User boleh mengunggah (upload) file ke server.</li>
+        </ul>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +135,12 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="hp-guide-box">
+          <h5>📱 Cara Akses dari HP Android</h5>
+          <p style="color:var(--t2);font-size:13.5px">Di HP Android, gunakan aplikasi File Manager yang mendukung jaringan (seperti <strong>CX File Explorer</strong> atau <strong>Solid Explorer</strong>) → pilih <em>Network / Jaringan</em> → <em>FTP</em> → masukkan IP Server <code>192.168.10.1</code> port <code>21</code> dan username/password!</p>
+        </div>
       </div>
     </div>
   </section>

@@ -99,7 +99,9 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">RAID bukan pengganti backup! Jika ada user yang tidak sengaja menghapus file penting atau terkena virus, RAID ikut menghapusnya di kedua disk. Karena itu kita butuh <strong>Backup</strong> (arsip cadangan terpisah).</p>
+        <div class="tip-box info"><strong>Aturan Emas Backup 3-2-1:</strong> Simpan <strong>3</strong> salinan data, di <strong>2</strong> media berbeda (misal server + hard disk eksternal/HP), dan <strong>1</strong> salinan di luar lokasi (misal Google Drive).</div>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +114,15 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="cb"><pre># Membuat arsip backup terkompresi (.tar.gz)
+tar -czvf backup_web.tar.gz /var/www/html
+
+# Mengembalikan (Restore / Ekstrak) file backup
+tar -xzvf backup_web.tar.gz -C /
+
+# Menjadwalkan backup otomatis tiap jam 00:00 via crontab:
+0 0 * * * tar -czf /backup/web.tar.gz /var/www/html</pre></div>
       </div>
     </div>
   </section>

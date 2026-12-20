@@ -99,7 +99,11 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Manusia sulit menghafal nomor telepon <code>08123456789</code>, jadi kita menyimpannya dengan nama <strong>"Budi"</strong> di kontak HP. Begitu juga di jaringan: komputer memakai IP <code>192.168.10.1</code>, dan <strong>DNS Server</strong> menerjemahkan nama domain seperti <code>portal.smk.local</code> menjadi IP tersebut.</p>
+        <div class="tip-box info"><strong>Istilah Dasar DNS:</strong><br>
+        • <strong>A Record:</strong> Menghubungkan nama domain ke IPv4 (contoh: <code>smk.local → 192.168.10.1</code>).<br>
+        • <strong>CNAME:</strong> Nama alias (contoh: <code>www.smk.local → smk.local</code>).</div>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +116,17 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Di Ubuntu Server, paket DNS paling populer adalah <code>bind9</code>. Langkah intinya ada 2 file:</p>
+        <div class="cb"><pre># 1. Daftarkan domain di /etc/bind/named.conf.local
+zone "smk.local" {
+    type master;
+    file "/etc/bind/db.smk";
+};
+
+# 2. Isi catatan IP di /etc/bind/db.smk
+@   IN  A   192.168.10.1
+www IN  A   192.168.10.1</pre></div>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +138,11 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="cb"><pre>nslookup smk.local
+ping -c 3 www.smk.local</pre></div>
+        <p style="color:var(--t2);font-size:13.5px">Jika muncul jawaban <code>Address: 192.168.10.1</code>, berarti DNS Server berhasil menerjemahkan nama domain!</p>
       </div>
     </div>
   </section>

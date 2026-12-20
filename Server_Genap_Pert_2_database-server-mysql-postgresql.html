@@ -99,7 +99,8 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <p style="color:var(--t2);font-size:14px">Jika Web Server menampilkan halaman tampilan, maka <strong>Database Server</strong> (seperti <code>MariaDB</code> / <code>MySQL</code>) bertugas menyimpan datanya secara rapi dalam bentuk tabel (baris &amp; kolom), mirip tabel Excel namun bisa diakses ratusan orang bersamaan.</p>
       </div>
     </div>
     <div class="fase-box f2">
@@ -112,7 +113,12 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        True
+        
+        <div class="cb"><pre>CREATE DATABASE db_sekolah;
+USE db_sekolah;
+CREATE TABLE siswa (id INT, nama VARCHAR(50), kelas VARCHAR(10));
+INSERT INTO siswa VALUES (1, 'Budi', 'XI TKJ');
+SELECT * FROM siswa;</pre></div>
       </div>
     </div>
     <div class="fase-box f3">
@@ -124,8 +130,14 @@
         </div>
         <span class="fase-chevron">▼</span>
       </div>
-      <div class="fase-body open">
-        False
+      <div class="fase-body">
+        
+        <div class="hp-guide-box">
+          <h5>📱 Praktik SQLite / MariaDB di Termux HP</h5>
+          <p style="color:var(--t2);font-size:13.5px">Di Termux HP Android, kamu bisa langsung latihan SQL pakai <code>sqlite3</code> (super ringan, 1 MB) tanpa server berat:</p>
+        </div>
+        <div class="cb"><pre>pkg install sqlite -y
+sqlite3 sekolah.db "CREATE TABLE siswa(id INT, nama TEXT); INSERT INTO siswa VALUES(1,'Ani'); SELECT * FROM siswa;"</pre></div>
       </div>
     </div>
   </section>
