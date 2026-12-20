@@ -124,7 +124,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -142,6 +148,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Keamanan Firewall UFW", "welcome": "Ubuntu 22.04 LTS — Lab Keamanan UFW Firewall", "quickCommands": ["sudo ufw allow 22/tcp", "sudo ufw allow 80/tcp", "sudo ufw enable", "sudo ufw status numbered"], "missions": [{"label": "Izinkan port SSH 22 agar remote HP tetap aman (ufw allow 22/tcp)", "match": "allow 22"}, {"label": "Izinkan port Web HTTP 80 (ufw allow 80/tcp)", "match": "allow 80"}, {"label": "Aktifkan firewall & cek statusnya (ufw enable & ufw status)", "match": "ufw status"}], "commands": {"sudo ufw allow 22/tcp": "Rule added (Port 22/tcp diizinkan)", "sudo ufw allow 80/tcp": "Rule added (Port 80/tcp diizinkan)", "sudo ufw enable": "Firewall is active and enabled on system startup", "sudo ufw status numbered": "Status: active\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    Anywhere\n[ 2] 80/tcp                     ALLOW IN    Anywhere"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa sikap waspada dan tidak mudah membuka semua port di server adalah bagian dari etika keamanan siber?", "a": "Setiap port yang terbuka tanpa perlu adalah celah potensial bagi peretas untuk masuk ke sistem sekolah."}, {"q": "Bagaimana cara mengingatkan teman yang masih memakai password lemah seperti '123456' di akun server?", "a": "Mengingatkan dengan baik dan menyarankan kombinasi huruf, angka, dan simbol yang mudah diingat namun kuat."}, {"q": "Mengapa ketelitian urutan perintah (mengizinkan port 22 sebelum mengaktifkan UFW) sangat penting saat bekerja remote?", "a": "Karena kelalaian satu langkah saja dapat mengunci akses admin sendiri dari jarak jauh."}, {"q": "Apa sikap etis yang wajib dipegang siswa TKJ setelah mempelajari teknik keamanan firewall dan enkripsi?", "a": "Menggunakan ilmu keamanan untuk melindungi sistem sekolah/masyarakat, bukan untuk merusak atau menyerang sistem orang lain."}, {"q": "Mengapa kita perlu menjelaskan pentingnya tanda gembok HTTPS kepada pengguna awam di sekolah?", "a": "Agar guru dan siswa terbiasa memastikan keamanan situs sebelum memasukkan username dan password."}], "hardSkills": [{"q": "Jelaskan fungsi Firewall UFW pada server Linux dengan analogi sederhana!", "a": "UFW bertindak seperti satpam pintu masuk yang menutup semua port secara default dan hanya mengizinkan port layanan yang dibutuhkan."}, {"q": "Mengapa perintah 'sudo ufw allow 22/tcp' wajib dijalankan SEBELUM 'sudo ufw enable' saat meremote lewat SSH?", "a": "Agar koneksi remote SSH dari HP/PC tidak langsung terputus dan terkunci saat firewall aktif."}, {"q": "Tuliskan perintah UFW untuk membuka akses Web HTTP (port 80) dan mengecek daftar aturan firewall!", "a": "sudo ufw allow 80/tcp dan sudo ufw status numbered."}, {"q": "Apa perbedaan keamanan antara mengakses web via HTTP biasa dan HTTPS (SSL/TLS)?", "a": "HTTP mengirim data dalam bentuk teks polos yang mudah disadap, sedangkan HTTPS mengenkripsi (mengacak) data selama pengiriman."}, {"q": "Sebutkan nomor port standar untuk SSH, HTTP, dan HTTPS!", "a": "SSH = 22, HTTP = 80, HTTPS = 443."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

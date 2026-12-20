@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Konfigurasi & Uji DNS Server (BIND9)", "welcome": "Ubuntu 22.04 LTS — Lab Dasar DNS Server (bind9)", "quickCommands": ["sudo apt install bind9 -y", "cat /etc/bind/db.smk", "sudo systemctl restart bind9", "nslookup smk.local", "ping -c 2 www.smk.local"], "missions": [{"label": "Periksa isi file zona DNS (cat /etc/bind/db.smk)", "match": "db.smk"}, {"label": "Restart layanan bind9 (systemctl restart bind9)", "match": "restart bind9"}, {"label": "Uji penerjemahan domain (nslookup smk.local)", "match": "nslookup"}], "commands": {"sudo apt install bind9 -y": "Setting up bind9 (1:9.18.1) ...\nDNS Server bind9 siap dikonfigurasi.", "cat /etc/bind/db.smk": "$TTL 604800\n@   IN  SOA ns.smk.local. admin.smk.local. (1 604800 86400 2419200 604800)\n@   IN  NS  ns.smk.local.\n@   IN  A   192.168.10.1\nwww IN  A   192.168.10.1", "sudo systemctl restart bind9": "(Layanan bind9 berhasil di-restart)", "nslookup smk.local": "Server:  192.168.10.1\nAddress: 192.168.10.1#53\n\nName:    smk.local\nAddress: 192.168.10.1", "ping -c 2 www.smk.local": "PING www.smk.local (192.168.10.1) 56(84) bytes of data.\n64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=0.42 ms\n64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=0.39 ms"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana cara kamu menjelaskan fungsi DNS Server kepada teman jurusan lain yang belum paham jaringan?", "a": "Gunakan analogi buku kontak HP: kita cukup mengetik nama 'smk.local' seperti memanggil nama di kontak, lalu DNS yang mencarikan nomor IP-nya."}, {"q": "Mengapa penamaan domain internal sekolah harus sopan, jelas, dan mengikuti kesepakatan kelas?", "a": "Agar mudah diingat seluruh warga sekolah dan mencerminkan profesionalisme lingkungan pendidikan."}, {"q": "Saat uji coba 'nslookup' gagal karena salah ketik satu karakter di file zona, sikap apa yang harus dimiliki teknisi?", "a": "Sabar, teliti memeriksa baris demi baris file konfigurasi, dan tidak mudah menyerah."}, {"q": "Mengapa penting mendokumentasikan daftar domain dan IP tujuan yang sudah dibuat?", "a": "Agar admin berikutnya tahu alamat IP mana saja yang sudah terpakai dan mempermudah troubleshooting."}, {"q": "Bagaimana sikap jujur saat mengerjakan tugas praktik DNS menggunakan simulator di HP?", "a": "Mengerjakan misi perintah sendiri sampai paham hasilnya, bukan sekadar menyalin screenshot milik teman."}], "hardSkills": [{"q": "Apa fungsi utama DNS Server dalam jaringan komputer?", "a": "Menerjemahkan nama domain yang mudah dibaca manusia (misal smk.local) menjadi alamat IP Address komputer."}, {"q": "Jelaskan perbedaan antara 'A Record' dan 'CNAME' pada pengaturan DNS!", "a": "A Record memetakan nama domain langsung ke IPv4, sedangkan CNAME membuat nama alias yang menunjuk ke domain lain."}, {"q": "Paket aplikasi apa yang paling umum digunakan sebagai DNS Server di Ubuntu Server dan berapa nomor portnya?", "a": "BIND9 (bind9), bekerja pada port 53."}, {"q": "Tuliskan perintah untuk menguji apakah domain 'smk.local' sudah berhasil diterjemahkan oleh DNS Server!", "a": "nslookup smk.local"}, {"q": "Jika kamu mengubah isi file /etc/bind/db.smk, perintah apa yang wajib dijalankan agar perubahan aktif?", "a": "sudo systemctl restart bind9"}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

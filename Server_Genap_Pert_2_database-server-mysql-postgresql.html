@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Database Server (MariaDB / SQL)", "welcome": "MariaDB Monitor — Terhubung ke localhost:3306", "quickCommands": ["SHOW DATABASES;", "CREATE DATABASE db_sekolah;", "INSERT INTO siswa VALUES (1, 'Budi');", "SELECT * FROM siswa;"], "missions": [{"label": "Lihat daftar database yang ada (SHOW DATABASES;)", "match": "SHOW DATABASES"}, {"label": "Buat database baru (CREATE DATABASE db_sekolah;)", "match": "CREATE DATABASE"}, {"label": "Tampilkan isi tabel siswa (SELECT * FROM siswa;)", "match": "SELECT"}], "commands": {"SHOW DATABASES;": "+--------------------+\n| Database           |\n+--------------------+\n| information_schema |\n| mysql              |\n+--------------------+", "CREATE DATABASE db_sekolah;": "Query OK, 1 row affected (Database 'db_sekolah' berhasil dibuat!)", "INSERT INTO siswa VALUES (1, 'Budi');": "Query OK, 1 row affected (Data 'Budi' berhasil disimpan!)", "SELECT * FROM siswa;": "+----+-------+\n| id | nama  |\n+----+-------+\n|  1 | Budi  |\n+----+-------+"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa seorang pengelola database sekolah wajib menjaga kerahasiaan data nilai dan biodata siswa?", "a": "Karena data siswa bersifat pribadi dan dilindungi etika profesi serta aturan sekolah agar tidak disalahgunakan."}, {"q": "Mengapa ketelitian sangat dibutuhkan sebelum menjalankan perintah DELETE atau DROP pada database?", "a": "Salah menjalankan perintah hapus tanpa kondisi WHERE bisa menghilangkan seluruh data tabel secara permanen."}, {"q": "Bagaimana sikap kolaborasi yang baik antara siswa yang membuat tampilan web dengan siswa yang mengelola database?", "a": "Menyepakati nama database, nama tabel, dan kolom sejak awal agar aplikasi web dan database langsung cocok."}, {"q": "Mengapa belajar SQLite di HP Android merupakan sikap kreatif dalam mengatasi keterbatasan alat lab?", "a": "Siswa tetap bisa menguasai logika dan perintah SQL secara mandiri di mana saja tanpa menunggu tersedianya PC."}, {"q": "Apa sikap jujur yang harus ditunjukkan saat hasil query SQL menampilkan error?", "a": "Membaca pesan error sintaks (misal lupa titik koma) dan memperbaikinya sendiri sampai benar."}], "hardSkills": [{"q": "Apa perbedaan fungsi antara Web Server dan Database Server dalam sebuah aplikasi sekolah?", "a": "Web Server menyajikan halaman antarmuka ke browser, sedangkan Database Server menyimpan, mencari, dan mengelola data secara terstruktur dalam tabel."}, {"q": "Tuliskan perintah SQL untuk membuat database bernama 'db_sekolah' dan menampilkan semua database yang ada!", "a": "CREATE DATABASE db_sekolah; dan SHOW DATABASES;"}, {"q": "Tuliskan perintah SQL untuk memasukkan data siswa ('Budi', 'XI TKJ') ke tabel 'siswa' dan menampilkannya kembali!", "a": "INSERT INTO siswa VALUES (1, 'Budi', 'XI TKJ'); dan SELECT * FROM siswa;"}, {"q": "Berapa nomor port standar yang digunakan oleh MariaDB / MySQL Server?", "a": "Port 3306."}, {"q": "Aplikasi database ringan apa yang bisa langsung diinstal di Termux HP Android untuk latihan perintah SQL?", "a": "SQLite (pkg install sqlite)."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Konfigurasi FTP Server (vsftpd)", "welcome": "Ubuntu 22.04 LTS — Lab FTP Server vsftpd", "quickCommands": ["sudo apt install vsftpd -y", "grep -E 'enable' /etc/vsftpd.conf", "sudo systemctl restart vsftpd", "sudo systemctl status vsftpd"], "missions": [{"label": "Install paket vsftpd", "match": "install vsftpd"}, {"label": "Cek konfigurasi izin upload (write_enable) di vsftpd.conf", "match": "vsftpd.conf"}, {"label": "Pastikan layanan vsftpd aktif (systemctl status vsftpd)", "match": "status vsftpd"}], "commands": {"sudo apt install vsftpd -y": "Setting up vsftpd (3.0.5) ...\nFTP Server vsftpd berhasil terpasang.", "grep -E 'enable' /etc/vsftpd.conf": "anonymous_enable=NO\nlocal_enable=YES\nwrite_enable=YES", "sudo systemctl restart vsftpd": "(Layanan vsftpd berhasil di-restart)", "sudo systemctl status vsftpd": "● vsftpd.service - vsftpd FTP server\n   Active: active (running) — Port 21 terbuka"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa kejujuran dan tidak menghapus file milik teman di folder FTP bersama itu sangat penting?", "a": "Karena folder FTP sering dipakai bersama di kelas; menghapus atau mengubah file orang lain merugikan tugas teman."}, {"q": "Bagaimana sikap disiplin keamanan saat mengatur akun akses FTP Server sekolah?", "a": "Selalu mematikan login anonim (anonymous_enable=NO) dan menggunakan password yang aman."}, {"q": "Jika ada teman yang bingung cara menghubungkan aplikasi File Manager HP ke FTP Server, bagaimana sikapmu?", "a": "Membimbing langkah demi langkah mulai dari memasukkan IP, port 21, hingga username dan password."}, {"q": "Mengapa kerapian penamaan file yang diunggah ke FTP Server memudahkan guru menilai tugas?", "a": "File yang diberi nama jelas (misal Nama_Kelas_Tugas.pdf) mudah dicari dan tidak tertukar."}, {"q": "Apa sikap tanggung jawab yang perlu dilakukan sebelum mengunggah file besar ke server sekolah?", "a": "Memastikan ukuran file wajar dan bebas dari virus/malware agar tidak memenuhi disk server."}], "hardSkills": [{"q": "Apa kepanjangan dan fungsi utama dari FTP Server?", "a": "File Transfer Protocol; berfungsi untuk mengunggah (upload) dan mengunduh (download) file antara client/HP dan server."}, {"q": "Berapa nomor port standar yang digunakan oleh layanan FTP?", "a": "Port 21."}, {"q": "Jelaskan fungsi 3 baris pengaturan di /etc/vsftpd.conf: anonymous_enable=NO, local_enable=YES, write_enable=YES!", "a": "anonymous_enable=NO menolak tamu tanpa akun; local_enable=YES mengizinkan user Linux login; write_enable=YES mengizinkan upload file."}, {"q": "Aplikasi apa di HP Android yang bisa dipakai untuk mengakses FTP Server sekolah?", "a": "File Manager jaringan seperti CX File Explorer, Solid Explorer, atau client FTP di Termux."}, {"q": "Tuliskan perintah untuk mengecek apakah layanan vsftpd sedang berjalan aktif di Ubuntu Server!", "a": "sudo systemctl status vsftpd"}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

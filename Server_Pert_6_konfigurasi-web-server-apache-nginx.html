@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Web Server Apache2 & Uji Akses HTTP", "welcome": "Ubuntu 22.04 LTS — Lab Web Server Sederhana", "quickCommands": ["sudo apt install apache2 -y", "ls /var/www/html", "sudo systemctl status apache2", "curl http://localhost"], "missions": [{"label": "Install paket Web Server (apache2)", "match": "install apache2"}, {"label": "Cek status layanan apache2 (systemctl status apache2)", "match": "status apache2"}, {"label": "Uji ambil halaman web via terminal (curl http://localhost)", "match": "curl"}], "commands": {"sudo apt install apache2 -y": "Setting up apache2 (2.4.52) ...\nCreated symlink /etc/systemd/system/multi-user.target.wants/apache2.service.", "ls /var/www/html": "index.html", "sudo systemctl status apache2": "● apache2.service - The Apache HTTP Server\n   Active: active (running) — Listening on port 80", "curl http://localhost": "<!DOCTYPE html>\n<html><body><h1>Halo dari Server SMK!</h1><p>Web Server Apache2 Aktif.</p></body></html>"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Saat membuat halaman web praktik di HP/server, mengapa konten yang ditampilkan harus positif dan sesuai etika sekolah?", "a": "Karena halaman web tersebut bisa diakses oleh teman sekelas dan guru di jaringan lokal sekolah."}, {"q": "Bagaimana rasa percaya diri yang sehat bisa tumbuh ketika siswa berhasil menjalankan web server sendiri di HP?", "a": "Siswa sadar bahwa keterbatasan alat (hanya punya HP) bukan penghalang untuk berkarya dan menguasai teknologi server."}, {"q": "Jika teman sebangkumu gagal membuka localhost:8080 di Chrome HP-nya, bagaimana cara kamu membantunya?", "a": "Memeriksa apakah server di Termux sudah dijalankan, port-nya benar 8080, dan tidak ada salah ketik alamat URL."}, {"q": "Mengapa ketelitian menutup tag HTML (seperti <h1>...</h1>) penting sebelum menayangkan halaman web?", "a": "Agar tampilan website rapi dan terbaca dengan benar di browser HP siswa."}, {"q": "Mengapa kita perlu mematikan server uji coba di Termux HP setelah jam praktik selesai?", "a": "Untuk menghemat baterai HP dan menjaga keamanan agar port tidak dibiarkan terbuka terus."}], "hardSkills": [{"q": "Jelaskan alur singkat bagaimana sebuah halaman web bisa muncul di browser Chrome HP siswa!", "a": "Browser HP mengirim request HTTP ke port 80/8080 server → Web Server mengambil file index.html → mengirimkannya kembali untuk ditampilkan di layar HP."}, {"q": "Di folder mana file utama website (index.html) disimpan secara default pada Apache2 Ubuntu Server?", "a": "/var/www/html"}, {"q": "Berapa nomor port standar untuk protokol HTTP dan HTTPS?", "a": "HTTP = port 80, HTTPS = port 443."}, {"q": "Tuliskan perintah di Termux HP Android untuk menjalankan Web Server lokal sederhana menggunakan Python!", "a": "python3 -m http.server 8080"}, {"q": "Bagaimana cara menguji apakah Web Server lokal di server merespons langsung dari terminal tanpa membuka browser?", "a": "curl http://localhost"}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

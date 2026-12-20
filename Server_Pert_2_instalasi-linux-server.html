@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Verifikasi Instalasi Ubuntu Server", "welcome": "Ubuntu 22.04.4 LTS server-smk tty1 — Login berhasil sebagai siswa", "quickCommands": ["hostname", "ip a", "sudo apt update", "ls -la", "cat /etc/os-release"], "missions": [{"label": "Cek nama host server (hostname)", "match": "hostname"}, {"label": "Cek alamat IP server (ip a)", "match": "ip a"}, {"label": "Perbarui daftar paket repositori (sudo apt update)", "match": "apt update"}], "commands": {"hostname": "server-smk", "ip a": "1: lo: <LOOPBACK,UP> inet 127.0.0.1/8\n2: eth0: <BROADCAST,MULTICAST,UP> inet 192.168.10.1/24 brd 192.168.10.255 scope global eth0", "sudo apt update": "Hit:1 http://id.archive.ubuntu.com/ubuntu jammy InRelease\nReading package lists... Done\nAll packages are up to date.", "ls -la": "total 24\ndrwxr-xr-x 3 siswa siswa 4096 Des 20 08:30 .\ndrwxr-xr-x 4 root  root  4096 Des 20 08:00 ..\n-rw-r--r-- 1 siswa siswa  220 Des 20 08:00 .bash_logout\n-rw-r--r-- 1 siswa siswa 3771 Des 20 08:00 .bashrc", "cat /etc/os-release": "PRETTY_NAME=\"Ubuntu 22.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\""}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Sebelum menginstal ulang komputer lab menjadi Server, mengapa kamu wajib bertanya dan meminta izin ke guru pembimbing terlebih dahulu?", "a": "Untuk memastikan tidak ada data penting siswa atau guru di hard disk yang ikut terhapus saat proses partisi."}, {"q": "Mengapa ketelitian membaca setiap langkah di layar instalasi (seperti memilih disk atau mengisi IP) sangat menentukan keberhasilan instalasi?", "a": "Salah memilih partisi bisa menghapus data, dan salah mengetik IP bisa membuat server gagal terhubung ke jaringan."}, {"q": "Bagaimana sikap yang baik jika proses instalasi di kelompokmu mengalami error atau gagal booting?", "a": "Tetap tenang, membaca pesan error di layar dengan cermat, mencatatnya, lalu berdiskusi dengan kelompok atau guru."}, {"q": "Mengapa seorang teknisi TKJ harus mencatat username, password, dan IP Server di buku catatan/dokumentasi lab setelah selesai instalasi?", "a": "Agar tidak lupa saat ingin meremote server di pertemuan berikutnya dan memudahkan tim lain melanjutkan pekerjaan."}, {"q": "Jika hanya ada 1 PC server di depan kelas dan 36 siswa praktik lewat HP, bagaimana sikap tertib yang harus dijaga di kelas?", "a": "Tidak berebut akses, mengikuti instruksi guru, dan tidak mengubah pengaturan milik teman lain."}], "hardSkills": [{"q": "Sebutkan 4 persyaratan perangkat keras (hardware) minimal untuk menginstal Ubuntu Server 22.04 praktik sekolah!", "a": "Prosesor 2 Core 64-bit, RAM minimal 2 GB, Storage minimal 20 GB, dan kartu jaringan (NIC LAN/WiFi)."}, {"q": "Software apa saja yang perlu disiapkan untuk membuat media instalasi Ubuntu Server pada flashdisk?", "a": "File ISO Ubuntu Server dan aplikasi pembuat bootable USB seperti Rufus atau Ventoy."}, {"q": "Mengapa saat instalasi Ubuntu Server kita disarankan menggunakan IP Address Statis dan mencentang OpenSSH Server?", "a": "IP Statis agar alamat server tidak berubah-ubah saat diakses, dan OpenSSH agar server bisa diremote dari HP atau PC lain."}, {"q": "Tuliskan 2 perintah Linux untuk mengecek nama server dan alamat IP setelah login pertama kali!", "a": "hostname (cek nama server) dan ip a (cek alamat IP)."}, {"q": "Apa fungsi dari perintah 'sudo apt update' setelah instalasi Ubuntu Server selesai?", "a": "Untuk memperbarui daftar paket software terbaru dari repositori Ubuntu sebelum menginstal aplikasi layanan."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

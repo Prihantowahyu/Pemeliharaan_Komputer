@@ -124,7 +124,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -142,6 +148,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Uji Load Balancing (Round-Robin)", "welcome": "Ubuntu 22.04 LTS — Lab Load Balancer Nginx", "quickCommands": ["sudo nginx -t", "sudo systemctl reload nginx", "curl http://ujian.smk.local", "curl http://ujian.smk.local #2"], "missions": [{"label": "Uji sintaks konfigurasi Nginx (sudo nginx -t)", "match": "nginx -t"}, {"label": "Kirim permintaan pertama (curl http://ujian.smk.local)", "match": "curl"}, {"label": "Kirim permintaan kedua untuk melihat pembagian beban (#2)", "match": "#2"}], "commands": {"sudo nginx -t": "nginx: configuration file /etc/nginx/nginx.conf test is successful", "sudo systemctl reload nginx": "(Nginx berhasil memuat ulang konfigurasi Load Balancer)", "curl http://ujian.smk.local": "[Respon dari Backend Server 1 — 192.168.10.11] Halo Siswa!", "curl http://ujian.smk.local #2": "[Respon dari Backend Server 2 — 192.168.10.12] Halo Siswa! (Beban terbagi rata!)"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa seorang admin server harus mengantisipasi lonjakan pengunjung (misal saat ujian serentak) sebelum hari H?", "a": "Agar ujian berjalan lancar tanpa gangguan server lambat atau down yang merugikan seluruh siswa."}, {"q": "Bagaimana cara kamu menjelaskan konsep Load Balancing kepada orang awam?", "a": "Gunakan analogi kasir supermarket: jika antrean panjang di 1 kasir, satpam membuka kasir kedua dan membagi pembeli secara adil."}, {"q": "Mengapa kerja sama tim penting ketika mengelola beberapa server backend sekaligus?", "a": "Semua server backend harus punya isi web yang sama agar pengunjung mendapat tampilan yang konsisten."}, {"q": "Apa manfaat membiasakan diri menguji sintaks konfigurasi ('nginx -t') sebelum melakukan reload layanan?", "a": "Mencegah seluruh web sekolah mati mendadak akibat kesalahan penulisan satu baris konfigurasi."}, {"q": "Bagaimana sikap tanggap teknisi jika salah satu server backend mati saat ujian berlangsung?", "a": "Memastikan Load Balancer mengalihkan trafik ke server yang masih hidup lalu segera memperbaiki server yang mati."}], "hardSkills": [{"q": "Apa tujuan utama penggunaan Load Balancer pada infrastruktur web server?", "a": "Membagi beban permintaan pengunjung ke beberapa server secara merata agar website tetap cepat dan tahan terhadap kegagalan."}, {"q": "Jelaskan cara kerja metode pembagian beban 'Round-Robin'!", "a": "Permintaan pengunjung dikirim secara bergiliran dan merata ke Server 1, lalu Server 2, kembali ke Server 1, dan seterusnya."}, {"q": "Dalam konfigurasi Nginx Load Balancer, apa fungsi blok 'upstream'?", "a": "Mendefinisikan daftar alamat IP server backend yang akan menerima pembagian beban trafik."}, {"q": "Tuliskan perintah untuk menguji apakah file konfigurasi Nginx bebas dari kesalahan sintaks!", "a": "sudo nginx -t"}, {"q": "Perintah apa yang dijalankan untuk menerapkan perubahan konfigurasi Nginx tanpa memutus koneksi yang sedang berjalan?", "a": "sudo systemctl reload nginx"}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

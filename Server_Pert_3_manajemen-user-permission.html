@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Manajemen User & Hak Akses (chmod)", "welcome": "Ubuntu 22.04 LTS — Latihan User & Permission", "quickCommands": ["mkdir folder_tugas", "touch folder_tugas/nilai.txt", "chmod 750 folder_tugas", "ls -l", "id"], "missions": [{"label": "Buat folder latihan (mkdir folder_tugas)", "match": "mkdir"}, {"label": "Atur hak akses folder menjadi 750 (chmod 750 folder_tugas)", "match": "chmod"}, {"label": "Periksa hasil hak akses dengan ls -l", "match": "ls -l"}], "commands": {"mkdir folder_tugas": "(Folder 'folder_tugas' berhasil dibuat)", "touch folder_tugas/nilai.txt": "(File kosong 'nilai.txt' dibuat di dalam folder_tugas)", "chmod 750 folder_tugas": "(Hak akses 'folder_tugas' diubah menjadi rwxr-x--- / 750)", "ls -l": "total 4\ndrwxr-x--- 2 siswa tkj 4096 Des 20 08:40 folder_tugas", "id": "uid=1001(siswa) gid=1001(siswa) groups=1001(siswa),1005(tkj)"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa siswa tidak boleh sembarangan login menggunakan akun 'root' saat praktik bersama di satu server?", "a": "Karena akun root punya kekuasaan penuh yang bisa menghapus sistem atau merusak pekerjaan teman lain secara tidak sengaja."}, {"q": "Bagaimana etika seorang siswa TKJ jika mengetahui password akun teman atau guru di server?", "a": "Menjaga kerahasiaan, tidak menyalahgunakan atau mengintip file orang lain, serta mengingatkan pemilik akun untuk mengganti password."}, {"q": "Mengapa komunikasi antar-anggota tim penting saat menentukan siapa saja yang boleh mengedit folder proyek bersama?", "a": "Agar pembagian hak akses jelas (siapa admin, siapa pembaca) sehingga file proyek tidak terhapus sembarangan."}, {"q": "Apa bentuk tanggung jawab siswa setelah membuat akun uji coba di server praktik?", "a": "Memberi nama akun sesuai aturan guru dan membersihkannya jika sudah tidak dipakai sesuai arahan."}, {"q": "Jika kamu lupa password akun praktikum di server, sikap apa yang benar?", "a": "Melapor secara jujur kepada guru pengampu untuk di-reset, bukan mencoba meretas akun teman."}], "hardSkills": [{"q": "Jelaskan arti huruf r, w, dan x pada hak akses file Linux beserta nilai angkanya!", "a": "r (Read = 4) untuk membaca, w (Write = 2) untuk menulis/mengedit, x (Execute = 1) untuk menjalankan program atau masuk folder."}, {"q": "Tuliskan perintah untuk membuat user baru bernama 'siswa02' dan memasukkannya ke grup 'tkj'!", "a": "sudo adduser siswa02 lalu sudo usermod -aG tkj siswa02."}, {"q": "Apa arti dari perintah 'chmod 750 folder_tugas'?", "a": "Pemilik (Owner) punya akses penuh rwx (7), Group hanya boleh baca & masuk r-x (5), dan orang lain (Others) tidak punya akses sama sekali (0)."}, {"q": "Perintah apa yang digunakan untuk melihat detail pemilik dan hak akses semua file dalam sebuah folder?", "a": "ls -l"}, {"q": "Mengapa hak akses 'chmod 777' tidak disarankan untuk folder penting di server?", "a": "Karena memberikan izin baca, edit, dan hapus kepada semua orang termasuk user asing."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

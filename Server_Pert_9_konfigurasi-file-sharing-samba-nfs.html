@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator File Sharing (Samba/NFS) & Print Server (CUPS)", "welcome": "Ubuntu 22.04 LTS — Lab Samba, NFS & CUPS Print Server", "quickCommands": ["sudo apt install samba cups -y", "testparm -s", "sudo systemctl restart smbd", "lpstat -p", "exportfs -v"], "missions": [{"label": "Validasi konfigurasi Samba agar bebas salah ketik (testparm -s)", "match": "testparm"}, {"label": "Restart layanan Samba (systemctl restart smbd)", "match": "restart smbd"}, {"label": "Cek daftar printer yang dibagikan CUPS (lpstat -p)", "match": "lpstat"}], "commands": {"sudo apt install samba cups -y": "Setting up samba & cups ...\nLayanan File Sharing dan Print Server siap digunakan.", "testparm -s": "Load smb config files from /etc/samba/smb.conf\nLoaded services file OK.\n[MateriTKJ]\n  path = /srv/sharing_tkj\n  read only = No\n  guest ok = Yes", "sudo systemctl restart smbd": "(Layanan Samba smbd berhasil di-restart)", "lpstat -p": "printer Epson_L3110_Lab is idle.  enabled since Sun 08:50:00 WIB\n\tShared via CUPS on port 631.", "exportfs -v": "/srv/sharing_tkj\t192.168.10.0/24(rw,sync,wdelay,no_subtree_check)"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Ketika satu printer sekolah dipakai bersama lewat Print Server, sikap disiplin apa yang harus dimiliki siswa dan guru?", "a": "Mencetak seperlunya, menunggu antrean selesai, dan tidak mengirim perintah cetak berulang kali jika kertas habis."}, {"q": "Mengapa pembagian hak akses (baca saja vs boleh edit) di folder Samba penting untuk kerja tim?", "a": "Agar file materi asli dari guru tidak terhapus atau tertimpa oleh siswa secara tidak sengaja."}, {"q": "Bagaimana cara kamu membantu teman yang HP-nya gagal membuka folder Samba di File Manager?", "a": "Memastikan HP terhubung ke WiFi yang sama, alamat IP server benar, dan layanan smbd aktif."}, {"q": "Apa keuntungan lingkungan (go green) dan efisiensi dari penerapan File Sharing & Print Server di sekolah?", "a": "Mengurangi penggunaan flashdisk (mencegah penyebaran virus) dan menghemat biaya pembelian printer baru."}, {"q": "Mengapa kita perlu membiasakan mengecek konfigurasi dengan 'testparm' sebelum menyalakan ulang Samba?", "a": "Sebagai bentuk ketelitian kerja agar error penulisan langsung terdeteksi sebelum mengganggu pengguna."}], "hardSkills": [{"q": "Jelaskan kapan kita sebaiknya memilih Samba dan kapan memilih NFS untuk File Sharing!", "a": "Samba (SMB) dipakai jika client berasal dari Windows, HP Android, dan Linux; NFS dipakai khusus untuk berbagi folder antar sesama sistem Linux."}, {"q": "Di file mana pengaturan folder sharing Samba dan NFS disimpan?", "a": "Samba di /etc/samba/smb.conf, sedangkan NFS di /etc/exports."}, {"q": "Tuliskan perintah untuk memeriksa apakah konfigurasi smb.conf sudah bebas dari kesalahan sintaks!", "a": "testparm -s"}, {"q": "Layanan apa yang digunakan di Linux Server sebagai Print Server dan pada port berapa antarmuka webnya berjalan?", "a": "CUPS (Common Unix Printing System), berjalan pada port 631."}, {"q": "Bagaimana cara mengakses folder sharing Samba dari HP Android tanpa komputer?", "a": "Buka aplikasi File Manager (seperti CX File Explorer) → pilih Jaringan / SMB → masukkan IP Server (misal 192.168.10.1)."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Virtualisasi & Print Server (CUPS)", "welcome": "Ubuntu 22.04 LTS — Lab Virtualisasi & Print Server", "quickCommands": ["lscpu | grep Virtualization", "lpstat -p -d", "lpq", "sudo systemctl status cups"], "missions": [{"label": "Cek dukungan virtualisasi CPU (lscpu | grep Virtualization)", "match": "Virtualization"}, {"label": "Cek daftar printer aktif di CUPS (lpstat -p -d)", "match": "lpstat"}, {"label": "Cek antrean cetak printer (lpq)", "match": "lpq"}], "commands": {"lscpu | grep Virtualization": "Virtualization:                  VT-x (CPU mendukung Virtualisasi)", "lpstat -p -d": "printer Epson_Lab_TKJ is idle.  enabled\nsystem default destination: Epson_Lab_TKJ", "lpq": "Epson_Lab_TKJ is ready\nno entries (Tidak ada antrean cetak yang macet)", "sudo systemctl status cups": "● cups.service - CUPS Scheduler\n   Active: active (running) — Port 631"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana cara kamu meyakinkan pihak sekolah bahwa virtualisasi lebih hemat dibanding membeli banyak komputer fisik?", "a": "Menjelaskan dengan data sederhana: 1 PC kuat bisa menjalankan 3–4 server virtual sekaligus sehingga hemat biaya beli unit, listrik, dan ruang lab."}, {"q": "Mengapa sikap disiplin membagi porsi RAM dan CPU pada setiap VM sangat penting saat bekerja dalam tim?", "a": "Agar satu VM tidak menghabiskan seluruh resource dan membuat VM milik teman lain melambat atau hang."}, {"q": "Saat beberapa siswa mencetak tugas ke satu Print Server CUPS, etika antrean apa yang harus dijaga?", "a": "Mengecek antrean cetak (lpq), tidak membatalkan dokumen milik teman lain, dan memastikan kertas tersedia."}, {"q": "Mengapa kita perlu membuat snapshot/cadangan sebelum mengutak-atik konfigurasi VM yang sudah berjalan?", "a": "Sebagai langkah kehati-hatian agar jika konfigurasi gagal, VM bisa dikembalikan ke kondisi semula dengan cepat."}, {"q": "Bagaimana sikap tanggung jawab siswa jika melihat antrean Print Server macet karena kertas printer habis?", "a": "Mengisi kertas atau melapor ke guru/petugas lab, bukan mengirim perintah print berulang kali."}], "hardSkills": [{"q": "Jelaskan pengertian Host, Guest (VM), dan Hypervisor pada teknologi virtualisasi!", "a": "Host adalah komputer fisik asli; Guest (VM) adalah server virtual di dalamnya; Hypervisor adalah software pengatur pembagian CPU, RAM, dan disk ke VM."}, {"q": "Sebutkan 2 contoh software Hypervisor yang populer dipelajari di SMK!", "a": "Oracle VirtualBox dan Proxmox VE (atau VMware)."}, {"q": "Perintah Linux apa yang digunakan untuk mengecek apakah prosesor server mendukung fitur virtualisasi?", "a": "lscpu | grep Virtualization"}, {"q": "Bagaimana cara melihat daftar printer yang terpasang dan antrean cetak pada Print Server CUPS?", "a": "lpstat -p -d (daftar printer) dan lpq (antrean cetak)."}, {"q": "Berapa nomor port antarmuka web manajemen Print Server CUPS?", "a": "Port 631."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

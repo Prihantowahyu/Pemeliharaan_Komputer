@@ -171,6 +171,69 @@
     });
   }
 
+  function initEssayLab(config) {
+    const container = document.getElementById(config.containerId || 'essayLabContainer');
+    if (!container) return;
+
+    const soft = config.softSkills || [];
+    const hard = config.hardSkills || [];
+    const expectedPass = String(config.password || '230587');
+
+    const renderList = (items, prefix) =>
+      items
+        .map(
+          (item, i) => `
+        <div class="essay-card">
+          <div class="essay-q">${i + 1}. ${escapeHtml(item.q)}</div>
+          <textarea class="essay-input" placeholder="Tulis jawabanmu di sini (opsional untuk latihan)..."></textarea>
+          <div class="essay-answer" data-ans="${prefix}-${i}">
+            <strong>✅ Kunci Jawaban:</strong> ${escapeHtml(item.a)}
+          </div>
+        </div>`
+        )
+        .join('');
+
+    container.innerHTML = `
+      <div class="essay-wrap">
+        <div class="essay-group-title">🤝 Bagian A: 5 Soal Essay Soft Skill (Sikap Kerja, Komunikasi &amp; Etika TKJ)</div>
+        ${renderList(soft, 'soft')}
+        <div class="essay-group-title hard">🛠️ Bagian B: 5 Soal Essay Hard Skill (Teknis &amp; Praktik Server)</div>
+        ${renderList(hard, 'hard')}
+        <div class="essay-lock-bar">
+          <span style="font-size:13px;color:#fcd34d;font-weight:700;">🔒 Kunci Jawaban (Khusus Guru):</span>
+          <input type="password" class="essay-pass-input" id="essayPassInput" placeholder="Masukkan password..." autocomplete="off">
+          <button type="button" class="essay-unlock-btn" id="essayUnlockBtn">🔓 Buka Jawaban</button>
+          <span class="essay-lock-msg" id="essayLockMsg"></span>
+        </div>
+      </div>
+    `;
+
+    const passInput = container.querySelector('#essayPassInput');
+    const unlockBtn = container.querySelector('#essayUnlockBtn');
+    const msgEl = container.querySelector('#essayLockMsg');
+
+    function tryUnlock() {
+      if (passInput.value.trim() === expectedPass) {
+        container.querySelectorAll('.essay-answer').forEach((el) => el.classList.add('unlocked'));
+        msgEl.style.color = '#34d399';
+        msgEl.textContent = '✅ Password benar! Semua kunci jawaban terbuka.';
+        passInput.value = '';
+      } else {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = '❌ Password salah!';
+      }
+    }
+
+    unlockBtn.addEventListener('click', tryUnlock);
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        tryUnlock();
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', addCopyButtons);
   window.ServerHPLab = { init: initServerHPLab };
+  window.ServerEssayLab = { init: initEssayLab };
 })(window);

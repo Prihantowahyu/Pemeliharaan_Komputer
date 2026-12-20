@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Cek Spesifikasi Server di HP", "welcome": "Ubuntu 22.04 LTS — Latihan Mengenal Informasi Sistem Server", "quickCommands": ["uname -a", "nproc", "free -h", "df -h", "uptime"], "missions": [{"label": "Cek identitas sistem operasi server (uname -a)", "match": "uname"}, {"label": "Cek jumlah core CPU dan kapasitas RAM (nproc & free -h)", "match": "free"}, {"label": "Cek sisa ruang penyimpanan disk (df -h)", "match": "df"}], "commands": {"uname -a": "Linux server-smk 5.15.0-generic #1 SMP Ubuntu 22.04 x86_64 GNU/Linux", "nproc": "4 (4 Core Processor siap melayani multi-user)", "free -h": "               total        used        free      shared  buff/cache   available\nMem:           4.0Gi       620Mi       2.6Gi        12Mi       780Mi       3.1Gi\nSwap:          2.0Gi          0B       2.0Gi", "df -h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        50G  6.2G   41G  14% /\ntmpfs           2.0G     0  2.0G   0% /dev/shm", "uptime": " 08:45:12 up 14 days,  3:21,  1 user,  load average: 0.08, 0.05, 0.01"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Jika kamu menjadi teknisi TKJ di sekolah dan ada guru yang bingung membedakan PC biasa dengan Server, bagaimana cara kamu menjelaskannya dengan bahasa yang sopan dan mudah dipahami?", "a": "Gunakan analogi sederhana seperti warung makan (client memesan, server melayani banyak orang sekaligus 24 jam) dengan tutur kata ramah dan tidak menggurui."}, {"q": "Mengapa sikap teliti dan tanggung jawab sangat penting saat menjaga ruang server agar tetap menyala 24 jam?", "a": "Karena satu kesalahan kecil (seperti mencabut kabel listrik tanpa izin) bisa membuat layanan sekolah untuk ratusan siswa terhenti."}, {"q": "Saat teman kelompokmu kesulitan memahami fungsi File Server dan Print Server saat praktik HP, apa sikap kerja sama yang sebaiknya kamu lakukan?", "a": "Membantu menjelaskan pelan-pelan menggunakan contoh nyata di sekolah dan memberi kesempatan teman mencoba langsung."}, {"q": "Bagaimana sikap profesional seorang siswa SMK ketika menemukan perangkat server di lab dalam kondisi berdebu atau kabelnya berantakan?", "a": "Melaporkan ke guru/kepala lab terlebih dahulu, lalu membersihkan atau merapikan kabel sesuai prosedur K3 tanpa mematikan sistem sembarangan."}, {"q": "Mengapa kejujuran dalam mencatat hasil pengecekan spesifikasi perangkat (RAM/Disk) itu penting bagi seorang teknisi?", "a": "Agar perencanaan upgrade atau perbaikan sekolah didasarkan pada data nyata sehingga tidak merugikan anggaran."}], "hardSkills": [{"q": "Jelaskan perbedaan utama antara komputer Client (PC/HP) dan komputer Server dari segi fungsi dan waktu operasional!", "a": "Client dipakai oleh 1 pengguna dan dimatikan setelah selesai; Server melayani banyak client secara bersamaan dan menyala terus-menerus (24 jam)."}, {"q": "Sebutkan fungsi dari File Server, Print Server, dan Web Server beserta masing-masing 1 contoh penggunaannya di sekolah!", "a": "File Server: berbagi folder tugas/modul; Print Server: berbagi 1 printer untuk banyak PC; Web Server: menyajikan web portal/e-learning sekolah."}, {"q": "Mengapa sistem operasi Server umumnya menggunakan tampilan teks (CLI) dibandingkan tampilan grafis (GUI)?", "a": "Karena mode teks (CLI) jauh lebih ringan memakan RAM/CPU, lebih stabil, dan mudah diremote dari jarak jauh termasuk lewat HP."}, {"q": "Tuliskan perintah Linux (di Ubuntu atau Termux HP) untuk mengecek kapasitas RAM dan sisa ruang penyimpanan disk!", "a": "Cek RAM: free -h; Cek ruang disk: df -h."}, {"q": "Jika sebuah sekolah hanya punya 1 printer di ruang guru namun ada 15 komputer yang perlu mencetak, layanan server apa yang harus disiapkan?", "a": "Print Server (misalnya menggunakan layanan CUPS di Linux Server)."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

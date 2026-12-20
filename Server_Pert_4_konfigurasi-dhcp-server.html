@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Konfigurasi DHCP Server", "welcome": "Ubuntu 22.04 LTS — Lab Dasar DHCP Server (isc-dhcp-server)", "quickCommands": ["sudo apt install isc-dhcp-server -y", "cat /etc/dhcp/dhcpd.conf", "sudo systemctl restart isc-dhcp-server", "sudo systemctl status isc-dhcp-server", "cat /var/lib/dhcp/dhcpd.leases"], "missions": [{"label": "Lihat isi konfigurasi rentang IP (cat /etc/dhcp/dhcpd.conf)", "match": "dhcpd.conf"}, {"label": "Restart layanan DHCP Server (systemctl restart isc-dhcp-server)", "match": "restart isc-dhcp-server"}, {"label": "Cek daftar HP/Client yang mendapat IP (dhcpd.leases)", "match": "dhcpd.leases"}], "commands": {"sudo apt install isc-dhcp-server -y": "Setting up isc-dhcp-server (4.4.1-2.3ubuntu2) ...\nInstalasi DHCP Server selesai.", "cat /etc/dhcp/dhcpd.conf": "subnet 192.168.10.0 netmask 255.255.255.0 {\n  range 192.168.10.50 192.168.10.150;\n  option routers 192.168.10.1;\n  option domain-name-servers 192.168.10.1, 8.8.8.8;\n}", "sudo systemctl restart isc-dhcp-server": "(Layanan isc-dhcp-server berhasil di-restart tanpa error)", "sudo systemctl status isc-dhcp-server": "● isc-dhcp-server.service - ISC DHCP IPv4 server\n   Active: active (running) since Sun 08:45:00 WIB", "cat /var/lib/dhcp/dhcpd.leases": "lease 192.168.10.51 {\n  hardware ethernet a4:50:46:11:22:33;\n  client-hostname \"Android-Siswa01\";\n}"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Saat WiFi lab lambat atau HP teman tidak dapat IP, bagaimana sikapmu sebagai siswa TKJ membantu teman tersebut?", "a": "Membantu mengecek pengaturan WiFi di HP teman dengan sabar dan memastikan DHCP di HP aktif."}, {"q": "Mengapa kita harus teliti menentukan rentang IP (range) agar tidak bentrok dengan IP Statis milik server atau router?", "a": "Jika bentrok (IP Conflict), koneksi jaringan di kelas bisa terputus atau tidak stabil bagi semua pengguna."}, {"q": "Bagaimana cara melaporkan gangguan DHCP Server kepada guru secara jelas dan informatif?", "a": "Menyebutkan gejala (misal HP tidak dapat IP), sudah mencoba restart layanan, dan menunjukkan hasil status systemctl."}, {"q": "Mengapa kerja sama tim dibutuhkan saat menguji DHCP Server dengan banyak HP siswa?", "a": "Karena pengujian serentak memerlukan koordinasi agar setiap siswa mengecek IP yang didapat di HP masing-masing."}, {"q": "Apa manfaat membiasakan diri memeriksa ulang file konfigurasi sebelum me-restart layanan?", "a": "Mencegah layanan gagal jalan akibat salah ketik tanda titik koma atau kurung kurawal."}], "hardSkills": [{"q": "Jelaskan secara singkat 4 tahapan proses DHCP (DORA) saat HP tersambung ke WiFi!", "a": "Discover (HP mencari server), Offer (Server menawarkan IP), Request (HP meminta IP tersebut), Acknowledge (Server menyetujui peminjaman IP)."}, {"q": "Di mana letak file konfigurasi utama paket isc-dhcp-server di Ubuntu Server?", "a": "/etc/dhcp/dhcpd.conf"}, {"q": "Jelaskan fungsi baris 'range 192.168.10.50 192.168.10.150;' pada dhcpd.conf!", "a": "Menentukan batas awal dan akhir alamat IP yang dibagikan secara otomatis ke client/HP."}, {"q": "Tuliskan perintah untuk me-restart dan mengecek status layanan isc-dhcp-server!", "a": "sudo systemctl restart isc-dhcp-server dan sudo systemctl status isc-dhcp-server."}, {"q": "Bagaimana cara melihat IP Address yang diperoleh HP Android dari DHCP Server?", "a": "Masuk ke Pengaturan WiFi di HP → ketuk nama WiFi yang terhubung → lihat bagian Alamat IP dan Gateway."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

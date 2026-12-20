@@ -137,7 +137,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -155,6 +161,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Layanan Mail Server Lokal (Postfix)", "welcome": "Ubuntu 22.04 LTS — Lab Pengenalan Mail Server", "quickCommands": ["sudo apt install postfix -y", "sudo systemctl status postfix", "mailq", "ss -tlnp | grep 25"], "missions": [{"label": "Install layanan pengiriman email (postfix)", "match": "install postfix"}, {"label": "Cek status aktif Postfix (systemctl status postfix)", "match": "status postfix"}, {"label": "Cek antrean email keluar (mailq)", "match": "mailq"}], "commands": {"sudo apt install postfix -y": "Setting up postfix (3.6.4) — Mode: Local only / Internet Site\nPostfix berhasil dipasang.", "sudo systemctl status postfix": "● postfix.service - Postfix Mail Transport Agent\n   Active: active (running) — Port 25 (SMTP)", "mailq": "Mail queue is empty (Semua pesan berhasil terkirim).", "ss -tlnp | grep 25": "LISTEN 0 100 0.0.0.0:25 0.0.0.0:* users:((\"master\",pid=1420,fd=13))"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa etika menulis subjek dan isi email yang sopan wajib diajarkan kepada siswa SMK?", "a": "Karena di dunia kerja dan magang (PKL), komunikasi resmi dengan perusahaan sering menggunakan email."}, {"q": "Bagaimana sikap seorang admin server terhadap privasi isi kotak masuk email pengguna?", "a": "Wajib menjaga kerahasiaan data pengguna dan tidak membaca isi email orang lain tanpa wewenang."}, {"q": "Mengapa penting memahami perbedaan cara kerja email sebelum menyalahkan jaringan saat email terlambat masuk?", "a": "Agar kita bisa berpikir logis dan mengecek antrean mail (mailq) atau status layanan terlebih dahulu."}, {"q": "Apa manfaat belajar konsep Mail Server meskipun sehari-hari kita sudah memakai Gmail gratis?", "a": "Memahami bagaimana pesan dikirim dan diterima di balik layar sehingga siap mengelola server email kantor/perusahaan."}, {"q": "Jika melihat antrean email menumpuk saat praktik, sikap proaktif apa yang sebaiknya dilakukan?", "a": "Memeriksa status layanan Postfix dan log error lalu melaporkannya saat diskusi kelas."}], "hardSkills": [{"q": "Jelaskan perbedaan tugas protokol SMTP dan IMAP pada Mail Server!", "a": "SMTP (port 25) bertugas mengirim email; IMAP (port 143) bertugas membaca/mengambil email sambil menyinkronkan isi kotak masuk di server."}, {"q": "Apa perbedaan utama antara IMAP dan POP3 saat membuka email di HP?", "a": "IMAP menyimpan salinan email di server sehingga sinkron di semua perangkat; POP3 mengunduh email ke 1 perangkat saja."}, {"q": "Sebutkan pasangan aplikasi populer di Linux Server untuk SMTP dan IMAP!", "a": "Postfix (SMTP) dan Dovecot (IMAP/POP3)."}, {"q": "Perintah apa di Linux untuk melihat apakah masih ada email yang tertahan di antrean keluar?", "a": "mailq"}, {"q": "Berapa nomor port standar untuk protokol SMTP?", "a": "Port 25."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

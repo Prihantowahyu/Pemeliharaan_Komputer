@@ -124,7 +124,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -142,6 +148,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Deploy Web ke Cloud (Git Dasar di Termux HP)", "welcome": "Termux Android HP — Simulasi Mengirim Web ke Cloud GitHub", "quickCommands": ["git status", "git add index.html", "git commit -m \"Upload web sekolah\"", "git push origin main"], "missions": [{"label": "Cek perubahan file (git status)", "match": "git status"}, {"label": "Tambahkan & simpan perubahan (git add & commit)", "match": "commit"}, {"label": "Kirim file web ke server Cloud (git push origin main)", "match": "git push"}], "commands": {"git status": "Untracked files:\n  index.html (Siap diunggah ke Cloud)", "git add index.html": "(File index.html ditandai untuk diunggah)", "git commit -m \"Upload web sekolah\"": "[main 8a2f1c] Upload web sekolah\n 1 file changed, 25 insertions(+)", "git push origin main": "Enumerating objects: 4, done.\nTo https://github.com/siswa-tkj/web-tkj.git\n * [new branch] main -> main\nWebsite berhasil tayang di Cloud!"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana sikap bijak siswa SMK dalam memanfaatkan layanan Cloud gratis (seperti GitHub Pages) untuk portofolio?", "a": "Menggunakannya untuk menayangkan karya web positif, CV online, atau proyek sekolah sebagai bekal melamar kerja/PKL."}, {"q": "Mengapa kita perlu memahami kapan sekolah cukup memakai server lokal dan kapan butuh Cloud Server?", "a": "Agar pengeluaran biaya internet dan sewa server sesuai dengan kebutuhan nyata sekolah."}, {"q": "Apa etika yang harus dijaga saat membuat repositori Public di GitHub?", "a": "Tidak pernah mengunggah password, data pribadi siswa, atau file rahasia ke repositori publik."}, {"q": "Bagaimana menumbuhkan semangat belajar mandiri ketika mengetahui kita bisa membuat website online gratis hanya bermodalkan HP?", "a": "Memanfaatkan waktu luang untuk mencoba membuat halaman web sederhana di HP dan membagikannya ke teman/guru."}, {"q": "Jika teman kesulitan mengunggah file HTML ke GitHub dari browser HP, bagaimana cara kamu membantunya?", "a": "Menunjukkan menu Add file → Upload files di GitHub dan cara mengaktifkan GitHub Pages di Settings."}], "hardSkills": [{"q": "Jelaskan perbedaan antara Server Lokal (On-Premise) dan Cloud Server!", "a": "Server Lokal perangkat fisiknya ada di gedung sekolah sendiri; Cloud Server menyewa server/layanan virtual melalui internet."}, {"q": "Sebutkan 2 contoh layanan hosting statis gratis yang dapat dipakai siswa untuk menayangkan file HTML langsung dari HP!", "a": "GitHub Pages, Vercel, atau Netlify."}, {"q": "Tuliskan urutan 3 perintah dasar Git untuk menandai file, menyimpan commit, dan mengirimnya ke Cloud GitHub!", "a": "git add index.html → git commit -m \"pesan\" → git push origin main."}, {"q": "Perintah Git apa yang dipakai untuk melihat file mana saja yang baru diubah atau belum diunggah?", "a": "git status"}, {"q": "Di menu mana pada repositori GitHub kita mengaktifkan layanan GitHub Pages agar file index.html menjadi website online?", "a": "Menu Settings → Pages → pilih branch main."}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

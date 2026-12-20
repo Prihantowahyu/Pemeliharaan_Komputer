@@ -124,7 +124,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -142,6 +148,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Proyek Server Terpadu Sekolah", "welcome": "Ubuntu 22.04 LTS — Proyek Terintegrasi Server TKJ", "quickCommands": ["sudo systemctl status apache2", "sudo systemctl status smbd", "sudo systemctl status cups", "sudo ufw status", "curl http://192.168.10.1"], "missions": [{"label": "Verifikasi Web Server aktif (status apache2)", "match": "apache2"}, {"label": "Verifikasi File Sharing aktif (status smbd)", "match": "smbd"}, {"label": "Verifikasi Print Server aktif (status cups)", "match": "cups"}, {"label": "Cek Firewall & buka portal web (ufw status / curl)", "match": "curl"}], "commands": {"sudo systemctl status apache2": "● apache2.service — Active: active (running) on port 80", "sudo systemctl status smbd": "● smbd.service — Active: active (running) on port 445", "sudo systemctl status cups": "● cups.service — Active: active (running) on port 631", "sudo ufw status": "Status: active — ALLOW: 22/tcp, 80/tcp, 445/tcp, 631/tcp", "curl http://192.168.10.1": "<h1>Portal Layanan TKJ Aktif!</h1><p>Web, File Sharing & Print Server siap dipakai.</p>"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Dalam proyek membangun server terpadu, mengapa pembagian tugas kelompok yang adil sangat menentukan keberhasilan?", "a": "Karena ada beberapa layanan sekaligus (Web, Samba, Print, Firewall); pembagian tugas membuat pekerjaan selesai tepat waktu dan semua anggota belajar."}, {"q": "Bagaimana sikap teliti dan sabar membantu saat satu layanan berjalan tapi layanan lain terblokir firewall?", "a": "Teknisi tidak menyalahkan teman, melainkan mengecek daftar port di Firewall UFW bersama-sama."}, {"q": "Mengapa dokumentasi singkat (daftar IP, port, dan user) wajib dibuat di akhir proyek?", "a": "Agar hasil proyek mudah dipresentasikan kepada guru dan mudah dirawat di masa depan."}, {"q": "Bagaimana cara mempresentasikan hasil proyek server di depan kelas dengan percaya diri?", "a": "Menjelaskan alur layanan secara runtut lalu mendemonstrasikan pengujian langsung dari HP siswa."}, {"q": "Apa manfaat mengerjakan proyek terintegrasi dibanding hanya latihan perintah terpisah-pisah?", "a": "Siswa memahami bagaimana semua layanan saling terhubung membentuk satu sistem sekolah yang nyata."}], "hardSkills": [{"q": "Jika dalam proyek server terpadu dijalankan Apache2, Samba, dan CUPS bersamaan, port apa saja yang harus dibuka di Firewall UFW?", "a": "Port 22 (SSH), 80 (Apache2 HTTP), 445 (Samba), dan 631 (CUPS Print Server)."}, {"q": "Tuliskan satu perintah untuk mengecek status layanan apache2, smbd, dan cups sekaligus!", "a": "sudo systemctl status apache2 smbd cups"}, {"q": "Apa alamat URL yang diketik di browser HP untuk membuka halaman admin CUPS pada server ber-IP 192.168.10.1?", "a": "http://192.168.10.1:631"}, {"q": "Jika layanan Samba sudah aktif namun HP siswa gagal membukanya karena firewall, perintah UFW apa yang harus dijalankan?", "a": "sudo ufw allow 445/tcp (atau sudo ufw allow Samba)"}, {"q": "Perintah apa yang dipakai untuk menguji apakah Web Server di IP 192.168.10.1 merespons dari terminal?", "a": "curl http://192.168.10.1"}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

@@ -124,7 +124,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -142,6 +148,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Troubleshooting Kasus Server Sekolah", "welcome": "Ubuntu 22.04 LTS — Kasus: Website & File Sharing Tidak Bisa Dibuka!", "quickCommands": ["sudo systemctl status apache2", "df -h", "sudo systemctl restart apache2", "sudo journalctl -u apache2 -n 5"], "missions": [{"label": "Diagnosa status web server (systemctl status apache2)", "match": "status apache2"}, {"label": "Periksa apakah disk penuh (df -h)", "match": "df -h"}, {"label": "Nyalakan ulang layanan (systemctl restart apache2)", "match": "restart apache2"}], "commands": {"sudo systemctl status apache2": "● apache2.service - The Apache HTTP Server\n   Active: inactive (dead) — Layanan sedang mati!", "df -h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        50G   12G   36G  25% / (Disk aman, tidak penuh)", "sudo systemctl restart apache2": "(Berhasil! apache2 sekarang Active: active (running) di port 80)", "sudo journalctl -u apache2 -n 5": "Des 20 08:55:01 server-smk systemd[1]: Started The Apache HTTP Server."}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Saat server mendadak mati atau web tidak bisa dibuka menjelang ujian, mengapa teknisi harus tetap tenang dan tidak panik?", "a": "Kepanikan membuat langkah perbaikan tidak terarah; ketenangan membantu teknisi mengecek masalah secara runtut dari jaringan hingga layanan."}, {"q": "Mengapa mencatat penyebab masalah dan cara mengatasinya (log perbaikan) sangat berguna bagi tim TKJ?", "a": "Jika masalah yang sama muncul lagi di kemudian hari, tim bisa langsung memperbaikinya dengan cepat."}, {"q": "Bagaimana cara berkomunikasi yang baik dengan pengguna (guru/siswa) saat layanan server sedang diperbaiki?", "a": "Menyampaikan perkiraan kondisi dengan jujur dan sopan serta mengabarkan kembali segera setelah layanan normal."}, {"q": "Mengapa sikap pantang menyerah penting saat menghadapi error yang belum pernah ditemui?", "a": "Error adalah bagian alami dari belajar IT; membaca pesan log melatih kemampuan analisis dan kemandirian."}, {"q": "Apa bahayanya jika teknisi langsung menginstal ulang server sebelum mengecek penyebab error sebenarnya?", "a": "Data penting bisa hilang dan waktu terbuang padahal masalahnya mungkin hanya layanan yang belum di-restart."}], "hardSkills": [{"q": "Sebutkan 4 perintah dasar Linux untuk memantau CPU/RAM, sisa RAM, sisa disk, dan status layanan!", "a": "top/htop (CPU & RAM live), free -h (sisa RAM), df -h (sisa disk), dan systemctl status nama_layanan."}, {"q": "Jelaskan 3 langkah sistematis troubleshooting jika website sekolah tidak bisa dibuka dari HP siswa!", "a": "1) Cek koneksi WiFi & ping ke IP server; 2) Cek status layanan web (systemctl status apache2); 3) Baca catatan error di journalctl."}, {"q": "Apa arti status 'inactive (dead)' saat menjalankan 'sudo systemctl status apache2' dan bagaimana memperbaikinya?", "a": "Artinya layanan web server sedang mati; diperbaiki dengan perintah sudo systemctl restart apache2."}, {"q": "Jika muncul pesan error 'No space left on device', perintah apa yang digunakan untuk memastikannya?", "a": "df -h"}, {"q": "Perintah apa yang digunakan untuk melihat 20 baris terakhir catatan error (log) layanan di Ubuntu Server?", "a": "sudo journalctl -xe -n 20"}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({

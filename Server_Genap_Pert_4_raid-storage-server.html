@@ -124,7 +124,13 @@
   </section>
 
   <section class="sc">
-    <h2 class="st"><span class="sn">3</span> Kuis Evaluasi Mandiri (CBT)</h2>
+    <h2 class="st"><span class="sn">3</span> Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:8px">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
+  </section>
+
+  <section class="sc">
+    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
     <div id="cbtAppArea"></div>
   </section>
 
@@ -142,6 +148,9 @@ function toggleFase(header){const body=header.nextElementSibling;const chevron=h
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Cek Penyimpanan & Status RAID 1", "welcome": "Ubuntu 22.04 LTS — Lab Storage & RAID", "quickCommands": ["lsblk", "df -h", "cat /proc/mdstat", "sudo mdadm --detail /dev/md0"], "missions": [{"label": "Lihat daftar hard disk yang terpasang (lsblk)", "match": "lsblk"}, {"label": "Cek status array RAID aktif (cat /proc/mdstat)", "match": "mdstat"}, {"label": "Lihat detail kesehatan RAID 1 (mdadm --detail /dev/md0)", "match": "mdadm"}], "commands": {"lsblk": "NAME   MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINT\nsda      8:0    0  500G  0 disk\n└─md0    9:0    0  500G  0 raid1 /srv/data\nsdb      8:16   0  500G  0 disk\n└─md0    9:0    0  500G  0 raid1 /srv/data", "df -h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/md0        492G   45G  447G  10% /srv/data", "cat /proc/mdstat": "Personalities : [raid1]\nmd0 : active raid1 sdb[1] sda[0]\n      524156928 blocks [2/2] [UU] (Kedua disk sehat!)", "sudo mdadm --detail /dev/md0": "/dev/md0: Raid Level : raid1 | Array Size : 500 GiB | State : clean | Active Devices : 2"}});
+  }
+  if(window.ServerEssayLab){
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa seorang teknisi server harus memikirkan risiko kerusakan hard disk sejak awal merancang server?", "a": "Karena hard disk adalah komponen yang punya usia pakai; perencanaan RAID mencegah hilangnya data penting sekolah saat disk rusak."}, {"q": "Bagaimana cara kamu menjelaskan perbedaan RAID 0 dan RAID 1 kepada kepala lab yang awam teknis?", "a": "RAID 0 ibarat menulis cepat di 2 buku terpisah (kalau 1 hilang, rusak semua); RAID 1 ibarat menulis di 2 buku kembar (kalau 1 hilang, buku satunya masih utuh)."}, {"q": "Mengapa sikap teliti saat memilih nama device disk (/dev/sda vs /dev/sdb) sangat krusial ketika mengelola storage?", "a": "Salah memilih nama disk bisa menyebabkan data di disk utama terformat."}, {"q": "Apa bentuk tanggung jawab siswa saat melihat status RAID dalam kondisi 'degraded' (1 disk rusak)?", "a": "Segera melapor ke guru/admin utama agar disk pengganti disiapkan sebelum disk kedua ikut rusak."}, {"q": "Mengapa kerja sama tim penting saat memantau kapasitas penyimpanan server sekolah?", "a": "Agar tim bisa saling mengingatkan jika kapasitas disk hampir penuh dan segera melakukan pembersihan atau backup."}], "hardSkills": [{"q": "Jelaskan perbedaan utama antara RAID 0, RAID 1, dan RAID 5!", "a": "RAID 0 memecah data untuk kecepatan (tanpa cadangan); RAID 1 menduplikasi data ke 2 disk (aman); RAID 5 menyebar data & paritas ke minimal 3 disk."}, {"q": "Jika kamu memasang 2 hard disk berukuran 500 GB dengan konfigurasi RAID 1, berapa kapasitas efektif yang bisa dipakai menyimpan data?", "a": "500 GB (karena disk kedua berisi salinan cermin dari disk pertama)."}, {"q": "Berapa jumlah minimal hard disk yang dibutuhkan untuk membuat RAID 5?", "a": "3 Hard Disk."}, {"q": "Tuliskan perintah Linux untuk melihat daftar seluruh hard disk dan partisinya dalam bentuk pohon!", "a": "lsblk"}, {"q": "Perintah apa yang digunakan untuk melihat status array Software RAID yang sedang aktif di Linux?", "a": "cat /proc/mdstat"}]});
   }
   if(window.CBTEngine){
     window.CBTEngine.init({
