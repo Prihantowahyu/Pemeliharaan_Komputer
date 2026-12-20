@@ -57,6 +57,23 @@
   .btn{font-family:var(--fm);font-size:12px;font-weight:700;padding:8px 16px;border-radius:var(--r1);text-decoration:none;transition:.2s;display:inline-flex;align-items:center;gap:8px}
   .btn.pr{background:var(--cyan);color:#030712;box-shadow:0 0 16px rgba(0,240,255,.3)}
   .btn.se{background:rgba(13,27,54,.85);border:1px solid var(--border);color:var(--t2)}
+
+  /* ===== VIDEO SECTION (HUD style) ===== */
+  .vid-sc{position:relative;overflow:hidden}
+  .vid-sc::before{content:"";position:absolute;top:-80px;right:-80px;width:240px;height:240px;background:radial-gradient(circle,rgba(0,240,255,.18),transparent 70%);pointer-events:none}
+  .vid-live{margin-left:auto;font-family:var(--fm);font-size:10px;font-weight:700;color:var(--red);background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);padding:3px 10px;border-radius:100px;display:inline-flex;align-items:center;gap:6px}
+  .vid-live i{width:6px;height:6px;border-radius:50%;background:var(--red);animation:vpulse 1.2s infinite}
+  @keyframes vpulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(239,68,68,.6)}50%{opacity:.5;box-shadow:0 0 0 6px rgba(239,68,68,0)}}
+  .vid-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;border:1px solid var(--cyan);box-shadow:0 0 28px rgba(0,240,255,.25),inset 0 0 0 1px rgba(0,240,255,.1);background:#000;cursor:pointer}
+  .vid-frame img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8;transition:.4s}
+  .vid-frame:hover img{opacity:1;transform:scale(1.04)}
+  .vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vid-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,7,18,.75),transparent 55%);pointer-events:none}
+  .vid-frame.playing::after{display:none}
+  .vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:76px;height:76px;border-radius:50%;background:var(--cyan);color:#030712;display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:5px;box-shadow:0 0 0 8px rgba(0,240,255,.2),0 0 30px rgba(0,240,255,.6);transition:.25s;border:0;cursor:pointer}
+  .vid-frame:hover .vid-play{transform:translate(-50%,-50%) scale(1.1)}
+  .vid-cap{position:absolute;left:16px;bottom:12px;z-index:2;font-family:var(--fm);font-size:11px;font-weight:700;color:var(--t1);letter-spacing:.05em}
+  .vid-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 </style>
 <link rel="stylesheet" href="theme.css?v=28">
 </head>
@@ -87,7 +104,7 @@
 
   <section class="sc">
     <h2 class="st"><span class="sn">1</span> Materi Mudah Dipahami & Panduan Praktik HP</h2>
-    
+
     <div class="fase-box f1">
       <div class="fase-header" onclick="toggleFase(this)">
         <div class="fase-num">1</div>
@@ -98,7 +115,7 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        
+
         <p style="color:var(--t2);font-size:14px">Bayangkan sebuah <strong>warung makan</strong>: pelanggan yang memesan makanan disebut <strong>Client</strong> (HP atau laptop kita), sedangkan dapur yang melayani pesanan banyak orang sekaligus disebut <strong>Server</strong>.</p>
         <div class="tip-box info"><strong>💡 Inti Sederhana:</strong> Server adalah komputer (atau perangkat) yang tugasnya <strong>melayani permintaan data</strong> dari banyak perangkat lain secara bersamaan, dan biasanya menyala terus 24 jam.</div>
         <table class="tc">
@@ -119,7 +136,7 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        
+
         <table class="tc">
           <tr><th>Jenis Server</th><th>Fungsi Utama</th><th>Contoh Nyata di Sekolah</th></tr>
           <tr><td><strong>1. File Server</strong></td><td>Menyimpan dan berbagi file/dokumen agar bisa diakses bersama lewat jaringan.</td><td>Folder bersama untuk mengumpulkan tugas atau berbagi modul PDF.</td></tr>
@@ -139,7 +156,7 @@
         <span class="fase-chevron">▼</span>
       </div>
       <div class="fase-body open">
-        
+
         <div class="hp-guide-box">
           <h5>📱 Praktik Tanpa PC Lab (Pakai Aplikasi Termux di HP Android)</h5>
           <p style="color:var(--t2);font-size:13.5px">HP Android sebenarnya memakai sistem Linux! Kamu bisa mengecek spesifikasi CPU, RAM, dan penyimpanan HP-mu layaknya mengecek spesifikasi server sungguhan.</p>
@@ -151,6 +168,21 @@ df -h</pre></div>
         <p style="color:var(--t2);font-size:13px">Penjelasan: <code>uname -a</code> melihat info sistem, <code>nproc</code> melihat jumlah core CPU, <code>free -h</code> melihat kapasitas RAM, dan <code>df -h</code> melihat sisa penyimpanan.</p>
       </div>
     </div>
+  </section>
+
+  <!-- ===== VIDEO PENDUKUNG MATERI ===== -->
+  <section class="sc vid-sc">
+    <h2 class="st"><span class="sn">▶</span> Video Pendukung Materi <span class="vid-live"><i></i>TONTON</span></h2>
+    <p style="color:var(--t2);font-size:13.5px;margin-bottom:14px">Tonton video berikut sebagai penguat pemahaman sebelum masuk ke praktik lab. Tap tombol play untuk memulai.</p>
+    <div class="vid-frame" id="vidFrame" data-id="eRlWCboo7rI">
+      <img src="https://i.ytimg.com/vi/eRlWCboo7rI/hqdefault.jpg" alt="Thumbnail video pengenalan server" loading="lazy">
+      <button class="vid-play" aria-label="Putar video">▶</button>
+      <span class="vid-cap">🎬 VIDEO PEMBELAJARAN · PERTEMUAN 1</span>
+    </div>
+    <div class="vid-actions">
+      <a class="btn se" href="https://youtu.be/eRlWCboo7rI" target="_blank" rel="noopener">↗ Buka di YouTube</a>
+    </div>
+    <div class="tip-box info" style="margin-top:14px"><strong>💡 Tips:</strong> Catat 3 hal penting dari video, lalu bandingkan dengan materi di atas dan jawab soal essay di bawah.</div>
   </section>
 
   <section class="sc">
@@ -175,6 +207,18 @@ df -h</pre></div>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
 function toggleFase(header){const body=header.nextElementSibling;const chevron=header.querySelector('.fase-chevron');const isOpen=body.classList.contains('open');body.classList.toggle('open',!isOpen);chevron.style.transform=isOpen?'rotate(0)':'rotate(-90deg)'}
+
+/* ===== Video: klik untuk putar (thumbnail dulu, iframe dimuat saat di-tap) ===== */
+(function(){
+  const f=document.getElementById('vidFrame');
+  if(!f)return;
+  f.addEventListener('click',function(){
+    if(f.classList.contains('playing'))return;
+    f.classList.add('playing');
+    f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+f.dataset.id+'?autoplay=1&rel=0" title="Video Pembelajaran" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  });
+})();
+
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.ServerHPLab){
     window.ServerHPLab.init({"title": "Simulator Cek Spesifikasi Server di HP", "welcome": "Ubuntu 22.04 LTS — Latihan Mengenal Informasi Sistem Server", "quickCommands": ["uname -a", "nproc", "free -h", "df -h", "uptime"], "missions": [{"label": "Cek identitas sistem operasi server (uname -a)", "match": "uname"}, {"label": "Cek jumlah core CPU dan kapasitas RAM (nproc & free -h)", "match": "free"}, {"label": "Cek sisa ruang penyimpanan disk (df -h)", "match": "df"}], "commands": {"uname -a": "Linux server-smk 5.15.0-generic #1 SMP Ubuntu 22.04 x86_64 GNU/Linux", "nproc": "4 (4 Core Processor siap melayani multi-user)", "free -h": "               total        used        free      shared  buff/cache   available\nMem:           4.0Gi       620Mi       2.6Gi        12Mi       780Mi       3.1Gi\nSwap:          2.0Gi          0B       2.0Gi", "df -h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        50G  6.2G   41G  14% /\ntmpfs           2.0G     0  2.0G   0% /dev/shm", "uptime": " 08:45:12 up 14 days,  3:21,  1 user,  load average: 0.08, 0.05, 0.01"}});
