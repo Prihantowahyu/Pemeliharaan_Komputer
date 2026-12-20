@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bengkel-hw-pwa-v44-encrypted-essays';
+const CACHE_NAME = 'bengkel-hw-pwa-v45-clean';
 
 // DAFTAR LENGKAP SEMUA FILE UNTUK AKSES FULL OFFLINE
 const ASSETS_TO_CACHE = [
@@ -11,8 +11,6 @@ const ASSETS_TO_CACHE = [
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
-  './cbt-anti-cheat.css',
-  './cbt-anti-cheat.js',
   './server-hp-lab.css',
   './server-hp-lab.js',
   './LKPD_BIOS_UEFI.pdf',
