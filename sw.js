@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bengkel-hw-pwa-v40-spacious-clean-card-layout';
+const CACHE_NAME = 'bengkel-hw-pwa-v41-server-hp-lab';
 
 // DAFTAR LENGKAP SEMUA FILE UNTUK AKSES FULL OFFLINE
 const ASSETS_TO_CACHE = [
@@ -13,6 +13,8 @@ const ASSETS_TO_CACHE = [
   './icon-512.png',
   './cbt-anti-cheat.css',
   './cbt-anti-cheat.js',
+  './server-hp-lab.css',
+  './server-hp-lab.js',
   './LKPD_BIOS_UEFI.pdf',
   './LKPD_BIOS_UEFI.docx',
 

@@ -3504,10 +3504,10 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           <span class="card-title-icon" style="color:var(--cyan);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
           </span>
-          Konsep Dasar Infrastruktur Server &amp; Data Center
+          Pengenalan Server &amp; Jenis Layanan Dasar
         </h3>
         <p class="card-desc">
-          Arsitektur server (Bare metal, VM, Cloud), komponen fisik data center (Rack 42U, PDU, Cooling, Online UPS), dan standar keandalan Tier 1 s.d Tier 4.
+          Mengenal perbedaan PC biasa vs Server dengan bahasa sederhana, fungsi File Server, Print Server, Web Server, serta simulator cek spesifikasi via HP.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Pert_1_konsep-dasar-server-datacenter.html">
@@ -3537,10 +3537,10 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           <span class="card-title-icon" style="color:var(--emerald);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
           </span>
-          Instalasi OS Linux Server &amp; Konfigurasi IP
+          Persiapan &amp; Instalasi OS Ubuntu Server Sederhana
         </h3>
         <p class="card-desc">
-          Instalasi Ubuntu Server / Debian, partisi LVM, pengaturan Static IP Address via Netplan YAML, hostname permanen, dan update repositori paket APT.
+          Syarat hardware &amp; software instalasi server, langkah instalasi Ubuntu Server yang aman, IP Statis, OpenSSH, dan simulator verifikasi di HP.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Pert_2_instalasi-linux-server.html">
@@ -3685,7 +3685,7 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           Konfigurasi Web Server (Apache &amp; Nginx)
         </h3>
         <p class="card-desc">
-          Instalasi web server, struktur direktori DocumentRoot, implementasi Virtual Host multi-domain dalam satu IP, dan penyesuaian hak akses direktori www-data.
+          Web Server Apache2 &amp; praktik langsung menyalakan Web Server mini sendiri di HP Android menggunakan Termux lalu membukanya di Chrome HP.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Pert_6_konfigurasi-web-server-apache-nginx.html">
@@ -3718,7 +3718,7 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           Konfigurasi FTP Server (vsftpd)
         </h3>
         <p class="card-desc">
-          Instalasi VSFTPD, isolasi keamanan Chroot Jail user, pengaturan port pasif FTP, dan pengujian transfer file (Upload/Download) menggunakan client FileZilla.
+          Fungsi FTP Server (vsftpd) untuk upload/download file jaringan dan cara mengakses folder FTP langsung dari aplikasi File Manager HP Android.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Pert_7_konfigurasi-ftp-server-vsftpd.html">
@@ -3781,10 +3781,10 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           <span class="card-title-icon" style="color:var(--emerald);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
           </span>
-          Konfigurasi File Sharing Server (Samba &amp; NFS)
+          File Sharing (Samba &amp; NFS) &amp; Print Server (CUPS)
         </h3>
         <p class="card-desc">
-          Penyimpanan terpusat cross-platform: Samba SMB/CIFS untuk client Windows Explorer dan Network File System (NFS) untuk koneksi cepat client Linux.
+          Berbagi folder via Samba (bisa dibuka dari HP Android &amp; Windows) dan NFS, serta konfigurasi Print Server CUPS untuk berbagi 1 printer jaringan.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Pert_9_konfigurasi-file-sharing-samba-nfs.html">
@@ -3817,7 +3817,7 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           Monitoring Kinerja &amp; Troubleshooting Layanan Server
         </h3>
         <p class="card-desc">
-          Monitoring CPU/RAM (htop), analisis log layanan real-time (journalctl, syslog), pemecahan kasus gangguan server, dan pengenalan dashboard Grafana/Zabbix.
+          Mengecek kesehatan CPU, RAM, &amp; Disk (top, free -h, df -h), cek status layanan (systemctl), dan langkah cepat mengatasi error server dari simulator HP.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Pert_10_monitoring-troubleshooting-server.html" style="background:linear-gradient(135deg, #00f0ff, #ef4444);">
@@ -3868,10 +3868,10 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           <span class="card-title-icon" style="color:var(--violet);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
           </span>
-          Virtualisasi Server (VirtualBox &amp; Proxmox)
+          Virtualisasi Server &amp; Print Server Jaringan (CUPS)
         </h3>
         <p class="card-desc">
-          Konsep virtualisasi, perbedaan Hypervisor Tipe 1 dan 2, instalasi &amp; konfigurasi VirtualBox/Proxmox, serta manajemen resource VM (CPU, RAM, Storage).
+          Konsep virtualisasi sederhana (1 PC jadi banyak server), pengelolaan VM, serta pendalaman Print Server CUPS &amp; antrean cetak jaringan.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Genap_Pert_1_virtualisasi-server.html">
@@ -3937,7 +3937,7 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           Remote Access Server (SSH &amp; Remote Desktop)
         </h3>
         <p class="card-desc">
-          Konfigurasi SSH server aman, autentikasi berbasis key RSA 4096-bit, pembatasan akses port/user, proteksi fail2ban dari brute-force, serta remote desktop GUI (xRDP).
+          Mengendalikan server Ubuntu dari jarak jauh pakai HP Android (JuiceSSH / Termux) lewat port 22 serta tips keamanan dasar agar remote server tetap aman.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Genap_Pert_3_remote-access-ssh-rdp.html">
@@ -4116,7 +4116,7 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           Pengenalan Cloud Computing Dasar (IaaS, PaaS, SaaS)
         </h3>
         <p class="card-desc">
-          Model layanan cloud (IaaS/PaaS/SaaS), model deployment (Public/Private/Hybrid), pengenalan platform cloud populer, dan pembuatan instance VPS tier gratis.
+          Perbedaan Server Lokal vs Cloud Server, serta praktik gratis menayangkan halaman website buatan siswa ke internet lewat GitHub Pages langsung dari HP.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Genap_Pert_8_cloud-computing-dasar.html">
@@ -4149,7 +4149,7 @@ PIN BAWAH:  [ Pin 1: +HDD LED   ] [ Pin 3: -HDD LED   ] [ Pin 5: Reset SW - ] [ 
           Proyek Akhir: Infrastruktur Server Terintegrasi
         </h3>
         <p class="card-desc">
-          Merancang topologi enterprise terpadu, implementasi minimal 3 layanan terintegrasi (DNS + Web HTTPS + DB + File Sharing), dan penyusunan dokumentasi teknis.
+          Proyek mini menggabungkan Web Server, File Sharing Samba, Print Server CUPS, dan Firewall UFW dalam satu simulasi terpadu yang bisa diuji dari HP.
         </p>
         <div class="card-actions-row">
           <a class="btn-launch" href="./Server_Genap_Pert_9_proyek-infrastruktur-terintegrasi.html">
