@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bengkel-hw-pwa-v43-essay-all-modules';
+const CACHE_NAME = 'bengkel-hw-pwa-v44-encrypted-essays';
 
 // DAFTAR LENGKAP SEMUA FILE UNTUK AKSES FULL OFFLINE
 const ASSETS_TO_CACHE = [
