@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -139,18 +138,12 @@ curl http://192.168.10.1</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_8_cloud-computing-dasar.html" class="btn se">← Genap Pert. 8: Cloud Computing</a>
     <a href="Server_Genap_Pert_10_simulasi-uji-kompetensi.html" class="btn pr">Genap Pert. 10: Simulasi UKK →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -161,15 +154,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Dalam proyek membangun server terpadu, mengapa pembagian tugas kelompok yang adil sangat menentukan keberhasilan?", "a": "Karena ada beberapa layanan sekaligus (Web, Samba, Print, Firewall); pembagian tugas membuat pekerjaan selesai tepat waktu dan semua anggota belajar."}, {"q": "Bagaimana sikap teliti dan sabar membantu saat satu layanan berjalan tapi layanan lain terblokir firewall?", "a": "Teknisi tidak menyalahkan teman, melainkan mengecek daftar port di Firewall UFW bersama-sama."}, {"q": "Mengapa dokumentasi singkat (daftar IP, port, dan user) wajib dibuat di akhir proyek?", "a": "Agar hasil proyek mudah dipresentasikan kepada guru dan mudah dirawat di masa depan."}, {"q": "Bagaimana cara mempresentasikan hasil proyek server di depan kelas dengan percaya diri?", "a": "Menjelaskan alur layanan secara runtut lalu mendemonstrasikan pengujian langsung dari HP siswa."}, {"q": "Apa manfaat mengerjakan proyek terintegrasi dibanding hanya latihan perintah terpisah-pisah?", "a": "Siswa memahami bagaimana semua layanan saling terhubung membentuk satu sistem sekolah yang nyata."}], "hardSkills": [{"q": "Jika dalam proyek server terpadu dijalankan Apache2, Samba, dan CUPS bersamaan, port apa saja yang harus dibuka di Firewall UFW?", "a": "Port 22 (SSH), 80 (Apache2 HTTP), 445 (Samba), dan 631 (CUPS Print Server)."}, {"q": "Tuliskan satu perintah untuk mengecek status layanan apache2, smbd, dan cups sekaligus!", "a": "sudo systemctl status apache2 smbd cups"}, {"q": "Apa alamat URL yang diketik di browser HP untuk membuka halaman admin CUPS pada server ber-IP 192.168.10.1?", "a": "http://192.168.10.1:631"}, {"q": "Jika layanan Samba sudah aktif namun HP siswa gagal membukanya karena firewall, perintah UFW apa yang harus dijalankan?", "a": "sudo ufw allow 445/tcp (atau sudo ufw allow Samba)"}, {"q": "Perintah apa yang dipakai untuk menguji apakah Web Server di IP 192.168.10.1 merespons dari terminal?", "a": "curl http://192.168.10.1"}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 9: Proyek Server Terpadu",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Jika di proyek server sekolah layanan Samba sudah aktif, tetapi HP siswa tetap gagal membukanya karena terblokir Firewall UFW, port yang perlu dibuka adalah?", "options": ["Port 445/tcp (atau ufw allow Samba)", "Port 25/tcp", "Port 3306/tcp", "Port 110/tcp"], "correctIndex": 0, "explanation": "Samba/SMB modern berjalan pada port 445/tcp."}, {"question": "Urutan kerja paling tepat setelah mengubah konfigurasi layanan di Ubuntu Server adalah?", "options": ["Cek sintaks lalu restart layanan (systemctl restart) dan uji dari client/HP", "Langsung matikan listrik server", "Hapus semua file konfigurasi", "Ganti kabel monitor"], "correctIndex": 0, "explanation": "Perubahan konfigurasi baru berlaku setelah layanan di-restart dan diuji."}, {"question": "Untuk memastikan Web Server, Samba, dan CUPS berjalan bersamaan, perintah pengecekan status layanan di Ubuntu adalah?", "options": ["sudo systemctl status apache2 smbd cups", "free -h", "ls -la", "adduser"], "correctIndex": 0, "explanation": "systemctl status dapat memeriksa beberapa nama unit service sekaligus."}, {"question": "Alamat URL yang diketik di browser HP untuk mengakses halaman admin Print Server CUPS di IP 192.168.10.1 adalah?", "options": ["http://192.168.10.1:631", "http://192.168.10.1:21", "http://192.168.10.1:22", "http://192.168.10.1:53"], "correctIndex": 0, "explanation": "CUPS Web UI berjalan di port 631."}]
-    });
   }
 });
 </script>

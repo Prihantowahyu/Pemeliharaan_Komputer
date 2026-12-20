@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -139,18 +138,12 @@ tar -xzvf backup_web.tar.gz -C /
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_4_raid-storage-server.html" class="btn se">← Genap Pert. 4: Storage & RAID</a>
     <a href="Server_Genap_Pert_6_keamanan-firewall-ssl-tls.html" class="btn pr">Genap Pert. 6: Firewall & Keamanan →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -161,15 +154,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa kebiasaan melakukan backup data sebelum melakukan perubahan besar mencerminkan sikap profesional teknisi?", "a": "Karena teknisi profesional selalu menyiapkan rencana penyelamatan jika terjadi kegagalan atau salah konfigurasi."}, {"q": "Mengapa disiplin jadwal backup (misalnya setiap malam) jauh lebih baik daripada backup yang hanya dilakukan saat ingat?", "a": "Jika terjadi kerusakan mendadak, data yang hilang maksimal hanya data hari itu, bukan data berbulan-bulan."}, {"q": "Bagaimana sikap jujur jika kamu tidak sengaja menghapus folder latihan sebelum sempat di-backup?", "a": "Mengakui kesalahan kepada guru dan mencoba memulihkan dari arsip backup terakhir yang tersedia."}, {"q": "Mengapa penting menguji hasil file backup (tes restore) dan bukan sekadar melihat file .tar.gz sudah terbentuk?", "a": "Untuk memastikan arsip backup tidak rusak (corrupt) dan benar-benar bisa dipakai saat darurat."}, {"q": "Bagaimana kamu menerapkan prinsip backup 3-2-1 untuk tugas sekolahmu sendiri di HP?", "a": "Menyimpan file tugas di memori HP, menyalinnya ke laptop/flashdisk, dan mencadangkannya ke Google Drive."}], "hardSkills": [{"q": "Jelaskan arti aturan emas Backup 3-2-1!", "a": "Simpan 3 salinan data, pada 2 jenis media penyimpanan berbeda, dengan 1 salinan berada di lokasi terpisah (offsite/cloud)."}, {"q": "Mengapa RAID 1 tidak bisa menggantikan fungsi Backup?", "a": "Karena jika file terhapus oleh user atau terkena virus, RAID langsung menyalin penghapusan tersebut ke kedua disk."}, {"q": "Tuliskan perintah Linux untuk membuat file arsip backup terkompresi bernama 'backup_web.tar.gz' dari folder '/var/www/html'!", "a": "tar -czvf backup_web.tar.gz /var/www/html"}, {"q": "Tuliskan perintah untuk mengekstrak (restore) file 'backup_web.tar.gz'!", "a": "tar -xzvf backup_web.tar.gz"}, {"q": "Layanan apa di Linux yang digunakan untuk menjalankan perintah backup secara otomatis sesuai jadwal?", "a": "Cron / Crontab (dilihat dengan crontab -l)."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 5: Backup & Restore",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Perintah di Linux untuk mengarsipkan sekaligus mengompres folder menjadi file .tar.gz adalah?", "options": ["tar -czvf nama_backup.tar.gz folder_sumber", "rm -rf folder_sumber", "chmod 777 folder_sumber", "ping folder_sumber"], "correctIndex": 0, "explanation": "Opsi -czvf berarti Create, gzip, Verbose, File."}, {"question": "Layanan bawaan Linux yang dipakai untuk menjalankan perintah backup secara otomatis sesuai jadwal jam/hari tertentu adalah?", "options": ["Cron / Crontab", "CUPS", "Samba", "Apache2"], "correctIndex": 0, "explanation": "Crontab mengatur penjadwalan tugas otomatis di Linux."}, {"question": "Dalam aturan backup 3-2-1, angka '1' berarti?", "options": ["Minimal 1 salinan backup disimpan di lokasi terpisah (offsite / cloud)", "Hanya 1 orang yang boleh punya password", "Backup dilakukan 1 tahun sekali", "Memakai 1 hard disk saja"], "correctIndex": 0, "explanation": "1 salinan offsite melindungi data jika terjadi musibah fisik seperti kebakaran atau pencurian di gedung sekolah."}, {"question": "Proses mengembalikan data dari file cadangan karena file asli rusak atau terhapus disebut?", "options": ["Restore", "Format", "Ping", "Routing"], "correctIndex": 0, "explanation": "Restore adalah pemulihan data dari arsip backup."}]
-    });
   }
 });
 </script>

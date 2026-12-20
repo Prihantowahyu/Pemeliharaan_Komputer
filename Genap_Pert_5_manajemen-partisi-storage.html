@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./cbt-anti-cheat.css">
+<link rel="stylesheet" href="./server-hp-lab.css">
 <style>
   :root {
     --bg-void: #030712;
@@ -543,12 +543,10 @@ function printL5() {
   </section>
 
   <!-- CBT ULANGAN HARIAN & UJIAN PRAKTIK ANTI-CURANG -->
-  <section id="cbt-exam-section">
-    <div class="sec-tag">Evaluasi Mandiri &amp; CBT</div>
-    <h2>Ulangan Harian &amp; Uji Praktik Mandiri (Anti-Cheat CBT)</h2>
-    <p class="sec-desc">Sistem evaluasi interaktif terproteksi anti-kecurangan (Fullscreen Lockdown, Tab-Switch Detection, Acak Soal &amp; Pilihan, Rekap Nilai Otomatis &amp; Cetak Berita Acara Guru).</p>
-    
-    <div id="cbtAppArea"></div>
+  <section class="card reveal" style="background:rgba(11,22,44,0.82);border:1px solid rgba(0,240,255,0.22);border-radius:20px;padding:24px 20px;margin:24px 0;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;color:#f8fafc;">📝 Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:14px;">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
   </section>
 
   <!-- RUBRIK PENILAIAN GURU -->
@@ -574,18 +572,11 @@ function printL5() {
   </footer>
 </div>
 
-<script src="./cbt-anti-cheat.js"></script>
+<script src="./server-hp-lab.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.CBTEngine) {
-    window.CBTEngine.init({
-      cbtKey: 'gn5',
-      containerId: 'cbtAppArea',
-      title: 'Manajemen Partisi &amp; Optimasi Storage (HDD / SSD / NVMe)',
-      subject: 'Pemeliharaan Komputer & Jaringan',
-      durationMinutes: 30,
-      questions: [{"question": "Berapa batasan kapasitas maksimal satu media penyimpanan (disk) yang menggunakan skema partisi MBR (Master Boot Record)?", "options": ["512 Gigabyte", "2 Terabyte (2 TB)", "128 Terabyte", "9.4 Zettabyte"], "correctIndex": 1, "explanation": "MBR menggunakan alamat sektor 32-bit (2^32 × 512 byte = 2.19 TB), sehingga kapasitas di atas 2 TB tidak dapat dialokasikan."}, {"question": "Berapa jumlah maksimal partisi primer (Primary Partition) yang dapat dibuat pada sebuah disk berskema GPT (GUID Partition Table)?", "options": ["Hanya 4 partisi", "Hingga 128 partisi primer tanpa memerlukan partisi extended", "Hanya 1 partisi", "Maksimal 16 partisi"], "correctIndex": 1, "explanation": "Skema GPT standar Windows mendukung hingga 128 partisi primer independen yang masing-masing memiliki GUID unik."}, {"question": "Pada tabel atribut kesehatan S.M.A.R.T., atribut ID 05 'Reallocated Sectors Count' yang memiliki nilai Raw Data > 0 pada HDD menandakan apa?", "options": ["Harddisk dalam kondisi 100% baru dan sehat", "Terdapat sektor fisik piringan magnetik yang rusak (bad sector) dan telah dialihkan ke sektor cadangan — sinyal bahaya untuk segera backup data", "Kapasitas harddisk bertambah secara otomatis", "Kabel SATA harddisk kendor"], "correctIndex": 1, "explanation": "Reallocated sector adalah bad sector fisik permanen. Adanya nilai ini menunjukkan degradasi piringan magnetik yang berisiko data loss."}, {"question": "Fitur sistem operasi apa yang wajib aktif pada SSD untuk memberi tahu controller blok memori mana yang sudah tidak terpakai agar performa write tetap kencang?", "options": ["Defragmenter", "TRIM Command", "ReadyBoost", "Disk Compression"], "correctIndex": 1, "explanation": "TRIM membersihkan sel flash NAND yang telah dihapus di level OS saat komputer idle sehingga saat ada penulisan baru tidak perlu siklus erase lambat."}, {"question": "Mengapa media penyimpanan SSD sangat dilarang untuk di-defragmentasi (Defrag) menggunakan software defrag HDD tradisional?", "options": ["Karena SSD tidak memiliki file system", "Karena SSD tidak memiliki latency mekanis piringan berputar, dan defrag hanya menambah beban siklus tulis (write cycle) yang mempercepat keausan sel NAND", "Karena proses defrag akan menghapus seluruh isi partisi SSD", "Karena proses defrag membutuhkan waktu 3 hari"], "correctIndex": 1, "explanation": "SSD mengakses semua blok memori dengan kecepatan sama instan. Defrag menambah Terabytes Written (TBW) yang memotong umur pakai SSD."}, {"question": "Berapa batas ukuran maksimal untuk satu file tunggal yang dapat disimpan pada sistem file FAT32?", "options": ["700 Megabyte", "4 Gigabyte (4 GB)", "2 Terabyte", "Tidak terbatas"], "correctIndex": 1, "explanation": "Sistem file FAT32 memiliki batasan arsitektur 32-bit ukuran file maksimal 4.294.967.295 byte (~4 GB). File ISO/Video >4GB wajib memakai NTFS/exFAT."}, {"question": "Tool command line bawaan Windows apa yang dapat mengonversi disk MBR menjadi GPT tanpa menghapus data partisi di dalamnya?", "options": ["format.exe", "MBR2GPT.exe", "convert.exe /fat32", "fdisk.exe"], "correctIndex": 1, "explanation": "MBR2GPT.exe memvalidasi dan mengubah struktur layout disk MBR ke GPT secara live tanpa merusak data OS Windows."}, {"question": "Perintah Diskpart apa yang digunakan untuk mengecilkan ukuran partisi aktif sebesar 50 GB guna membuat partisi baru?", "options": ["format quick", "shrink desired=51200", "extend size=51200", "delete partition override"], "correctIndex": 1, "explanation": "Perintah shrink desired=51200 memotong 51.200 MB (50 GB) dari partisi terpilih menjadi Unallocated Space."}, {"question": "Sistem file modern bawaan Windows yang mendukung fitur hak akses keamanan file (ACL Permissions), enkripsi EFS, dan pencatatan transaksi data (Journaling) adalah?", "options": ["FAT16", "NTFS (New Technology File System)", "exFAT", "ext2"], "correctIndex": 1, "explanation": "NTFS memiliki fitur journaling yang mencegah korupsi data saat listrik padam tiba-tiba serta mendukung permission multi-user."}, {"question": "Untuk mengecek apakah perintah TRIM pada Windows sudah aktif, perintah CMD Administrator yang benar adalah?", "options": ["trim /check", "fsutil behavior query DisableDeleteNotify (nilai 0 = TRIM Aktif)", "diskpart /trim", "chkdsk /trim:on"], "correctIndex": 1, "explanation": "Output DisableDeleteNotify = 0 menandakan bahwa notifikasi TRIM diaktifkan dan dikirimkan ke SSD setiap ada file yang dihapus."}]
-    });
+  if (window.ServerEssayLab) {
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa ketelitian membaca huruf drive (C:, D:, E:) wajib dimiliki sebelum menekan tombol Format atau Delete Volume?", "a": "Kesalahan memilih huruf partisi dapat menghapus data penting pengguna secara permanen."}, {"q": "Bagaimana cara menyarankan pembagian partisi yang rapi kepada teman yang baru membeli laptop 512 GB?", "a": "Menyarankan memisahkan partisi C: untuk Windows/aplikasi dan partisi D: untuk data tugas agar aman saat instal ulang."}, {"q": "Mengapa kita harus membackup data terlebih dahulu sebelum mengubah ukuran partisi (shrink/extend)?", "a": "Jika terjadi mati listrik saat proses geser partisi berlangsung, tabel partisi berisiko rusak."}, {"q": "Bagaimana sikap tanggung jawab saat menggunakan Diskpart di Command Prompt?", "a": "Selalu menjalankan 'list disk' dan 'detail disk' untuk memastikan target disk sudah 100% benar sebelum perintah 'clean'."}, {"q": "Mengapa menghapus file sementara dan file besar yang tidak terpakai secara berkala membantu menjaga performa SSD?", "a": "SSD membutuhkan ruang kosong yang cukup agar performanya tetap cepat dan tidak cepat aus."}], "hardSkills": [{"q": "Jelaskan fungsi fitur 'Shrink Volume' dan 'Extend Volume' pada Disk Management Windows!", "a": "Shrink Volume mengecilkan ukuran partisi untuk mengambil ruang kosong (Unallocated); Extend Volume memperbesar partisi menggunakan ruang Unallocated di sebelahnya."}, {"q": "Apa perbedaan file system NTFS, FAT32, dan exFAT pada flashdisk/hard disk?", "a": "FAT32 kompatibel luas tapi batas file maks 4 GB; exFAT cocok untuk flashdisk besar (>4 GB per file) lintas Windows/Mac; NTFS standar internal Windows dengan keamanan lengkap."}, {"q": "Tuliskan 3 perintah awal pada utilitas Diskpart untuk melihat daftar disk dan memilih disk nomor 1!", "a": "diskpart → list disk → select disk 1."}, {"q": "Mengapa disarankan menyisakan ruang kosong minimal 15–20% pada partisi sistem (C:)?", "a": "Untuk ruang kerja file sementara Windows, virtual memory (pagefile), dan menjaga kecepatan tulis SSD."}, {"q": "Apa arti status 'Unallocated Space' di Disk Management?", "a": "Ruang penyimpanan pada disk yang belum dibuatkan partisi dan belum diformat sehingga belum bisa dipakai menyimpan file."}]});
   }
 });
 </script>

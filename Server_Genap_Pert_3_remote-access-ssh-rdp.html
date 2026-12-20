@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -157,18 +156,12 @@ PermitRootLogin no</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_2_database-server-mysql-postgresql.html" class="btn se">← Genap Pert. 2: Database Server</a>
     <a href="Server_Genap_Pert_4_raid-storage-server.html" class="btn pr">Genap Pert. 4: Penyimpanan & RAID →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -179,15 +172,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa siswa tidak boleh membagikan password akses SSH server lab kepada orang di luar kelas?", "a": "Untuk mencegah pihak tidak berwenang masuk dan mengubah konfigurasi server lab."}, {"q": "Bagaimana sikap tertib saat 36 siswa meremote 1 server yang sama melalui HP masing-masing?", "a": "Hanya bekerja di folder/akun masing-masing, tidak mematikan server, dan mengikuti aba-aba guru."}, {"q": "Mengapa kemampuan meremote server lewat HP sangat berguna saat teknisi sedang berada di luar ruang server?", "a": "Teknisi bisa langsung mengecek status layanan atau me-restart aplikasi yang macet dengan cepat tanpa harus ke ruang server."}, {"q": "Apa etika yang harus dilakukan setelah selesai meremote server dari HP?", "a": "Selalu keluar dengan perintah 'exit' agar sesi terminal tertutup rapi dan tidak membebani server."}, {"q": "Jika koneksi SSH dari HP tiba-tiba terputus saat praktik, langkah tenang apa yang sebaiknya dilakukan?", "a": "Cek kembali koneksi WiFi HP ke lab, tes ping ke IP server, lalu login ulang via SSH."}], "hardSkills": [{"q": "Apa kepanjangan SSH dan mengapa SSH lebih aman daripada Telnet?", "a": "Secure Shell; SSH mengenkripsi seluruh data dan password yang dikirim melalui jaringan sehingga aman dari penyadapan."}, {"q": "Berapa nomor port standar untuk layanan SSH?", "a": "Port 22."}, {"q": "Tuliskan perintah di Termux HP untuk meremote user 'siswa01' pada server ber-IP 192.168.10.1!", "a": "ssh siswa01@192.168.10.1"}, {"q": "Apa fungsi pengaturan 'PermitRootLogin no' di dalam file /etc/ssh/sshd_config?", "a": "Melarang login langsung menggunakan akun root lewat SSH demi keamanan."}, {"q": "Sebutkan 2 aplikasi Android di HP yang dapat digunakan siswa untuk meremote server via SSH!", "a": "Termux dan JuiceSSH."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 3: Remote Access SSH",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Nomor port standar yang digunakan layanan SSH untuk meremote server secara aman adalah?", "options": ["22", "80", "21", "631"], "correctIndex": 0, "explanation": "SSH menggunakan port default 22 dengan enkripsi."}, {"question": "Perintah yang diketik di Termux HP Android untuk meremote user 'siswa01' di server IP 192.168.10.1 adalah?", "options": ["ssh siswa01@192.168.10.1", "ping siswa01@192.168.10.1", "http://192.168.10.1", "mkdir siswa01"], "correctIndex": 0, "explanation": "Format dasar perintah SSH adalah ssh username@ip_server."}, {"question": "Mengapa di file sshd_config disarankan mengatur 'PermitRootLogin no'?", "options": ["Untuk mencegah peretas mencoba menebak password akun tertinggi (root) secara langsung", "Agar server mati otomatis", "Agar WiFi lebih cepat", "Agar printer bisa mencetak"], "correctIndex": 0, "explanation": "Menonaktifkan login langsung root memaksa pengguna masuk lewat akun biasa terlebih dahulu."}, {"question": "Perintah untuk keluar dari sesi remote SSH dengan aman adalah?", "options": ["exit", "shutdown", "rm -rf", "clear"], "correctIndex": 0, "explanation": "exit menutup koneksi SSH tanpa mematikan server."}]
-    });
   }
 });
 </script>

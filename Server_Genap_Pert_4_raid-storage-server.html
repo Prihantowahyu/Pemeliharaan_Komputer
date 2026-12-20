@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -140,18 +139,12 @@ cat /proc/mdstat</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_3_remote-access-ssh-rdp.html" class="btn se">← Genap Pert. 3: Remote SSH</a>
     <a href="Server_Genap_Pert_5_backup-disaster-recovery.html" class="btn pr">Genap Pert. 5: Backup & Restore →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -162,15 +155,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa seorang teknisi server harus memikirkan risiko kerusakan hard disk sejak awal merancang server?", "a": "Karena hard disk adalah komponen yang punya usia pakai; perencanaan RAID mencegah hilangnya data penting sekolah saat disk rusak."}, {"q": "Bagaimana cara kamu menjelaskan perbedaan RAID 0 dan RAID 1 kepada kepala lab yang awam teknis?", "a": "RAID 0 ibarat menulis cepat di 2 buku terpisah (kalau 1 hilang, rusak semua); RAID 1 ibarat menulis di 2 buku kembar (kalau 1 hilang, buku satunya masih utuh)."}, {"q": "Mengapa sikap teliti saat memilih nama device disk (/dev/sda vs /dev/sdb) sangat krusial ketika mengelola storage?", "a": "Salah memilih nama disk bisa menyebabkan data di disk utama terformat."}, {"q": "Apa bentuk tanggung jawab siswa saat melihat status RAID dalam kondisi 'degraded' (1 disk rusak)?", "a": "Segera melapor ke guru/admin utama agar disk pengganti disiapkan sebelum disk kedua ikut rusak."}, {"q": "Mengapa kerja sama tim penting saat memantau kapasitas penyimpanan server sekolah?", "a": "Agar tim bisa saling mengingatkan jika kapasitas disk hampir penuh dan segera melakukan pembersihan atau backup."}], "hardSkills": [{"q": "Jelaskan perbedaan utama antara RAID 0, RAID 1, dan RAID 5!", "a": "RAID 0 memecah data untuk kecepatan (tanpa cadangan); RAID 1 menduplikasi data ke 2 disk (aman); RAID 5 menyebar data & paritas ke minimal 3 disk."}, {"q": "Jika kamu memasang 2 hard disk berukuran 500 GB dengan konfigurasi RAID 1, berapa kapasitas efektif yang bisa dipakai menyimpan data?", "a": "500 GB (karena disk kedua berisi salinan cermin dari disk pertama)."}, {"q": "Berapa jumlah minimal hard disk yang dibutuhkan untuk membuat RAID 5?", "a": "3 Hard Disk."}, {"q": "Tuliskan perintah Linux untuk melihat daftar seluruh hard disk dan partisinya dalam bentuk pohon!", "a": "lsblk"}, {"q": "Perintah apa yang digunakan untuk melihat status array Software RAID yang sedang aktif di Linux?", "a": "cat /proc/mdstat"}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 4: Storage & RAID",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Jika sekolah memiliki 2 buah hard disk 500 GB dan ingin data tetap aman meskipun salah satu hard disk mati (sistem cermin), tipe RAID yang dipilih adalah?", "options": ["RAID 1 (Mirroring)", "RAID 0 (Striping)", "Single Disk", "RAM Disk"], "correctIndex": 0, "explanation": "RAID 1 menduplikasi data secara identik ke dua disk sehingga tahan terhadap kerusakan 1 disk."}, {"question": "Jika kita memasang 2 hard disk 500 GB dalam mode RAID 1, berapa total kapasitas penyimpanan efektif yang bisa dipakai?", "options": ["500 GB", "1000 GB", "250 GB", "1500 GB"], "correctIndex": 0, "explanation": "Pada RAID 1, disk kedua berfungsi sebagai cermin cadangan sehingga kapasitas pakai tetap sebesar 1 disk (500 GB)."}, {"question": "Perintah di Linux untuk melihat daftar seluruh hard disk dan partisi yang terpasang dalam bentuk pohon adalah?", "options": ["lsblk", "ip a", "nslookup", "top"], "correctIndex": 0, "explanation": "lsblk (list block devices) menampilkan semua disk dan partisinya."}, {"question": "Minimal jumlah hard disk yang dibutuhkan untuk membuat RAID 5 adalah?", "options": ["3 Disk", "1 Disk", "2 Disk", "10 Disk"], "correctIndex": 0, "explanation": "RAID 5 membutuhkan minimal 3 disk untuk menyimpan data dan blok paritas."}]
-    });
   }
 });
 </script>

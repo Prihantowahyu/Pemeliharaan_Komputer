@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -139,18 +138,12 @@
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_9_konfigurasi-file-sharing-samba-nfs.html" class="btn se">← Pert. 9: File Sharing & Print Server</a>
     <a href="Server_Genap_Pert_1_virtualisasi-server.html" class="btn pr">Lanjut Semester Genap: Pert. 1 →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -161,15 +154,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Saat server mendadak mati atau web tidak bisa dibuka menjelang ujian, mengapa teknisi harus tetap tenang dan tidak panik?", "a": "Kepanikan membuat langkah perbaikan tidak terarah; ketenangan membantu teknisi mengecek masalah secara runtut dari jaringan hingga layanan."}, {"q": "Mengapa mencatat penyebab masalah dan cara mengatasinya (log perbaikan) sangat berguna bagi tim TKJ?", "a": "Jika masalah yang sama muncul lagi di kemudian hari, tim bisa langsung memperbaikinya dengan cepat."}, {"q": "Bagaimana cara berkomunikasi yang baik dengan pengguna (guru/siswa) saat layanan server sedang diperbaiki?", "a": "Menyampaikan perkiraan kondisi dengan jujur dan sopan serta mengabarkan kembali segera setelah layanan normal."}, {"q": "Mengapa sikap pantang menyerah penting saat menghadapi error yang belum pernah ditemui?", "a": "Error adalah bagian alami dari belajar IT; membaca pesan log melatih kemampuan analisis dan kemandirian."}, {"q": "Apa bahayanya jika teknisi langsung menginstal ulang server sebelum mengecek penyebab error sebenarnya?", "a": "Data penting bisa hilang dan waktu terbuang padahal masalahnya mungkin hanya layanan yang belum di-restart."}], "hardSkills": [{"q": "Sebutkan 4 perintah dasar Linux untuk memantau CPU/RAM, sisa RAM, sisa disk, dan status layanan!", "a": "top/htop (CPU & RAM live), free -h (sisa RAM), df -h (sisa disk), dan systemctl status nama_layanan."}, {"q": "Jelaskan 3 langkah sistematis troubleshooting jika website sekolah tidak bisa dibuka dari HP siswa!", "a": "1) Cek koneksi WiFi & ping ke IP server; 2) Cek status layanan web (systemctl status apache2); 3) Baca catatan error di journalctl."}, {"q": "Apa arti status 'inactive (dead)' saat menjalankan 'sudo systemctl status apache2' dan bagaimana memperbaikinya?", "a": "Artinya layanan web server sedang mati; diperbaiki dengan perintah sudo systemctl restart apache2."}, {"q": "Jika muncul pesan error 'No space left on device', perintah apa yang digunakan untuk memastikannya?", "a": "df -h"}, {"q": "Perintah apa yang digunakan untuk melihat 20 baris terakhir catatan error (log) layanan di Ubuntu Server?", "a": "sudo journalctl -xe -n 20"}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 10: Monitoring & Troubleshooting",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Jika siswa melapor tidak bisa mengunggah file ke server dan muncul pesan 'No space left on device', perintah untuk mengecek sisa ruang disk adalah?", "options": ["df -h", "free -h", "nslookup", "adduser"], "correctIndex": 0, "explanation": "df -h menampilkan persentase pemakaian dan sisa kapasitas setiap partisi disk."}, {"question": "Saat layanan Web Server (apache2) berstatus 'inactive (dead)', perintah untuk menyalakannya kembali adalah?", "options": ["sudo systemctl restart apache2", "sudo apt remove apache2", "sudo chmod 000 apache2", "ping localhost"], "correctIndex": 0, "explanation": "systemctl restart (atau start) menjalankan kembali layanan yang mati."}, {"question": "Perintah untuk memantau penggunaan CPU dan RAM secara langsung (real-time) di terminal Linux adalah?", "options": ["top atau htop", "mkdir", "touch", "testparm"], "correctIndex": 0, "explanation": "top/htop menampilkan proses yang paling banyak memakan CPU dan memori secara real-time."}, {"question": "Langkah pertama yang paling tepat saat HP siswa tidak bisa membuka halaman web server lokal sekolah adalah?", "options": ["Memastikan HP tersambung ke WiFi jaringan yang sama dan tes ping ke IP server", "Langsung menginstal ulang Ubuntu Server", "Membeli printer baru", "Menghapus folder /var/www/html"], "correctIndex": 0, "explanation": "Selalu periksa konektivitas jaringan dasar (WiFi & ping) sebelum mengubah konfigurasi server."}]
-    });
   }
 });
 </script>

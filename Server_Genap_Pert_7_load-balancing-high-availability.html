@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -140,18 +139,12 @@ server {
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_6_keamanan-firewall-ssl-tls.html" class="btn se">← Genap Pert. 6: Firewall UFW</a>
     <a href="Server_Genap_Pert_8_cloud-computing-dasar.html" class="btn pr">Genap Pert. 8: Cloud Server Gratis →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -162,15 +155,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa seorang admin server harus mengantisipasi lonjakan pengunjung (misal saat ujian serentak) sebelum hari H?", "a": "Agar ujian berjalan lancar tanpa gangguan server lambat atau down yang merugikan seluruh siswa."}, {"q": "Bagaimana cara kamu menjelaskan konsep Load Balancing kepada orang awam?", "a": "Gunakan analogi kasir supermarket: jika antrean panjang di 1 kasir, satpam membuka kasir kedua dan membagi pembeli secara adil."}, {"q": "Mengapa kerja sama tim penting ketika mengelola beberapa server backend sekaligus?", "a": "Semua server backend harus punya isi web yang sama agar pengunjung mendapat tampilan yang konsisten."}, {"q": "Apa manfaat membiasakan diri menguji sintaks konfigurasi ('nginx -t') sebelum melakukan reload layanan?", "a": "Mencegah seluruh web sekolah mati mendadak akibat kesalahan penulisan satu baris konfigurasi."}, {"q": "Bagaimana sikap tanggap teknisi jika salah satu server backend mati saat ujian berlangsung?", "a": "Memastikan Load Balancer mengalihkan trafik ke server yang masih hidup lalu segera memperbaiki server yang mati."}], "hardSkills": [{"q": "Apa tujuan utama penggunaan Load Balancer pada infrastruktur web server?", "a": "Membagi beban permintaan pengunjung ke beberapa server secara merata agar website tetap cepat dan tahan terhadap kegagalan."}, {"q": "Jelaskan cara kerja metode pembagian beban 'Round-Robin'!", "a": "Permintaan pengunjung dikirim secara bergiliran dan merata ke Server 1, lalu Server 2, kembali ke Server 1, dan seterusnya."}, {"q": "Dalam konfigurasi Nginx Load Balancer, apa fungsi blok 'upstream'?", "a": "Mendefinisikan daftar alamat IP server backend yang akan menerima pembagian beban trafik."}, {"q": "Tuliskan perintah untuk menguji apakah file konfigurasi Nginx bebas dari kesalahan sintaks!", "a": "sudo nginx -t"}, {"q": "Perintah apa yang dijalankan untuk menerapkan perubahan konfigurasi Nginx tanpa memutus koneksi yang sedang berjalan?", "a": "sudo systemctl reload nginx"}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 7: Load Balancing Dasar",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Tujuan utama memasang Load Balancer di depan dua Web Server sekolah adalah?", "options": ["Membagi beban pengunjung secara merata agar website tetap cepat dan tidak mudah down", "Menghapus database siswa", "Mengganti kabel LAN menjadi printer", "Mematikan WiFi saat ujian"], "correctIndex": 0, "explanation": "Load Balancer mendistribusikan trafik ke beberapa server backend."}, {"question": "Metode pembagian beban di mana permintaan ke-1 masuk ke Server A, permintaan ke-2 ke Server B, dan seterusnya bergantian disebut?", "options": ["Round-Robin", "Single Mode", "Mirroring", "Formatting"], "correctIndex": 0, "explanation": "Round-Robin membagi giliran secara bergantian dan merata."}, {"question": "Perintah untuk memeriksa apakah konfigurasi Nginx sudah benar sebelum di-reload adalah?", "options": ["sudo nginx -t", "testparm", "df -h", "lsblk"], "correctIndex": 0, "explanation": "nginx -t menguji validitas file konfigurasi Nginx."}, {"question": "Blok konfigurasi di Nginx yang berisi daftar alamat IP server-server tujuan disebut?", "options": ["upstream", "subnet", "exports", "crontab"], "correctIndex": 0, "explanation": "Blok upstream mendefinisikan kelompok server backend."}]
-    });
   }
 });
 </script>

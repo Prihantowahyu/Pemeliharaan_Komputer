@@ -338,7 +338,7 @@
     *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
   }
 </style>
-<link rel="stylesheet" href="./cbt-anti-cheat.css">
+<link rel="stylesheet" href="./server-hp-lab.css">
 <link rel="stylesheet" href="theme.css?v=28">
 </head>
 <body>
@@ -675,35 +675,20 @@
 
 
   <!-- CBT ULANGAN HARIAN & UJIAN PRAKTIK ANTI-CURANG -->
-  <section id="cbt-exam-section" style="padding: 40px 0; border-top: 1px solid rgba(56, 189, 248, 0.2);">
-    <div style="font-family:var(--font-mono, monospace); font-size:11px; font-weight:700; color:#00f0ff; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">
-      Evaluasi Mandiri &amp; CBT
-    </div>
-    <h2 style="font-family:var(--font-heading, sans-serif); font-size:24px; color:#fff; margin-bottom:8px;">
-      Ulangan Harian &amp; Uji Praktik Mandiri (Anti-Cheat CBT)
-    </h2>
-    <p style="font-size:13.5px; color:#94a3b8; max-width:760px; margin-bottom:20px;">
-      Sistem evaluasi interaktif terproteksi anti-kecurangan (Fullscreen Lockdown, Tab-Switch Detection, Acak Soal &amp; Pilihan, Rekap Nilai Otomatis &amp; Cetak Berita Acara Guru).
-    </p>
-    
-    <div id="cbtAppArea"></div>
+  <section class="card reveal" style="background:rgba(11,22,44,0.82);border:1px solid rgba(0,240,255,0.22);border-radius:20px;padding:24px 20px;margin:24px 0;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;color:#f8fafc;">📝 Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:14px;">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
   </section>
 
-  <script src="./cbt-anti-cheat.js"></script>
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    if (window.CBTEngine) {
-      window.CBTEngine.init({
-      cbtKey: 'g5',
-        containerId: 'cbtAppArea',
-        title: 'Ulangan Harian: Instalasi Sistem Operasi Komputer',
-        subject: 'Pemeliharaan Komputer & Jaringan',
-        durationMinutes: 30,
-        questions: [{"question": "Partisi tersembunyi berformat FAT32 berukuran ~100-260 MB yang otomatis dibuat Windows pada disk GPT dan berisi file boot loader (bootx64.efi) disebut?", "options": ["Partisi Data D:", "EFI System Partition (ESP)", "MSR Partition", "Swap Partition"], "correctIndex": 1, "explanation": "Partisi EFI menyimpan bootloader yang dibaca langsung oleh firmware UEFI untuk memuat kernel Windows (winload.efi)."}, {"question": "Saat memilih jenis instalasi Windows, opsi mana yang wajib dipilih untuk melakukan instalasi bersih (Clean Install)?", "options": ["Upgrade: Install Windows and keep files", "Custom: Install Windows only (advanced)", "Repair System", "Dynamic Setup"], "correctIndex": 1, "explanation": "Custom Advanced memberikan kontrol penuh untuk menghapus, membuat, dan memformat partisi sistem dari nol."}, {"question": "Kapasitas minimal RAM yang disyaratkan resmi oleh Microsoft untuk menjalankan sistem operasi Windows 11 64-bit adalah?", "options": ["1 Gigabyte", "4 Gigabyte (dengan modul TPM 2.0 & Secure Boot)", "512 Megabyte", "16 Gigabyte"], "correctIndex": 1, "explanation": "Spesifikasi minimum Windows 11 mencakup 4GB RAM, storage 64GB, prosesor 64-bit dual-core 1GHz, TPM 2.0, dan Secure Boot."}, {"question": "Format sistem file default yang digunakan oleh sistem operasi Windows modern untuk partisi sistem drive C: adalah?", "options": ["FAT32", "NTFS", "ext4", "APFS"], "correctIndex": 1, "explanation": "NTFS mendukung hak akses keamanan, enkripsi file, kompresi, dan journaling transaksi yang disyaratkan kernel Windows."}, {"question": "Fase konfigurasi pertama setelah file Windows selesai disalin (pemilihan bahasa, keyboard layout, nama akun, PIN) disebut tahap?", "options": ["POST Sequence", "OOBE (Out-Of-Box Experience)", "Diskpart Mode", "Safe Mode"], "correctIndex": 1, "explanation": "OOBE adalah antarmuka setup pengguna pertama kali untuk personalisasi akun dan privasi sebelum masuk ke Desktop."}]
-      });
-    }
-  });
-  </script>
+  <script src="./server-hp-lab.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.ServerEssayLab) {
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa sebelum menginstal ulang komputer pelanggan atau lab, teknisi wajib menanyakan data mana yang harus dibackup terlebih dahulu?", "a": "Untuk menjaga amanah dan mencegah hilangnya dokumen penting milik pengguna akibat terformat."}, {"q": "Bagaimana sikap sabar sangat diuji selama proses menyalin file instalasi sistem operasi?", "a": "Proses instalasi membutuhkan waktu; mematikan paksa PC di tengah proses dapat merusak sistem dan partisi."}, {"q": "Mengapa penting memakai sistem operasi dan software yang legal atau open-source (seperti Ubuntu/Linux) di sekolah?", "a": "Menghargai hak cipta (HAKI), menghindari risiko malware dari crack/aktivator ilegal, dan aman untuk lingkungan pendidikan."}, {"q": "Bagaimana cara berkomunikasi yang baik saat menjelaskan estimasi waktu instalasi ulang kepada pengguna?", "a": "Memberi perkiraan waktu yang realistis termasuk waktu backup data dan instalasi driver/aplikasi dasar."}, {"q": "Mengapa mencatat nama partisi dan ukuran disk sebelum memformat sangat dianjurkan?", "a": "Agar tidak salah menghapus partisi D: yang berisi data pribadi pengguna."}], "hardSkills": [{"q": "Jelaskan fungsi sistem operasi (Operating System) sebagai penghubung antara hardware dan pengguna!", "a": "OS mengelola seluruh sumber daya hardware (CPU, RAM, disk) dan menyediakan antarmuka agar aplikasi serta pengguna dapat mengoperasikan komputer."}, {"q": "Sebutkan perbedaan partisi sistem MBR dan GPT!", "a": "MBR maksimal mendukung 4 partisi primer dan kapasitas disk 2 TB (untuk BIOS Legacy); GPT mendukung hingga 128 partisi dan disk >2 TB (untuk UEFI)."}, {"q": "Apa fungsi partisi C: (atau root / di Linux) dibandingkan partisi D: (atau /home)?", "a": "Partisi C: / root menyimpan file sistem operasi dan program, sedangkan partisi D: / home menyimpan data pengguna agar aman saat instal ulang."}, {"q": "Sebutkan 3 tahapan besar prosedur instalasi sistem operasi dari awal hingga siap pakai!", "a": "1) Persiapan & backup data + buat bootable USB; 2) Pengaturan BIOS & proses instalasi/partisi; 3) Konfigurasi pasca-instalasi (driver, update, aplikasi)."}, {"q": "Mengapa format file system NTFS umum dipakai pada Windows modern dibandingkan FAT32?", "a": "NTFS mendukung ukuran file tunggal lebih dari 4 GB, lebih aman dengan hak akses, dan memiliki fitur journaling."}]});
+  }
+});
+</script>
 
 <!-- ===== SEKSI INFOGRAFIS ===== -->
 <section style="max-width:960px;margin:48px auto 0;padding:0 24px 16px;">

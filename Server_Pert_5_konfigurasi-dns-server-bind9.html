@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -159,18 +158,12 @@ ping -c 3 www.smk.local</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_4_konfigurasi-dhcp-server.html" class="btn se">← Pert. 4: DHCP Server</a>
     <a href="Server_Pert_6_konfigurasi-web-server-apache-nginx.html" class="btn pr">Pert. 6: Web Server di HP →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -181,15 +174,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana cara kamu menjelaskan fungsi DNS Server kepada teman jurusan lain yang belum paham jaringan?", "a": "Gunakan analogi buku kontak HP: kita cukup mengetik nama 'smk.local' seperti memanggil nama di kontak, lalu DNS yang mencarikan nomor IP-nya."}, {"q": "Mengapa penamaan domain internal sekolah harus sopan, jelas, dan mengikuti kesepakatan kelas?", "a": "Agar mudah diingat seluruh warga sekolah dan mencerminkan profesionalisme lingkungan pendidikan."}, {"q": "Saat uji coba 'nslookup' gagal karena salah ketik satu karakter di file zona, sikap apa yang harus dimiliki teknisi?", "a": "Sabar, teliti memeriksa baris demi baris file konfigurasi, dan tidak mudah menyerah."}, {"q": "Mengapa penting mendokumentasikan daftar domain dan IP tujuan yang sudah dibuat?", "a": "Agar admin berikutnya tahu alamat IP mana saja yang sudah terpakai dan mempermudah troubleshooting."}, {"q": "Bagaimana sikap jujur saat mengerjakan tugas praktik DNS menggunakan simulator di HP?", "a": "Mengerjakan misi perintah sendiri sampai paham hasilnya, bukan sekadar menyalin screenshot milik teman."}], "hardSkills": [{"q": "Apa fungsi utama DNS Server dalam jaringan komputer?", "a": "Menerjemahkan nama domain yang mudah dibaca manusia (misal smk.local) menjadi alamat IP Address komputer."}, {"q": "Jelaskan perbedaan antara 'A Record' dan 'CNAME' pada pengaturan DNS!", "a": "A Record memetakan nama domain langsung ke IPv4, sedangkan CNAME membuat nama alias yang menunjuk ke domain lain."}, {"q": "Paket aplikasi apa yang paling umum digunakan sebagai DNS Server di Ubuntu Server dan berapa nomor portnya?", "a": "BIND9 (bind9), bekerja pada port 53."}, {"q": "Tuliskan perintah untuk menguji apakah domain 'smk.local' sudah berhasil diterjemahkan oleh DNS Server!", "a": "nslookup smk.local"}, {"q": "Jika kamu mengubah isi file /etc/bind/db.smk, perintah apa yang wajib dijalankan agar perubahan aktif?", "a": "sudo systemctl restart bind9"}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 5: Pengaturan Dasar DNS Server",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Tugas utama DNS Server adalah?", "options": ["Menerjemahkan nama domain (seperti smk.local) menjadi alamat IP Address", "Membagikan kabel jaringan ke komputer", "Mengganti password user Linux", "Menghapus virus pada flashdisk"], "correctIndex": 0, "explanation": "DNS memetakan nama domain yang mudah diingat manusia menjadi alamat IP."}, {"question": "Jenis catatan (record) DNS yang memetakan nama domain langsung ke alamat IPv4 adalah?", "options": ["A Record", "MX Record", "PTR Record", "TXT Record"], "correctIndex": 0, "explanation": "A Record (Address Record) menghubungkan hostname ke IPv4."}, {"question": "Nomor port standar yang digunakan oleh layanan DNS adalah?", "options": ["53", "80", "21", "22"], "correctIndex": 0, "explanation": "DNS bekerja pada port 53 (UDP/TCP)."}, {"question": "Perintah sederhana untuk menguji apakah nama domain sudah mengarah ke IP server yang benar adalah?", "options": ["nslookup nama_domain", "mkdir nama_domain", "chmod 755", "free -h"], "correctIndex": 0, "explanation": "nslookup digunakan untuk menanyakan IP dari sebuah nama domain ke DNS Server."}]
-    });
   }
 });
 </script>

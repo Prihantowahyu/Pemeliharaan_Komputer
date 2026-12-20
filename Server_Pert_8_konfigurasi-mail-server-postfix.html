@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -155,18 +154,12 @@ echo "Tes tugas server" | mail -s "Laporan" guru@smk.local</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_7_konfigurasi-ftp-server-vsftpd.html" class="btn se">← Pert. 7: FTP Server</a>
     <a href="Server_Pert_9_konfigurasi-file-sharing-samba-nfs.html" class="btn pr">Pert. 9: File Sharing Samba/NFS & Print Server →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -177,15 +170,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa etika menulis subjek dan isi email yang sopan wajib diajarkan kepada siswa SMK?", "a": "Karena di dunia kerja dan magang (PKL), komunikasi resmi dengan perusahaan sering menggunakan email."}, {"q": "Bagaimana sikap seorang admin server terhadap privasi isi kotak masuk email pengguna?", "a": "Wajib menjaga kerahasiaan data pengguna dan tidak membaca isi email orang lain tanpa wewenang."}, {"q": "Mengapa penting memahami perbedaan cara kerja email sebelum menyalahkan jaringan saat email terlambat masuk?", "a": "Agar kita bisa berpikir logis dan mengecek antrean mail (mailq) atau status layanan terlebih dahulu."}, {"q": "Apa manfaat belajar konsep Mail Server meskipun sehari-hari kita sudah memakai Gmail gratis?", "a": "Memahami bagaimana pesan dikirim dan diterima di balik layar sehingga siap mengelola server email kantor/perusahaan."}, {"q": "Jika melihat antrean email menumpuk saat praktik, sikap proaktif apa yang sebaiknya dilakukan?", "a": "Memeriksa status layanan Postfix dan log error lalu melaporkannya saat diskusi kelas."}], "hardSkills": [{"q": "Jelaskan perbedaan tugas protokol SMTP dan IMAP pada Mail Server!", "a": "SMTP (port 25) bertugas mengirim email; IMAP (port 143) bertugas membaca/mengambil email sambil menyinkronkan isi kotak masuk di server."}, {"q": "Apa perbedaan utama antara IMAP dan POP3 saat membuka email di HP?", "a": "IMAP menyimpan salinan email di server sehingga sinkron di semua perangkat; POP3 mengunduh email ke 1 perangkat saja."}, {"q": "Sebutkan pasangan aplikasi populer di Linux Server untuk SMTP dan IMAP!", "a": "Postfix (SMTP) dan Dovecot (IMAP/POP3)."}, {"q": "Perintah apa di Linux untuk melihat apakah masih ada email yang tertahan di antrean keluar?", "a": "mailq"}, {"q": "Berapa nomor port standar untuk protokol SMTP?", "a": "Port 25."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 8: Konsep Mail Server",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Protokol yang bertugas MENGIRIM email keluar dari pengirim ke server tujuan adalah?", "options": ["SMTP", "HTTP", "DHCP", "FTP"], "correctIndex": 0, "explanation": "SMTP (Simple Mail Transfer Protocol) bertugas mengirim/meneruskan email."}, {"question": "Protokol membaca email yang menjaga agar kotak masuk tetap sinkron antara HP dan laptop adalah?", "options": ["IMAP", "DNS", "SMB", "CUPS"], "correctIndex": 0, "explanation": "IMAP menyimpan salinan email di server sehingga tersinkronisasi di semua perangkat."}, {"question": "Pasangan software populer di Linux Server untuk mengirim (SMTP) dan membaca (IMAP) email adalah?", "options": ["Postfix dan Dovecot", "Apache dan Nginx", "Samba dan NFS", "Rufus dan Ventoy"], "correctIndex": 0, "explanation": "Postfix menangani SMTP, sedangkan Dovecot menangani IMAP/POP3."}, {"question": "Port standar yang digunakan protokol SMTP adalah?", "options": ["25", "80", "21", "53"], "correctIndex": 0, "explanation": "SMTP standar bekerja pada port 25."}]
-    });
   }
 });
 </script>

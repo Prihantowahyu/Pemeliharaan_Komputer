@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -144,18 +143,12 @@
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_7_load-balancing-high-availability.html" class="btn se">← Genap Pert. 7: Load Balancing</a>
     <a href="Server_Genap_Pert_9_proyek-infrastruktur-terintegrasi.html" class="btn pr">Genap Pert. 9: Proyek Mini Terpadu →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -166,15 +159,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana sikap bijak siswa SMK dalam memanfaatkan layanan Cloud gratis (seperti GitHub Pages) untuk portofolio?", "a": "Menggunakannya untuk menayangkan karya web positif, CV online, atau proyek sekolah sebagai bekal melamar kerja/PKL."}, {"q": "Mengapa kita perlu memahami kapan sekolah cukup memakai server lokal dan kapan butuh Cloud Server?", "a": "Agar pengeluaran biaya internet dan sewa server sesuai dengan kebutuhan nyata sekolah."}, {"q": "Apa etika yang harus dijaga saat membuat repositori Public di GitHub?", "a": "Tidak pernah mengunggah password, data pribadi siswa, atau file rahasia ke repositori publik."}, {"q": "Bagaimana menumbuhkan semangat belajar mandiri ketika mengetahui kita bisa membuat website online gratis hanya bermodalkan HP?", "a": "Memanfaatkan waktu luang untuk mencoba membuat halaman web sederhana di HP dan membagikannya ke teman/guru."}, {"q": "Jika teman kesulitan mengunggah file HTML ke GitHub dari browser HP, bagaimana cara kamu membantunya?", "a": "Menunjukkan menu Add file → Upload files di GitHub dan cara mengaktifkan GitHub Pages di Settings."}], "hardSkills": [{"q": "Jelaskan perbedaan antara Server Lokal (On-Premise) dan Cloud Server!", "a": "Server Lokal perangkat fisiknya ada di gedung sekolah sendiri; Cloud Server menyewa server/layanan virtual melalui internet."}, {"q": "Sebutkan 2 contoh layanan hosting statis gratis yang dapat dipakai siswa untuk menayangkan file HTML langsung dari HP!", "a": "GitHub Pages, Vercel, atau Netlify."}, {"q": "Tuliskan urutan 3 perintah dasar Git untuk menandai file, menyimpan commit, dan mengirimnya ke Cloud GitHub!", "a": "git add index.html → git commit -m \"pesan\" → git push origin main."}, {"q": "Perintah Git apa yang dipakai untuk melihat file mana saja yang baru diubah atau belum diunggah?", "a": "git status"}, {"q": "Di menu mana pada repositori GitHub kita mengaktifkan layanan GitHub Pages agar file index.html menjadi website online?", "a": "Menu Settings → Pages → pilih branch main."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 8: Cloud Computing Dasar",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Jika sekolah tidak ingin merawat komputer server fisik sendiri dan memilih menyewa server virtual melalui internet, model ini disebut?", "options": ["Cloud Server (IaaS / VPS)", "Print Server Lokal", "LAN Kabel", "BIOS"], "correctIndex": 0, "explanation": "Cloud Server / VPS menyewakan infrastruktur virtual melalui internet."}, {"question": "Layanan gratis yang dapat digunakan siswa SMK untuk menayangkan file HTML website portofolio langsung dari HP adalah?", "options": ["GitHub Pages", "CUPS", "Samba", "isc-dhcp-server"], "correctIndex": 0, "explanation": "GitHub Pages menyediakan hosting gratis untuk halaman web statis."}, {"question": "Perintah Git untuk mengunggah perubahan file dari HP/Termux ke repositori GitHub di Cloud adalah?", "options": ["git push origin main", "git status", "ls -la", "df -h"], "correctIndex": 0, "explanation": "git push mengirimkan commit lokal ke server remote."}, {"question": "Keuntungan utama memakai layanan static hosting/cloud bagi pelajar adalah?", "options": ["Tidak perlu beli hardware server mahal dan langsung bisa diakses dari mana saja", "Harus merakit rak server 42U dulu", "Hanya bisa dibuka pakai kabel printer", "Tidak butuh browser"], "correctIndex": 0, "explanation": "Cloud memudahkan publikasi aplikasi tanpa investasi perangkat keras fisik."}]
-    });
   }
 });
 </script>

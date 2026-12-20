@@ -475,7 +475,7 @@
     .statusbar .path{display:none;}
   }
 </style>
-<link rel="stylesheet" href="./cbt-anti-cheat.css">
+<link rel="stylesheet" href="./server-hp-lab.css">
 <link rel="stylesheet" href="theme.css?v=28">
 </head>
 <body>
@@ -1112,35 +1112,20 @@
 
   
   <!-- CBT ULANGAN HARIAN & UJIAN PRAKTIK ANTI-CURANG -->
-  <section id="cbt-exam-section" style="padding: 40px 0; border-top: 1px solid rgba(56, 189, 248, 0.2);">
-    <div style="font-family:var(--font-mono, monospace); font-size:11px; font-weight:700; color:#00f0ff; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">
-      Evaluasi Mandiri &amp; CBT
-    </div>
-    <h2 style="font-family:var(--font-heading, sans-serif); font-size:24px; color:#fff; margin-bottom:8px;">
-      Ulangan Harian &amp; Uji Praktik Mandiri (Anti-Cheat CBT)
-    </h2>
-    <p style="font-size:13.5px; color:#94a3b8; max-width:760px; margin-bottom:20px;">
-      Sistem evaluasi interaktif terproteksi anti-kecurangan (Fullscreen Lockdown, Tab-Switch Detection, Acak Soal &amp; Pilihan, Rekap Nilai Otomatis &amp; Cetak Berita Acara Guru).
-    </p>
-    
-    <div id="cbtAppArea"></div>
+  <section class="card reveal" style="background:rgba(11,22,44,0.82);border:1px solid rgba(0,240,255,0.22);border-radius:20px;padding:24px 20px;margin:24px 0;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;color:#f8fafc;">📝 Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:14px;">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
   </section>
 
-  <script src="./cbt-anti-cheat.js"></script>
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    if (window.CBTEngine) {
-      window.CBTEngine.init({
-      cbtKey: 'g11',
-        containerId: 'cbtAppArea',
-        title: 'Ulangan Harian: Backup & Disaster Recovery Sistem',
-        subject: 'Pemeliharaan Komputer & Jaringan',
-        durationMinutes: 30,
-        questions: [{"question": "Metode backup apa yang hanya menyalin file yang baru dibuat atau dimodifikasi sejak backup terakhir, sehingga menghemat waktu dan kapasitas penyimpanan?", "options": ["Full Backup", "Incremental Backup", "Manual Copy", "Mirror Snapshot"], "correctIndex": 1, "explanation": "Incremental backup hanya mencadangkan perubahan data terbaru dari titik backup sebelumnya, sangat efisien untuk backup harian."}, {"question": "Metode pencadangan cloud storage otomatis (seperti Google Drive / OneDrive) memiliki keunggulan utama dalam mengantisipasi bencana apa?", "options": ["Mengurangi kecepatan internet", "Bencana fisik lokal (kebakaran, banjir, pencurian unit komputer di lab) karena data tersimpan di server off-site terpisah", "Membuat komputer tidak perlu listrik", "Menghapus kebutuhan password"], "correctIndex": 1, "explanation": "Salinan off-site cloud menjamin data tetap utuh meskipun seluruh perangkat keras di laboratorium sekolah hancur total."}, {"question": "Software utilitas backup image berbasis Linux open-source yang sangat populer untuk kloning massal PC laboratorium sekolah via LAN/USB adalah?", "options": ["Clonezilla", "Paint", "Notepad++", "VLC"], "correctIndex": 0, "explanation": "Clonezilla mampu melakukan kloning sektor disk secara cepat dan mendukung deployment massal multikast ke puluhan PC sekaligus."}, {"question": "Apa kepanjangan dari RTO (Recovery Time Objective) dalam manajemen pemulihan bencana sistem IT?", "options": ["Real Time Online", "Target batas waktu maksimal yang dibutuhkan untuk memulihkan sistem komputer hingga kembali beroperasi normal setelah insiden kerusakan", "Right To Operate", "Read The Option"], "correctIndex": 1, "explanation": "RTO mengukur seberapa cepat tim teknisi mampu mengembalikan layanan komputer agar kegiatan belajar/kantor tidak terganggu."}, {"question": "Sebelum menjalankan proses restore data dari file backup, tindakan apa yang wajib diverifikasi teknisi terlebih dahulu?", "options": ["Mematikan monitor", "Memastikan integritas file backup tidak korup dan media target memiliki kapasitas penyimpanan yang mencukupi", "Mengganti mouse", "Menjual harddisk lama"], "correctIndex": 1, "explanation": "Verifikasi checksum hash file backup memastikan data di dalam file image valid sebelum menimpa partisi target."}]
-      });
-    }
-  });
-  </script>
+  <script src="./server-hp-lab.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.ServerEssayLab) {
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa menyadarkan pengguna untuk rutin mencadangkan data lebih baik daripada menunggu hard disk rusak?", "a": "Biaya dan kesulitan menyelamatkan data dari disk yang rusak jauh lebih besar daripada melakukan backup rutin."}, {"q": "Bagaimana etika menjaga kerahasiaan file pribadi saat membantu pelanggan melakukan backup data?", "a": "Tidak membuka, menyalin untuk pribadi, atau menyebarkan isi dokumen/foto milik pelanggan."}, {"q": "Mengapa memberi label tanggal pada folder/file hasil backup memudahkan pengelolaan?", "a": "Memudahkan mencari versi cadangan yang tepat saat dibutuhkan restore di kemudian hari."}, {"q": "Apa bentuk tanggung jawab setelah proses restore selesai dilakukan?", "a": "Meminta pemilik data mengecek langsung apakah file pentingnya sudah kembali utuh dan bisa dibuka."}, {"q": "Mengapa ketelitian memverifikasi kapasitas media tujuan sebelum backup itu penting?", "a": "Agar proses backup tidak berhenti di tengah jalan karena flashdisk/hard disk eksternal penuh."}], "hardSkills": [{"q": "Jelaskan perbedaan antara Backup Data (dokumen pribadi) dan System Image / Cloning!", "a": "Backup Data hanya menyalin file/folder tertentu; System Image/Cloning menyalin seluruh isi partisi termasuk sistem operasi, aplikasi, dan pengaturan."}, {"q": "Sebutkan perbedaan strategi Full Backup dan Incremental Backup!", "a": "Full Backup menyalin seluruh data setiap kali berjalan; Incremental Backup hanya menyalin data yang berubah sejak backup terakhir sehingga lebih cepat dan hemat ruang."}, {"q": "Apa fungsi fitur System Restore Point pada Windows?", "a": "Mengembalikan file sistem dan registry Windows ke titik waktu sebelumnya sebelum terjadi error akibat instalasi driver/software."}, {"q": "Jelaskan prinsip Backup 3-2-1!", "a": "Simpan 3 salinan data, di 2 jenis media berbeda (misal HDD + SSD/Flashdisk), dan 1 salinan di luar lokasi/Cloud."}, {"q": "Sebutkan 2 contoh layanan Cloud Storage yang dapat dimanfaatkan untuk backup dokumen penting dari HP maupun PC!", "a": "Google Drive dan Microsoft OneDrive."}]});
+  }
+});
+</script>
 
 <footer>
     <p>MODUL AJAR · TKJ · SEMESTER GANJIL · BLOK 2 — HARI KE-5 · 9 JP</p>

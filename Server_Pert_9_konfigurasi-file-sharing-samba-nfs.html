@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -171,18 +170,12 @@ sudo systemctl restart cups</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_8_konfigurasi-mail-server-postfix.html" class="btn se">← Pert. 8: Mail Server</a>
     <a href="Server_Pert_10_monitoring-troubleshooting-server.html" class="btn pr">Pert. 10: Monitoring & Troubleshooting →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -193,15 +186,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Ketika satu printer sekolah dipakai bersama lewat Print Server, sikap disiplin apa yang harus dimiliki siswa dan guru?", "a": "Mencetak seperlunya, menunggu antrean selesai, dan tidak mengirim perintah cetak berulang kali jika kertas habis."}, {"q": "Mengapa pembagian hak akses (baca saja vs boleh edit) di folder Samba penting untuk kerja tim?", "a": "Agar file materi asli dari guru tidak terhapus atau tertimpa oleh siswa secara tidak sengaja."}, {"q": "Bagaimana cara kamu membantu teman yang HP-nya gagal membuka folder Samba di File Manager?", "a": "Memastikan HP terhubung ke WiFi yang sama, alamat IP server benar, dan layanan smbd aktif."}, {"q": "Apa keuntungan lingkungan (go green) dan efisiensi dari penerapan File Sharing & Print Server di sekolah?", "a": "Mengurangi penggunaan flashdisk (mencegah penyebaran virus) dan menghemat biaya pembelian printer baru."}, {"q": "Mengapa kita perlu membiasakan mengecek konfigurasi dengan 'testparm' sebelum menyalakan ulang Samba?", "a": "Sebagai bentuk ketelitian kerja agar error penulisan langsung terdeteksi sebelum mengganggu pengguna."}], "hardSkills": [{"q": "Jelaskan kapan kita sebaiknya memilih Samba dan kapan memilih NFS untuk File Sharing!", "a": "Samba (SMB) dipakai jika client berasal dari Windows, HP Android, dan Linux; NFS dipakai khusus untuk berbagi folder antar sesama sistem Linux."}, {"q": "Di file mana pengaturan folder sharing Samba dan NFS disimpan?", "a": "Samba di /etc/samba/smb.conf, sedangkan NFS di /etc/exports."}, {"q": "Tuliskan perintah untuk memeriksa apakah konfigurasi smb.conf sudah bebas dari kesalahan sintaks!", "a": "testparm -s"}, {"q": "Layanan apa yang digunakan di Linux Server sebagai Print Server dan pada port berapa antarmuka webnya berjalan?", "a": "CUPS (Common Unix Printing System), berjalan pada port 631."}, {"q": "Bagaimana cara mengakses folder sharing Samba dari HP Android tanpa komputer?", "a": "Buka aplikasi File Manager (seperti CX File Explorer) → pilih Jaringan / SMB → masukkan IP Server (misal 192.168.10.1)."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 9: File Sharing (Samba/NFS) & Print Server",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Jika di jaringan sekolah terdapat PC Windows dan HP Android yang ingin mengakses folder bersama di Ubuntu Server, layanan file sharing yang tepat adalah?", "options": ["Samba (SMB)", "NFS", "DNS", "DHCP"], "correctIndex": 0, "explanation": "Samba menggunakan protokol SMB yang didukung penuh oleh Windows, Android, macOS, dan Linux."}, {"question": "Perintah untuk memeriksa apakah file konfigurasi /etc/samba/smb.conf sudah benar tanpa error penulisan adalah?", "options": ["testparm -s", "nslookup", "free -h", "mkdir"], "correctIndex": 0, "explanation": "testparm memeriksa sintaks konfigurasi Samba."}, {"question": "Layanan di Linux Server yang berfungsi sebagai Print Server (berbagi 1 printer ke banyak perangkat lewat port 631) adalah?", "options": ["CUPS", "Apache2", "vsftpd", "Postfix"], "correctIndex": 0, "explanation": "CUPS (Common Unix Printing System) adalah sistem print server standar di Linux."}, {"question": "File konfigurasi untuk menentukan folder mana yang dibagikan melalui layanan NFS adalah?", "options": ["/etc/exports", "/etc/samba/smb.conf", "/var/www/html", "/etc/dhcp/dhcpd.conf"], "correctIndex": 0, "explanation": "NFS membaca daftar folder dan IP yang diizinkan dari file /etc/exports."}]
-    });
   }
 });
 </script>

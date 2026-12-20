@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -165,18 +164,12 @@
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_3_manajemen-user-permission.html" class="btn se">← Pert. 3: User & Hak Akses</a>
     <a href="Server_Pert_5_konfigurasi-dns-server-bind9.html" class="btn pr">Pert. 5: DNS Server Dasar →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -187,15 +180,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Saat WiFi lab lambat atau HP teman tidak dapat IP, bagaimana sikapmu sebagai siswa TKJ membantu teman tersebut?", "a": "Membantu mengecek pengaturan WiFi di HP teman dengan sabar dan memastikan DHCP di HP aktif."}, {"q": "Mengapa kita harus teliti menentukan rentang IP (range) agar tidak bentrok dengan IP Statis milik server atau router?", "a": "Jika bentrok (IP Conflict), koneksi jaringan di kelas bisa terputus atau tidak stabil bagi semua pengguna."}, {"q": "Bagaimana cara melaporkan gangguan DHCP Server kepada guru secara jelas dan informatif?", "a": "Menyebutkan gejala (misal HP tidak dapat IP), sudah mencoba restart layanan, dan menunjukkan hasil status systemctl."}, {"q": "Mengapa kerja sama tim dibutuhkan saat menguji DHCP Server dengan banyak HP siswa?", "a": "Karena pengujian serentak memerlukan koordinasi agar setiap siswa mengecek IP yang didapat di HP masing-masing."}, {"q": "Apa manfaat membiasakan diri memeriksa ulang file konfigurasi sebelum me-restart layanan?", "a": "Mencegah layanan gagal jalan akibat salah ketik tanda titik koma atau kurung kurawal."}], "hardSkills": [{"q": "Jelaskan secara singkat 4 tahapan proses DHCP (DORA) saat HP tersambung ke WiFi!", "a": "Discover (HP mencari server), Offer (Server menawarkan IP), Request (HP meminta IP tersebut), Acknowledge (Server menyetujui peminjaman IP)."}, {"q": "Di mana letak file konfigurasi utama paket isc-dhcp-server di Ubuntu Server?", "a": "/etc/dhcp/dhcpd.conf"}, {"q": "Jelaskan fungsi baris 'range 192.168.10.50 192.168.10.150;' pada dhcpd.conf!", "a": "Menentukan batas awal dan akhir alamat IP yang dibagikan secara otomatis ke client/HP."}, {"q": "Tuliskan perintah untuk me-restart dan mengecek status layanan isc-dhcp-server!", "a": "sudo systemctl restart isc-dhcp-server dan sudo systemctl status isc-dhcp-server."}, {"q": "Bagaimana cara melihat IP Address yang diperoleh HP Android dari DHCP Server?", "a": "Masuk ke Pengaturan WiFi di HP → ketuk nama WiFi yang terhubung → lihat bagian Alamat IP dan Gateway."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 4: Pengaturan Dasar DHCP Server",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Fungsi utama DHCP Server dalam jaringan sekolah adalah?", "options": ["Memberikan alamat IP Address secara otomatis ke HP/komputer client", "Mengubah nama domain menjadi IP", "Mencetak dokumen ke printer", "Membuat tampilan website"], "correctIndex": 0, "explanation": "DHCP (Dynamic Host Configuration Protocol) membagikan IP, subnet mask, gateway, dan DNS otomatis."}, {"question": "Pada file dhcpd.conf, baris 'range 192.168.10.50 192.168.10.150;' berfungsi untuk?", "options": ["Menentukan batas awal dan akhir IP yang boleh dipinjamkan ke client", "Menghapus semua IP di jaringan", "Mengatur kecepatan WiFi", "Memblokir HP siswa"], "correctIndex": 0, "explanation": "range menentukan pool alamat IP dinamis yang dibagikan ke perangkat yang terhubung."}, {"question": "Empat tahapan komunikasi antara HP dan DHCP Server secara berurutan dikenal dengan singkatan?", "options": ["DORA (Discover, Offer, Request, Acknowledge)", "HTTP (Hypertext Transfer Protocol)", "CRUD (Create, Read, Update, Delete)", "BIOS (Basic Input Output System)"], "correctIndex": 0, "explanation": "Proses DHCP selalu melalui 4 langkah: Discover, Offer, Request, dan Acknowledge."}, {"question": "Perintah untuk melihat apakah layanan DHCP Server sudah berjalan aktif adalah?", "options": ["sudo systemctl status isc-dhcp-server", "ls -l", "chmod 755", "df -h"], "correctIndex": 0, "explanation": "systemctl status menampilkan kondisi layanan aktif (running) atau error."}]
-    });
   }
 });
 </script>

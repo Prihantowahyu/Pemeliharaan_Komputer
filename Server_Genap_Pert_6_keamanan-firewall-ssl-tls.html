@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -137,18 +136,12 @@ sudo ufw status           # Lihat daftar izin</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_5_backup-disaster-recovery.html" class="btn se">← Genap Pert. 5: Backup & Restore</a>
     <a href="Server_Genap_Pert_7_load-balancing-high-availability.html" class="btn pr">Genap Pert. 7: Load Balancing →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -159,15 +152,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa sikap waspada dan tidak mudah membuka semua port di server adalah bagian dari etika keamanan siber?", "a": "Setiap port yang terbuka tanpa perlu adalah celah potensial bagi peretas untuk masuk ke sistem sekolah."}, {"q": "Bagaimana cara mengingatkan teman yang masih memakai password lemah seperti '123456' di akun server?", "a": "Mengingatkan dengan baik dan menyarankan kombinasi huruf, angka, dan simbol yang mudah diingat namun kuat."}, {"q": "Mengapa ketelitian urutan perintah (mengizinkan port 22 sebelum mengaktifkan UFW) sangat penting saat bekerja remote?", "a": "Karena kelalaian satu langkah saja dapat mengunci akses admin sendiri dari jarak jauh."}, {"q": "Apa sikap etis yang wajib dipegang siswa TKJ setelah mempelajari teknik keamanan firewall dan enkripsi?", "a": "Menggunakan ilmu keamanan untuk melindungi sistem sekolah/masyarakat, bukan untuk merusak atau menyerang sistem orang lain."}, {"q": "Mengapa kita perlu menjelaskan pentingnya tanda gembok HTTPS kepada pengguna awam di sekolah?", "a": "Agar guru dan siswa terbiasa memastikan keamanan situs sebelum memasukkan username dan password."}], "hardSkills": [{"q": "Jelaskan fungsi Firewall UFW pada server Linux dengan analogi sederhana!", "a": "UFW bertindak seperti satpam pintu masuk yang menutup semua port secara default dan hanya mengizinkan port layanan yang dibutuhkan."}, {"q": "Mengapa perintah 'sudo ufw allow 22/tcp' wajib dijalankan SEBELUM 'sudo ufw enable' saat meremote lewat SSH?", "a": "Agar koneksi remote SSH dari HP/PC tidak langsung terputus dan terkunci saat firewall aktif."}, {"q": "Tuliskan perintah UFW untuk membuka akses Web HTTP (port 80) dan mengecek daftar aturan firewall!", "a": "sudo ufw allow 80/tcp dan sudo ufw status numbered."}, {"q": "Apa perbedaan keamanan antara mengakses web via HTTP biasa dan HTTPS (SSL/TLS)?", "a": "HTTP mengirim data dalam bentuk teks polos yang mudah disadap, sedangkan HTTPS mengenkripsi (mengacak) data selama pengiriman."}, {"q": "Sebutkan nomor port standar untuk SSH, HTTP, dan HTTPS!", "a": "SSH = 22, HTTP = 80, HTTPS = 443."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 6: Firewall UFW & HTTPS",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Sebelum mengaktifkan firewall (sudo ufw enable) saat sedang meremote server dari HP lewat SSH, port mana yang WAJIB diizinkan terlebih dahulu?", "options": ["Port 22 (SSH)", "Port 21 (FTP)", "Port 631 (CUPS)", "Port 3306 (MySQL)"], "correctIndex": 0, "explanation": "Jika port 22 tidak dibuka lebih dulu, sesi remote SSH akan langsung terputus saat UFW aktif."}, {"question": "Perintah untuk melihat aturan port apa saja yang sedang dibuka atau diblokir oleh UFW adalah?", "options": ["sudo ufw status", "free -h", "ls -l", "nslookup"], "correctIndex": 0, "explanation": "sudo ufw status menampilkan status aktif serta daftar aturan port."}, {"question": "Fungsi tanda gembok HTTPS (SSL/TLS) saat siswa membuka website ujian di browser HP adalah?", "options": ["Mengenkripsi (mengacak) data antara HP dan server agar tidak bisa disadap", "Menghapus cache browser", "Memperbesar ukuran font", "Mengubah IP statis menjadi dinamis"], "correctIndex": 0, "explanation": "HTTPS melindungi kerahasiaan data selama proses transmisi di jaringan."}, {"question": "Perintah untuk membuka akses layanan Web HTTP (port 80) pada Firewall UFW adalah?", "options": ["sudo ufw allow 80/tcp", "sudo ufw deny 80/tcp", "sudo apt remove ufw", "sudo chmod 80"], "correctIndex": 0, "explanation": "ufw allow 80/tcp mengizinkan lalu lintas masuk ke port 80."}]
-    });
   }
 });
 </script>

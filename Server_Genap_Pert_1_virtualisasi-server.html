@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -157,18 +156,12 @@ lscpu | grep Virtualization</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_10_monitoring-troubleshooting-server.html" class="btn se">← Ganjil Pert. 10: Troubleshooting</a>
     <a href="Server_Genap_Pert_2_database-server-mysql-postgresql.html" class="btn pr">Genap Pert. 2: Database Server →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -179,15 +172,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana cara kamu meyakinkan pihak sekolah bahwa virtualisasi lebih hemat dibanding membeli banyak komputer fisik?", "a": "Menjelaskan dengan data sederhana: 1 PC kuat bisa menjalankan 3–4 server virtual sekaligus sehingga hemat biaya beli unit, listrik, dan ruang lab."}, {"q": "Mengapa sikap disiplin membagi porsi RAM dan CPU pada setiap VM sangat penting saat bekerja dalam tim?", "a": "Agar satu VM tidak menghabiskan seluruh resource dan membuat VM milik teman lain melambat atau hang."}, {"q": "Saat beberapa siswa mencetak tugas ke satu Print Server CUPS, etika antrean apa yang harus dijaga?", "a": "Mengecek antrean cetak (lpq), tidak membatalkan dokumen milik teman lain, dan memastikan kertas tersedia."}, {"q": "Mengapa kita perlu membuat snapshot/cadangan sebelum mengutak-atik konfigurasi VM yang sudah berjalan?", "a": "Sebagai langkah kehati-hatian agar jika konfigurasi gagal, VM bisa dikembalikan ke kondisi semula dengan cepat."}, {"q": "Bagaimana sikap tanggung jawab siswa jika melihat antrean Print Server macet karena kertas printer habis?", "a": "Mengisi kertas atau melapor ke guru/petugas lab, bukan mengirim perintah print berulang kali."}], "hardSkills": [{"q": "Jelaskan pengertian Host, Guest (VM), dan Hypervisor pada teknologi virtualisasi!", "a": "Host adalah komputer fisik asli; Guest (VM) adalah server virtual di dalamnya; Hypervisor adalah software pengatur pembagian CPU, RAM, dan disk ke VM."}, {"q": "Sebutkan 2 contoh software Hypervisor yang populer dipelajari di SMK!", "a": "Oracle VirtualBox dan Proxmox VE (atau VMware)."}, {"q": "Perintah Linux apa yang digunakan untuk mengecek apakah prosesor server mendukung fitur virtualisasi?", "a": "lscpu | grep Virtualization"}, {"q": "Bagaimana cara melihat daftar printer yang terpasang dan antrean cetak pada Print Server CUPS?", "a": "lpstat -p -d (daftar printer) dan lpq (antrean cetak)."}, {"q": "Berapa nomor port antarmuka web manajemen Print Server CUPS?", "a": "Port 631."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 1: Virtualisasi & Print Server",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Keuntungan utama menggunakan teknologi virtualisasi server di lab sekolah adalah?", "options": ["Satu komputer fisik dapat menjalankan beberapa server virtual sekaligus sehingga hemat biaya & listrik", "Membuat printer tidak butuh tinta", "Menghapus kebutuhan RAM", "Membuat monitor lebih terang"], "correctIndex": 0, "explanation": "Virtualisasi memaksimalkan pemanfaatan satu hardware fisik untuk banyak server terisolasi."}, {"question": "Software yang bertugas mengatur pembagian CPU, RAM, dan disk ke mesin virtual disebut?", "options": ["Hypervisor", "Browser", "Antivirus", "Print Spooler"], "correctIndex": 0, "explanation": "Hypervisor (seperti VirtualBox/Proxmox) adalah pengelola mesin virtual."}, {"question": "Port web admin standar untuk mengelola layanan Print Server CUPS dari browser HP adalah?", "options": ["631", "21", "22", "53"], "correctIndex": 0, "explanation": "CUPS menyediakan antarmuka web manajemen pada port 631."}, {"question": "Perintah untuk melihat status antrean dokumen yang sedang menunggu dicetak di Print Server Linux adalah?", "options": ["lpq", "free -h", "nslookup", "mkdir"], "correctIndex": 0, "explanation": "lpq menampilkan daftar pekerjaan cetak yang sedang mengantre."}]
-    });
   }
 });
 </script>

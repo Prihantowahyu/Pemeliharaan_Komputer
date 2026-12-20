@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./cbt-anti-cheat.css">
+<link rel="stylesheet" href="./server-hp-lab.css">
 <style>
   :root {
     --bg-void: #030712;
@@ -565,12 +565,10 @@ function printLKPD9() {
   </section>
 
   <!-- CBT ULANGAN HARIAN & UJIAN PRAKTIK ANTI-CURANG -->
-  <section id="cbt-exam-section">
-    <div class="sec-tag">Evaluasi Mandiri &amp; CBT</div>
-    <h2>Ulangan Harian &amp; Uji Praktik Mandiri (Anti-Cheat CBT)</h2>
-    <p class="sec-desc">Sistem evaluasi interaktif terproteksi anti-kecurangan (Fullscreen Lockdown, Tab-Switch Detection, Acak Soal &amp; Pilihan, Rekap Nilai Otomatis &amp; Cetak Berita Acara Guru).</p>
-    
-    <div id="cbtAppArea"></div>
+  <section class="card reveal" style="background:rgba(11,22,44,0.82);border:1px solid rgba(0,240,255,0.22);border-radius:20px;padding:24px 20px;margin:24px 0;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;color:#f8fafc;">📝 Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:14px;">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
   </section>
 
   <!-- RUBRIK PENILAIAN GURU -->
@@ -596,18 +594,11 @@ function printLKPD9() {
   </footer>
 </div>
 
-<script src="./cbt-anti-cheat.js"></script>
+<script src="./server-hp-lab.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.CBTEngine) {
-    window.CBTEngine.init({
-      cbtKey: 'gn9',
-      containerId: 'cbtAppArea',
-      title: 'Proyek Akhir: Perawatan &amp; Perbaikan Unit Komputer Sekolah',
-      subject: 'Pemeliharaan Komputer & Jaringan',
-      durationMinutes: 30,
-      questions: [{"question": "Mengapa konfigurasi tekanan udara positif (Positive Air Pressure) sangat disarankan untuk komputer laboratorium sekolah?", "options": ["Agar kipas tidak memerlukan daya listrik", "Volume udara masuk (Intake) lebih besar dari udara keluar (Exhaust) melalui filter debu, sehingga udara bersih menekan keluar dan debu liar tidak masuk dari celah casing", "Agar suara PC lebih berisik", "Agar casing transparan"], "correctIndex": 1, "explanation": "Positive pressure mencegah debu masuk dari lubang-lubang tanpa filter karena udara bertekanan positif terus mendorong keluar."}, {"question": "Apa dampak teknis jangka panjang jika kabel power di dalam casing dibiarkan berantakan dan menutupi motherboard?", "options": ["Harddisk terformat sendiri", "Menghambat aliran sirkulasi udara (airflow disruption) dari kipas depan ke belakang, menciptakan kantong panas (hot spot), dan menaikkan suhu komponen 5-10°C", "Monitor menjadi buram", "Keyboard lambat merespons"], "correctIndex": 1, "explanation": "Cable management yang rapi memaksimalkan efisiensi pendinginan konveksi udara di dalam casing PC."}, {"question": "Cairan pembersih kimia apa yang memiliki tingkat penguapan instan dan aman digunakan untuk membersihkan kerak pasta termal lama pada prosesor?", "options": ["Air mineral", "Alkohol Isopropil 90-99% (IPA)", "Minyak goreng", "Deterjen cair"], "correctIndex": 1, "explanation": "Alkohol Isopropil kemurnian tinggi melarutkan silikon pasta termal tanpa residu konduktif dan menguap dalam hitungan detik."}, {"question": "Dokumen resmi apa yang wajib diterbitkan dan ditandatangani oleh teknisi siswa dan kepala laboratorium setelah pekerjaan servis komputer selesai?", "options": ["Surat Izin Mengemudi", "Berita Acara Serah Terima (BAST) Pemeliharaan Komputer", "Kwitansi jual beli", "Kartu Tanda Siswa"], "correctIndex": 1, "explanation": "BAST adalah dokumen legal pertanggungjawaban teknis yang mencatat spesifikasi, tindakan servis, dan hasil uji kelayakan unit."}, {"question": "Berapa durasi waktu minimum pelaksanaan stress test stabilitas beban penuh (Prime95 + FurMark) sebelum unit PC dinyatakan layak serah terima?", "options": ["10 detik", "15 - 20 menit tanpa terjadi crash/BSOD dan suhu stabil di bawah 75°C", "3 hari penuh", "5 jam"], "correctIndex": 1, "explanation": "Durasi 15-20 menit cukup untuk mencapai kesetimbangan termal (thermal equilibrium) maksimal pada heatsink pendingin."}, {"question": "Langkah pertama yang wajib dilakukan saat memulai proyek servis komputer laboratorium adalah?", "options": ["Langsung menyiram PC dengan air", "Audit & Pra-Inspeksi awal (mencatat spesifikasi, suhu idle awal, dan riwayat keluhan pengguna)", "Mengganti seluruh kabel power", "Menjual casing PC"], "correctIndex": 1, "explanation": "Audit awal mendokumentasikan baseline kondisi sebelum servis untuk perbandingan terukur setelah perbaikan selesai."}, {"question": "Alat bertenaga angin apa yang digunakan untuk meniup tumpukan debu tebal pada sirip heatsink dan rongga power supply tanpa menyentuh komponen fisik?", "options": ["Kompresor angin basah", "Electric Air Blower Antistatis", "Penyedot debu rumah tangga", "Kipas angin dinding"], "correctIndex": 1, "explanation": "Electric air blower khusus elektronik meniup partikel debu kering berkecepatan tinggi tanpa risiko induksi listrik statis."}, {"question": "Apa fungsi pelumasan bearing kipas pendingin menggunakan pelumas tetes sintetis khusus saat servis berkala?", "options": ["Mengubah warna baling-baling kipas", "Mengurangi gesekan mekanis poros bearing, menghilangkan suara bising gemeretak, dan menjaga RPM putaran kipas tetap optimal", "Menambah kapasitas watt PSU", "Menonaktifkan kipas"], "correctIndex": 1, "explanation": "Bearing kipas yang kering kehilangan pelumasannya sehingga putaran melambat dan aus; pelumas silikon memulihkan efisiensi putaran."}, {"question": "Bagaimana cara pengujian fungsionalitas port peripheral secara menyeluruh sebelum unit PC ditutup casingnya?", "options": ["Melihat lampu LED indikator menyala", "Menguji colok flashdisk di semua port USB depan/belakang, menguji headset pada jack audio, dan menguji transfer data kabel LAN", "Memformat ulang Windows", "Menekan tombol power berulang-ulang"], "correctIndex": 1, "explanation": "Pengujian fisik seluruh I/O port memastikan tidak ada kabel front panel yang terlepas atau pin USB yang korsleting."}, {"question": "Stiker label log servis yang ditempelkan pada casing komputer laboratorium wajib memuat informasi apa?", "options": ["Nama game yang terinstal", "Tanggal servis, nama tim teknisi pelaksana, tindakan yang dilakukan, dan jadwal servis berikutnya", "Harga beli komputer", "Password BIOS"], "correctIndex": 1, "explanation": "Label log pemeliharaan memudahkan monitoring riwayat servis berkala oleh tim teknisi laboratorium berikutnya."}]
-    });
+  if (window.ServerEssayLab) {
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Dalam proyek merawat banyak unit komputer lab sekolah, mengapa pembagian jadwal dan tanggung jawab per meja sangat penting?", "a": "Agar seluruh komputer terdata rapi, tidak ada unit yang terlewat dirawat, dan pekerjaan selesai tepat waktu."}, {"q": "Bagaimana sikap jujur dalam mengisi lembar ceklis kondisi komputer lab sekolah?", "a": "Mencatat kondisi apa adanya (baik, perlu pembersihan, atau butuh ganti komponen) demi kelancaran pembelajaran kelas lain."}, {"q": "Mengapa menjaga kebersihan ruangan lab setelah proyek perawatan massal selesai adalah bagian dari karakter SMK?", "a": "Mencerminkan budaya kerja industri (5R: Ringkas, Rapi, Resik, Rawat, Rajin)."}, {"q": "Bagaimana cara berkomunikasi dengan kepala lab saat menemukan unit yang rusak berat di luar kemampuan perbaikan siswa?", "a": "Melaporkan nomor unit, gejala, hasil pengecekan awal, dan menyerahkan unit secara tertib untuk tindak lanjut."}, {"q": "Apa manfaat mengerjakan proyek perawatan nyata di unit sekolah dibanding hanya teori di buku?", "a": "Melatih kesiapan kerja nyata, ketelitian, kerja tim, dan tanggung jawab terhadap fasilitas bersama."}], "hardSkills": [{"q": "Sebutkan 5 item utama dalam daftar periksa (checklist) perawatan berkala komputer lab sekolah!", "a": "1) Pembersihan fisik & debu kipas; 2) Cek suhu & pasta termal; 3) Cek kesehatan disk & ruang kosong C:; 4) Update antivirus & hapus file sampah; 5) Tes koneksi jaringan & perangkat input/output."}, {"q": "Mengapa setelah perawatan massal dilakukan, penting memastikan fitur proteksi (seperti Deep Freeze atau akun user standar) aktif kembali di lab?", "a": "Agar komputer lab tetap bersih dan aman dari perubahan pengaturan oleh pengguna berikutnya."}, {"q": "Bagaimana langkah cepat membersihkan file sampah sementara di Windows pada proyek perawatan unit?", "a": "Menjalankan Disk Cleanup (cleanmgr) atau menghapus isi folder %temp% serta mengosongkan Recycle Bin."}, {"q": "Jika ditemukan 1 komputer lab tidak mau booting dan muncul 'Boot Device Not Found', apa 2 hal pertama yang dicek?", "a": "Cek kabel data/power SATA pada HDD/SSD apakah kendur, lalu cek di BIOS apakah disk masih terdeteksi."}, {"q": "Apa fungsi penomoran aset (misal LAB-TKJ-01) pada setiap unit PC dan laporan perawatan?", "a": "Memudahkan pelacakan riwayat perbaikan dan inventarisasi barang sekolah."}]});
   }
 });
 </script>

@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -154,18 +153,12 @@ python3 -m http.server 8080</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_5_konfigurasi-dns-server-bind9.html" class="btn se">← Pert. 5: DNS Server</a>
     <a href="Server_Pert_7_konfigurasi-ftp-server-vsftpd.html" class="btn pr">Pert. 7: FTP Server →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -176,15 +169,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Saat membuat halaman web praktik di HP/server, mengapa konten yang ditampilkan harus positif dan sesuai etika sekolah?", "a": "Karena halaman web tersebut bisa diakses oleh teman sekelas dan guru di jaringan lokal sekolah."}, {"q": "Bagaimana rasa percaya diri yang sehat bisa tumbuh ketika siswa berhasil menjalankan web server sendiri di HP?", "a": "Siswa sadar bahwa keterbatasan alat (hanya punya HP) bukan penghalang untuk berkarya dan menguasai teknologi server."}, {"q": "Jika teman sebangkumu gagal membuka localhost:8080 di Chrome HP-nya, bagaimana cara kamu membantunya?", "a": "Memeriksa apakah server di Termux sudah dijalankan, port-nya benar 8080, dan tidak ada salah ketik alamat URL."}, {"q": "Mengapa ketelitian menutup tag HTML (seperti <h1>...</h1>) penting sebelum menayangkan halaman web?", "a": "Agar tampilan website rapi dan terbaca dengan benar di browser HP siswa."}, {"q": "Mengapa kita perlu mematikan server uji coba di Termux HP setelah jam praktik selesai?", "a": "Untuk menghemat baterai HP dan menjaga keamanan agar port tidak dibiarkan terbuka terus."}], "hardSkills": [{"q": "Jelaskan alur singkat bagaimana sebuah halaman web bisa muncul di browser Chrome HP siswa!", "a": "Browser HP mengirim request HTTP ke port 80/8080 server → Web Server mengambil file index.html → mengirimkannya kembali untuk ditampilkan di layar HP."}, {"q": "Di folder mana file utama website (index.html) disimpan secara default pada Apache2 Ubuntu Server?", "a": "/var/www/html"}, {"q": "Berapa nomor port standar untuk protokol HTTP dan HTTPS?", "a": "HTTP = port 80, HTTPS = port 443."}, {"q": "Tuliskan perintah di Termux HP Android untuk menjalankan Web Server lokal sederhana menggunakan Python!", "a": "python3 -m http.server 8080"}, {"q": "Bagaimana cara menguji apakah Web Server lokal di server merespons langsung dari terminal tanpa membuka browser?", "a": "curl http://localhost"}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 6: Web Server Sederhana",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Folder standar tempat menyimpan file website (index.html) pada Apache2 di Ubuntu Server adalah?", "options": ["/var/www/html", "/etc/dhcp", "/home/printer", "/boot/grub"], "correctIndex": 0, "explanation": "Secara default, DocumentRoot Apache2 di Ubuntu berada di /var/www/html."}, {"question": "Port standar yang digunakan oleh Web Server untuk protokol HTTP biasa adalah?", "options": ["80", "21", "22", "53"], "correctIndex": 0, "explanation": "HTTP berjalan di port 80, sedangkan HTTPS di port 443."}, {"question": "Perintah singkat di Termux HP Android untuk menjalankan Web Server lokal sederhana dengan Python adalah?", "options": ["python3 -m http.server 8080", "sudo adduser web", "df -h", "ip a"], "correctIndex": 0, "explanation": "Modul bawaan Python http.server bisa langsung menyalakan web server ringan di port 8080 pada HP."}, {"question": "Jika halaman web tidak muncul di browser HP saat mengakses IP server, hal pertama yang dicek di terminal server adalah?", "options": ["sudo systemctl status apache2", "free -h", "uname -a", "date"], "correctIndex": 0, "explanation": "systemctl status apache2 memastikan apakah layanan web server benar-benar aktif."}]
-    });
   }
 });
 </script>

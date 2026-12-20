@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./cbt-anti-cheat.css">
+<link rel="stylesheet" href="./server-hp-lab.css">
 <style>
   :root {
     --bg-void: #030712;
@@ -539,12 +539,10 @@ function printLKPD4() {
   </section>
 
   <!-- CBT ULANGAN HARIAN & UJIAN PRAKTIK ANTI-CURANG -->
-  <section id="cbt-exam-section">
-    <div class="sec-tag">Evaluasi Mandiri &amp; CBT</div>
-    <h2>Ulangan Harian &amp; Uji Praktik Mandiri (Anti-Cheat CBT)</h2>
-    <p class="sec-desc">Sistem evaluasi interaktif terproteksi anti-kecurangan (Fullscreen Lockdown, Tab-Switch Detection, Acak Soal &amp; Pilihan, Rekap Nilai Otomatis &amp; Cetak Berita Acara Guru).</p>
-    
-    <div id="cbtAppArea"></div>
+  <section class="card reveal" style="background:rgba(11,22,44,0.82);border:1px solid rgba(0,240,255,0.22);border-radius:20px;padding:24px 20px;margin:24px 0;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;color:#f8fafc;">📝 Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:14px;">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
   </section>
 
   <!-- RUBRIK PENILAIAN GURU -->
@@ -570,18 +568,11 @@ function printLKPD4() {
   </footer>
 </div>
 
-<script src="./cbt-anti-cheat.js"></script>
+<script src="./server-hp-lab.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.CBTEngine) {
-    window.CBTEngine.init({
-      cbtKey: 'gn4',
-      containerId: 'cbtAppArea',
-      title: 'Keamanan Sistem Operasi: Antivirus, Firewall &amp; Patch Management',
-      subject: 'Pemeliharaan Komputer & Jaringan',
-      durationMinutes: 30,
-      questions: [{"question": "Port jaringan nomor berapa (protokol SMB) yang menjadi vektor utama penyebaran massal ransomware WannaCry dan wajib diblokir pada profil Public Firewall?", "options": ["Port 80 (HTTP)", "Port 445 (SMB over IP)", "Port 443 (HTTPS)", "Port 53 (DNS)"], "correctIndex": 1, "explanation": "Eksploit EternalBlue mengeksploitasi kerentanan SMBv1 pada Port 445 untuk menginfeksi komputer lain dalam satu jaringan tanpa interaksi user."}, {"question": "Fitur Windows Security apa yang secara khusus mengunci folder dokumen penting agar tidak dapat dimodifikasi atau dienkripsi oleh ransomware?", "options": ["Windows Hello", "Controlled Folder Access (Ransomware Protection)", "Device Encryption", "SmartScreen Filter"], "correctIndex": 1, "explanation": "Controlled Folder Access memblokir aplikasi asing yang mencoba menulis/mengubah file di dalam direktori folder yang dilindungi."}, {"question": "Perintah Command Prompt apa yang dijalankan dengan hak Administrator untuk memulihkan folder yang disembunyikan oleh virus shortcut pada flashdisk (Drive F:)?", "options": ["ipconfig /renew", "attrib -h -r -s /s /d F:\\*.*", "format F: /q", "del F:\\*.* /f /s /q"], "correctIndex": 1, "explanation": "Perintah attrib menghapus atribut hidden (-h), read-only (-r), dan system (-s) secara rekursif (/s /d) pada seluruh file flashdisk."}, {"question": "Konsol manajemen apa di Windows yang digunakan untuk mengatur aturan Inbound dan Outbound Rules Firewall tingkat lanjut?", "options": ["devmgmt.msc", "wf.msc (Windows Defender Firewall with Advanced Security)", "diskmgmt.msc", "compmgmt.msc"], "correctIndex": 1, "explanation": "wf.msc adalah konsol MMC tingkat lanjut untuk membuat rule port, IP, protokol, dan isolasi koneksi jaringan."}, {"question": "Apa bahaya utama membiarkan protokol jadul SMBv1 tetap aktif pada sistem operasi komputer?", "options": ["Mengurangi kecepatan transfer internet menjadi 10 Mbps", "Protokol SMBv1 memiliki celah keamanan kritis (CVE-2017-0144) yang memungkinkan eksekusi kode berbahaya jarak jauh secara otomatis", "Membuat monitor tidak bisa menyala", "Menghapus driver audio"], "correctIndex": 1, "explanation": "SMBv1 adalah protokol usang tahun 1980-an tanpa enkripsi modern dan memiliki exploit buffer overflow berbahaya."}, {"question": "Jenis malware yang mengunci seluruh file dokumen pengguna dengan enkripsi militer AES-256 lalu meminta tebusan mata uang kripto disebut?", "options": ["Adware", "Ransomware", "Spyware", "Keylogger"], "correctIndex": 1, "explanation": "Ransomware mengenkripsi file korban dan menuntut tebusan uang tebusan (ransom) untuk mendapatkan kunci dekripsi privat."}, {"question": "Metode serangan siber yang memanipulasi psikologis manusia melalui email/pesan palsu yang menyamar sebagai instansi resmi untuk mencuri password disebut?", "options": ["DDoS Attack", "Phishing / Social Engineering", "SQL Injection", "Brute Force Password"], "correctIndex": 1, "explanation": "Phishing mengelabui korban agar secara sukarela memasukkan username, password, atau OTP pada website tiruan."}, {"question": "Apa fungsi utama dari fitur 'Tamper Protection' pada Windows Security?", "options": ["Mempercepat proses rendering video", "Mencegah aplikasi berbahaya atau virus mengubah pengaturan antivirus dan mematikan Real-time Protection secara diam-diam", "Mengganti background desktop secara otomatis", "Menonaktifkan update Windows"], "correctIndex": 1, "explanation": "Tamper Protection mengunci settingan proteksi Windows Defender agar virus atau malware tidak bisa mematikannya via PowerShell/Registry."}, {"question": "Mengapa fitur USB AutoPlay / AutoRun sebaiknya dinonaktifkan melalui Group Policy (gpedit.msc) di komputer laboratorium sekolah?", "options": ["Agar flashdisk tidak bisa dibaca sama sekali", "Mencegah eksekusi script malware autorun.inf secara otomatis saat flashdisk siswa dicolokkan ke port USB", "Menghemat kapasitas flashdisk", "Mempercepat proses copy file"], "correctIndex": 1, "explanation": "Virus USB memanfaatkan AutoPlay untuk langsung menjalankan payload file executable tanpa menunggu siswa mengklik file tersebut."}, {"question": "Perintah PowerShell apa yang digunakan administrator untuk menonaktifkan protokol SMBv1 pada Windows?", "options": ["Disable-NetworkAdapter", "Set-SmbServerConfiguration -EnableSMB1Protocol $false", "Stop-Service WindowsFirewall", "Clear-DnsClientCache"], "correctIndex": 1, "explanation": "Cmdlet Set-SmbServerConfiguration mematikan dukungan server SMBv1 secara permanen pada registry Windows."}]
-    });
+  if (window.ServerEssayLab) {
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa kesadaran pengguna (tidak sembarangan klik tautan mencurigakan) sama pentingnya dengan memasang antivirus?", "a": "Sebagus apa pun antivirus, penipuan sosial (phishing) sering menipu pengguna agar memasukkan password sendiri."}, {"q": "Bagaimana cara kamu mengingatkan teman yang suka mengunduh software bajakan/crack?", "a": "Menjelaskan bahwa file crack sering disisipi trojan/ransomware yang bisa mencuri akun atau mengunci seluruh data tugas."}, {"q": "Mengapa sikap tenang dan cepat memutus jaringan WiFi/LAN penting saat komputer terindikasi terkena ransomware?", "a": "Agar virus tidak menyebar mengenkripsi file bersama di komputer lain dalam satu jaringan sekolah."}, {"q": "Apa etika penggunaan firewall dan keamanan jaringan di lingkungan sekolah?", "a": "Mematuhi aturan pemblokiran situs berbahaya dan tidak mencoba mematikan antivirus/firewall komputer lab."}, {"q": "Mengapa kita perlu rajin memperbarui sistem operasi dan aplikasi secara rutin?", "a": "Pembaruan menambal celah keamanan (vulnerability) yang sering dimanfaatkan oleh peretas."}], "hardSkills": [{"q": "Jelaskan perbedaan antara Virus, Trojan, dan Ransomware!", "a": "Virus menyebar menempel pada file; Trojan menyamar sebagai aplikasi normal untuk membuka akses ilegal; Ransomware mengunci/mengenkripsi data dan meminta tebusan."}, {"q": "Apa fungsi utama Windows Defender / Antivirus dan mengapa database-nya harus rutin di-update?", "a": "Mendeteksi, memblokir, dan menghapus malware; update database diperlukan agar antivirus mengenali pola ancaman terbaru."}, {"q": "Jelaskan fungsi Firewall pada sistem operasi komputer!", "a": "Menyaring lalu lintas jaringan masuk dan keluar berdasarkan aturan port/aplikasi agar koneksi mencurigakan diblokir."}, {"q": "Apa langkah keamanan dasar untuk melindungi akun email dan media sosial selain password yang kuat?", "a": "Mengaktifkan autentikasi dua faktor (2FA / Two-Factor Authentication)."}, {"q": "Mengapa USB Flashdisk siswa sering menjadi media penyebaran malware di lab sekolah, dan bagaimana mencegahnya?", "a": "Karena berpindah-pindah antar komputer; dicegah dengan scan antivirus sebelum membuka flashdisk dan menonaktifkan AutoRun."}]});
   }
 });
 </script>

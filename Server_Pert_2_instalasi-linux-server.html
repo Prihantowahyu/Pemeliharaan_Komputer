@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -161,18 +160,12 @@ ls -la</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_1_konsep-dasar-server-datacenter.html" class="btn se">← Pert. 1: Pengenalan Server</a>
     <a href="Server_Pert_3_manajemen-user-permission.html" class="btn pr">Pert. 3: Manajemen User & Hak Akses →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -183,15 +176,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Sebelum menginstal ulang komputer lab menjadi Server, mengapa kamu wajib bertanya dan meminta izin ke guru pembimbing terlebih dahulu?", "a": "Untuk memastikan tidak ada data penting siswa atau guru di hard disk yang ikut terhapus saat proses partisi."}, {"q": "Mengapa ketelitian membaca setiap langkah di layar instalasi (seperti memilih disk atau mengisi IP) sangat menentukan keberhasilan instalasi?", "a": "Salah memilih partisi bisa menghapus data, dan salah mengetik IP bisa membuat server gagal terhubung ke jaringan."}, {"q": "Bagaimana sikap yang baik jika proses instalasi di kelompokmu mengalami error atau gagal booting?", "a": "Tetap tenang, membaca pesan error di layar dengan cermat, mencatatnya, lalu berdiskusi dengan kelompok atau guru."}, {"q": "Mengapa seorang teknisi TKJ harus mencatat username, password, dan IP Server di buku catatan/dokumentasi lab setelah selesai instalasi?", "a": "Agar tidak lupa saat ingin meremote server di pertemuan berikutnya dan memudahkan tim lain melanjutkan pekerjaan."}, {"q": "Jika hanya ada 1 PC server di depan kelas dan 36 siswa praktik lewat HP, bagaimana sikap tertib yang harus dijaga di kelas?", "a": "Tidak berebut akses, mengikuti instruksi guru, dan tidak mengubah pengaturan milik teman lain."}], "hardSkills": [{"q": "Sebutkan 4 persyaratan perangkat keras (hardware) minimal untuk menginstal Ubuntu Server 22.04 praktik sekolah!", "a": "Prosesor 2 Core 64-bit, RAM minimal 2 GB, Storage minimal 20 GB, dan kartu jaringan (NIC LAN/WiFi)."}, {"q": "Software apa saja yang perlu disiapkan untuk membuat media instalasi Ubuntu Server pada flashdisk?", "a": "File ISO Ubuntu Server dan aplikasi pembuat bootable USB seperti Rufus atau Ventoy."}, {"q": "Mengapa saat instalasi Ubuntu Server kita disarankan menggunakan IP Address Statis dan mencentang OpenSSH Server?", "a": "IP Statis agar alamat server tidak berubah-ubah saat diakses, dan OpenSSH agar server bisa diremote dari HP atau PC lain."}, {"q": "Tuliskan 2 perintah Linux untuk mengecek nama server dan alamat IP setelah login pertama kali!", "a": "hostname (cek nama server) dan ip a (cek alamat IP)."}, {"q": "Apa fungsi dari perintah 'sudo apt update' setelah instalasi Ubuntu Server selesai?", "a": "Untuk memperbarui daftar paket software terbaru dari repositori Ubuntu sebelum menginstal aplikasi layanan."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 2: Persiapan & Instalasi Ubuntu Server",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Mengapa saat instalasi Ubuntu Server kita disarankan mencentang pilihan 'Install OpenSSH Server'?", "options": ["Agar server bisa diakses dan dikelola dari jarak jauh (remote) lewat jaringan/HP", "Agar server punya tampilan desktop seperti Windows", "Agar printer otomatis terinstal", "Agar kapasitas hard disk bertambah dua kali lipat"], "correctIndex": 0, "explanation": "OpenSSH Server memungkinkan administrator meremote terminal server dari HP (JuiceSSH/Termux) atau PC lain."}, {"question": "Alasan server sebaiknya menggunakan IP Address Statis (Static IP) adalah?", "options": ["Supaya alamat IP server tetap dan tidak berubah-ubah saat diakses client", "Supaya koneksi internet menjadi gratis", "Supaya baterai laptop lebih awet", "Supaya RAM server tidak penuh"], "correctIndex": 0, "explanation": "IP Statis menjamin client selalu menemukan server di alamat IP yang sama."}, {"question": "Perintah untuk memperbarui daftar paket software di Ubuntu Server sebelum menginstal aplikasi adalah?", "options": ["sudo apt update", "sudo apt remove", "ip a", "hostname"], "correctIndex": 0, "explanation": "sudo apt update mengunduh daftar paket terbaru dari repositori Ubuntu."}, {"question": "Untuk praktik instalasi Ubuntu Server di sekolah, syarat RAM minimal yang masih nyaman digunakan dalam mode teks (CLI) adalah?", "options": ["2 GB", "128 MB", "64 GB", "128 GB"], "correctIndex": 0, "explanation": "Ubuntu Server CLI tidak memakai antarmuka grafis berat sehingga 2 GB RAM sudah cukup untuk belajar layanan dasar."}]
-    });
   }
 });
 </script>

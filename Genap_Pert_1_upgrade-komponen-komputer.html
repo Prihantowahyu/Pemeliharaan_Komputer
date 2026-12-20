@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./cbt-anti-cheat.css">
+<link rel="stylesheet" href="./server-hp-lab.css">
 <style>
   :root {
     --bg-void: #030712;
@@ -654,12 +654,10 @@ function printLKPD1() {
   </section>
 
   <!-- CBT ULANGAN HARIAN & UJIAN PRAKTIK ANTI-CURANG -->
-  <section id="cbt-exam-section">
-    <div class="sec-tag">Evaluasi Mandiri &amp; CBT</div>
-    <h2>Ulangan Harian &amp; Uji Praktik Mandiri (Anti-Cheat CBT)</h2>
-    <p class="sec-desc">Sistem evaluasi interaktif terproteksi anti-kecurangan (Fullscreen Lockdown, Tab-Switch Detection, Acak Soal &amp; Pilihan, Rekap Nilai Otomatis &amp; Cetak Berita Acara Guru).</p>
-    
-    <div id="cbtAppArea"></div>
+  <section class="card reveal" style="background:rgba(11,22,44,0.82);border:1px solid rgba(0,240,255,0.22);border-radius:20px;padding:24px 20px;margin:24px 0;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;color:#f8fafc;">📝 Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:14px;">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
   </section>
 
   <!-- RUBRIK PENILAIAN GURU -->
@@ -718,18 +716,11 @@ function printLKPD1() {
   </footer>
 </div>
 
-<script src="./cbt-anti-cheat.js"></script>
+<script src="./server-hp-lab.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.CBTEngine) {
-    window.CBTEngine.init({
-      cbtKey: 'gn1',
-      containerId: 'cbtAppArea',
-      title: 'Upgrade Komponen Komputer: RAM, Storage &amp; VGA Card',
-      subject: 'Pemeliharaan Komputer & Jaringan',
-      durationMinutes: 30,
-      questions: [{"question": "Mengapa RAM 2x8GB Dual Channel lebih cepat dibanding RAM 1x16GB Single Channel pada frekuensi yang sama?", "options": ["Karena total kapasitas 16GB lebih besar secara fisik", "Karena Dual Channel menggandakan data bus dari 64-bit menjadi 128-bit sehingga throughput transfer memori naik hingga 2x lipat", "Karena dua keping RAM mengonsumsi daya listrik lebih sedikit", "Karena satu keping 16GB tidak didukung oleh motherboard modern"], "correctIndex": 1, "explanation": "Dual channel mengaktifkan 2 memory controller 64-bit secara paralel sehingga bus width menjadi 128-bit, menggandakan transfer rate teoritis."}, {"question": "Software disk cloning apa yang paling umum digunakan untuk migrasi OS dari HDD ke SSD tanpa kehilangan data?", "options": ["CCleaner Free Edition", "Macrium Reflect / Clonezilla", "Malwarebytes Anti-Malware", "CPU-Z Identification Utility"], "correctIndex": 1, "explanation": "Macrium Reflect dan Clonezilla memiliki fitur disk imaging/cloning sektor cerdas yang menyalin seluruh partisi sistem termasuk bootloader EFI."}, {"question": "Berapa sudut kemiringan yang tepat saat memasukkan SSD M.2 NVMe ke dalam soket M.2 di motherboard?", "options": ["0 derajat (rata horizontal)", "30 derajat (miring ke atas) sebelum ditekan perlahan ke standoff baut", "90 derajat (tegak lurus vertikal)", "45 derajat (miring diagonal penuh)"], "correctIndex": 1, "explanation": "Soket M.2 dirancang dengan sudut orientasi 30 derajat agar pin konektor emas masuk sempurna sebelum ditekan ke bawah."}, {"question": "Apa fungsi utama mengaktifkan profil XMP (Intel) atau EXPO (AMD) pada BIOS?", "options": ["Mengaktifkan sistem pendingin cair secara otomatis", "Menjalankan RAM pada frekuensi, voltase, dan timing optimal yang telah divalidasi pabrik di atas standar JEDEC default", "Mengubah partisi MBR menjadi GPT otomatis", "Menonaktifkan kartu grafis terintegrasi"], "correctIndex": 1, "explanation": "XMP/EXPO memuat preset overclocking resmi dari chip SPD RAM agar frekuensi mencapai spesifikasi label (misal 3200MHz atau 6000MHz)."}, {"question": "Jika total konsumsi daya sistem komputer dihitung 320 Watt, berapa kapasitas minimal PSU 80 Plus yang direkomendasikan?", "options": ["300 Watt", "500W - 550W 80+ Bronze (memberikan buffer efisiensi 30-40%)", "1200W 80+ Platinum", "250W Standard"], "correctIndex": 1, "explanation": "PSU bekerja paling efisien pada beban 50-70% kapasitasnya. Sistem 320W membutuhkan PSU minimal 500-550W untuk keamanan transient spike."}, {"question": "Manakah slot RAM yang direkomendasikan dipasang terlebih dahulu pada motherboard dengan 4 slot DIMM untuk konfigurasi dual-channel?", "options": ["Slot 1 & 2 (DIMM A1 & A2)", "Slot 2 & 4 (DIMM A2 & B2)", "Slot 1 & 3 (DIMM A1 & B1)", "Slot 3 & 4 (DIMM B1 & B2)"], "correctIndex": 1, "explanation": "Topologi daisy-chain motherboard modern mengoptimalkan sinyal memori pada slot ujung trace (Slot A2 dan B2)."}, {"question": "Berapa batas kecepatan sequential read maksimal untuk SSD yang menggunakan antarmuka SATA III 2.5 inci?", "options": ["~150 MB/s", "~550 - 600 MB/s (terbatas oleh bandwidth bus SATA 6 Gbps)", "~3.500 MB/s", "~7.400 MB/s"], "correctIndex": 1, "explanation": "Protokol SATA III memiliki bandwidth maksimal 6 Gbps (teoritis ~600 MB/s), sehingga SSD SATA mentok di kecepatan ~550 MB/s."}, {"question": "Apa kegunaan utama memeriksa daftar QVL (Qualified Vendor List) di website produsen motherboard sebelum membeli RAM?", "options": ["Mengetahui harga pasar RAM termurah", "Memastikan modul RAM spesifik tersebut telah diuji kompatibilitas dan stabilitas XMP-nya oleh pabrikan motherboard", "Mengecek apakah RAM bergaransi seumur hidup", "Mengetahui warna LED RGB RAM"], "correctIndex": 1, "explanation": "QVL memuat kode part number RAM yang 100% lolos uji kompatibilitas pada motherboard dan BIOS tertentu."}, {"question": "Konektor daya tambahan 8-pin PCIe dari Power Supply mampu menyuplai daya listrik maksimal sebesar berapa?", "options": ["75 Watt", "150 Watt", "300 Watt", "450 Watt"], "correctIndex": 1, "explanation": "Konektor PCIe 6-pin menyuplai 75W, sedangkan konektor PCIe 8-pin menyuplai hingga 150W tambahan ke kartu grafis."}, {"question": "Software gratis apa yang digunakan untuk menguji kecepatan sequential dan random read/write storage secara akurat?", "options": ["FurMark", "CrystalDiskMark", "MemTest86", "Core Temp"], "correctIndex": 1, "explanation": "CrystalDiskMark adalah software benchmark storage standar industri untuk menguji performa read/write MB/s dan IOPS."}]
-    });
+  if (window.ServerEssayLab) {
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana cara kamu berkonsultasi dengan pelanggan yang budget-nya terbatas agar upgrade PC terasa paling maksimal?", "a": "Menanyakan keluhan utama lalu memprioritaskan upgrade yang paling berdampak (misal ganti HDD ke SSD dan tambah RAM) sesuai anggaran."}, {"q": "Mengapa jujur menjelaskan keterbatasan motherboard lama kepada pengguna itu penting sebelum melakukan upgrade?", "a": "Agar pelanggan paham misalnya motherboard lama hanya mendukung DDR3 sehingga tidak bisa dipaksa memakai RAM DDR4."}, {"q": "Bagaimana sikap kehati-hatian saat mengupgrade PSU dan VGA Card berdaya besar?", "a": "Memastikan kapasitas Watt PSU mencukupi dan semua konektor daya PCIe terpasang rapat."}, {"q": "Mengapa perlu menguji kestabilan sistem setelah upgrade sebelum menyerahkan komputer?", "a": "Memastikan tidak ada masalah panas berlebih atau Blue Screen saat dipakai bekerja."}, {"q": "Apa etika yang tepat terhadap komponen lama milik pelanggan setelah diganti komponen baru?", "a": "Mengembalikan komponen lama kepada pemiliknya secara utuh dan jujur."}], "hardSkills": [{"q": "Jika sebuah laptop terasa sangat lambat saat booting Windows 10 dan membuka browser, komponen apa yang paling efektif di-upgrade terlebih dahulu?", "a": "Mengganti Hard Disk (HDD) menjadi Solid State Drive (SSD) dan menambah kapasitas RAM minimal ke 8 GB."}, {"q": "Jelaskan keuntungan konfigurasi RAM Dual-Channel (misal 2x4 GB) dibanding Single-Channel (1x8 GB)!", "a": "Dual-Channel menggandakan jalur transfer data memori sehingga performa grafis terintegrasi dan pemrosesan lebih cepat."}, {"q": "Sebutkan perbedaan utama antara SSD SATA 2.5 inci dan SSD M.2 NVMe!", "a": "SSD SATA memakai kabel/port SATA dengan kecepatan sekitar 500–550 MB/s, sedangkan M.2 NVMe langsung ke jalur PCIe dengan kecepatan jauh lebih tinggi (1500–7000 MB/s)."}, {"q": "Apa yang terjadi jika kita memasang VGA Card bertenaga besar pada PSU abal-abal berdaya kecil?", "a": "PC bisa mati mendadak saat beban berat, restart sendiri, atau merusak komponen akibat tegangan tidak stabil."}, {"q": "Bagaimana cara mengecek tipe RAM, jumlah slot terpakai, dan kecepatan RAM di Windows tanpa membuka casing?", "a": "Buka Task Manager → tab Performance → Memory (atau memakai aplikasi CPU-Z)."}]});
   }
 });
 </script>

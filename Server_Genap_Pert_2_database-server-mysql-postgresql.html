@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -154,18 +153,12 @@ sqlite3 sekolah.db "CREATE TABLE siswa(id INT, nama TEXT); INSERT INTO siswa VAL
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_1_virtualisasi-server.html" class="btn se">← Genap Pert. 1: Virtualisasi & Print Server</a>
     <a href="Server_Genap_Pert_3_remote-access-ssh-rdp.html" class="btn pr">Genap Pert. 3: Remote Server dari HP →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -176,15 +169,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa seorang pengelola database sekolah wajib menjaga kerahasiaan data nilai dan biodata siswa?", "a": "Karena data siswa bersifat pribadi dan dilindungi etika profesi serta aturan sekolah agar tidak disalahgunakan."}, {"q": "Mengapa ketelitian sangat dibutuhkan sebelum menjalankan perintah DELETE atau DROP pada database?", "a": "Salah menjalankan perintah hapus tanpa kondisi WHERE bisa menghilangkan seluruh data tabel secara permanen."}, {"q": "Bagaimana sikap kolaborasi yang baik antara siswa yang membuat tampilan web dengan siswa yang mengelola database?", "a": "Menyepakati nama database, nama tabel, dan kolom sejak awal agar aplikasi web dan database langsung cocok."}, {"q": "Mengapa belajar SQLite di HP Android merupakan sikap kreatif dalam mengatasi keterbatasan alat lab?", "a": "Siswa tetap bisa menguasai logika dan perintah SQL secara mandiri di mana saja tanpa menunggu tersedianya PC."}, {"q": "Apa sikap jujur yang harus ditunjukkan saat hasil query SQL menampilkan error?", "a": "Membaca pesan error sintaks (misal lupa titik koma) dan memperbaikinya sendiri sampai benar."}], "hardSkills": [{"q": "Apa perbedaan fungsi antara Web Server dan Database Server dalam sebuah aplikasi sekolah?", "a": "Web Server menyajikan halaman antarmuka ke browser, sedangkan Database Server menyimpan, mencari, dan mengelola data secara terstruktur dalam tabel."}, {"q": "Tuliskan perintah SQL untuk membuat database bernama 'db_sekolah' dan menampilkan semua database yang ada!", "a": "CREATE DATABASE db_sekolah; dan SHOW DATABASES;"}, {"q": "Tuliskan perintah SQL untuk memasukkan data siswa ('Budi', 'XI TKJ') ke tabel 'siswa' dan menampilkannya kembali!", "a": "INSERT INTO siswa VALUES (1, 'Budi', 'XI TKJ'); dan SELECT * FROM siswa;"}, {"q": "Berapa nomor port standar yang digunakan oleh MariaDB / MySQL Server?", "a": "Port 3306."}, {"q": "Aplikasi database ringan apa yang bisa langsung diinstal di Termux HP Android untuk latihan perintah SQL?", "a": "SQLite (pkg install sqlite)."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Genap Pert 2: Database Server Dasar",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Perintah SQL untuk menampilkan seluruh data yang tersimpan di dalam tabel 'siswa' adalah?", "options": ["SELECT * FROM siswa;", "DELETE FROM siswa;", "DROP TABLE siswa;", "PING siswa;"], "correctIndex": 0, "explanation": "SELECT * FROM nama_tabel menampilkan semua kolom dan baris dari tabel tersebut."}, {"question": "Perintah SQL untuk memasukkan data baru ke dalam tabel adalah?", "options": ["INSERT INTO", "CREATE DATABASE", "SHOW TABLES", "UPDATE"], "correctIndex": 0, "explanation": "INSERT INTO digunakan untuk menambah baris data baru ke tabel."}, {"question": "Nomor port standar yang digunakan layanan database MySQL / MariaDB adalah?", "options": ["3306", "80", "21", "53"], "correctIndex": 0, "explanation": "MariaDB/MySQL mendengarkan koneksi jaringan pada port 3306."}, {"question": "Aplikasi database super ringan di Termux HP Android yang cocok untuk latihan SQL dasar tanpa setup rumit adalah?", "options": ["SQLite (sqlite3)", "Photoshop", "VLC Player", "WinRAR"], "correctIndex": 0, "explanation": "SQLite menyimpan seluruh database dalam satu file lokal dan sangat ringan di Android."}]
-    });
   }
 });
 </script>

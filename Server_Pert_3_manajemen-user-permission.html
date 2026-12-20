@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -165,18 +164,12 @@ ls -l</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_2_instalasi-linux-server.html" class="btn se">← Pert. 2: Instalasi Server</a>
     <a href="Server_Pert_4_konfigurasi-dhcp-server.html" class="btn pr">Pert. 4: DHCP Server →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -187,15 +180,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa siswa tidak boleh sembarangan login menggunakan akun 'root' saat praktik bersama di satu server?", "a": "Karena akun root punya kekuasaan penuh yang bisa menghapus sistem atau merusak pekerjaan teman lain secara tidak sengaja."}, {"q": "Bagaimana etika seorang siswa TKJ jika mengetahui password akun teman atau guru di server?", "a": "Menjaga kerahasiaan, tidak menyalahgunakan atau mengintip file orang lain, serta mengingatkan pemilik akun untuk mengganti password."}, {"q": "Mengapa komunikasi antar-anggota tim penting saat menentukan siapa saja yang boleh mengedit folder proyek bersama?", "a": "Agar pembagian hak akses jelas (siapa admin, siapa pembaca) sehingga file proyek tidak terhapus sembarangan."}, {"q": "Apa bentuk tanggung jawab siswa setelah membuat akun uji coba di server praktik?", "a": "Memberi nama akun sesuai aturan guru dan membersihkannya jika sudah tidak dipakai sesuai arahan."}, {"q": "Jika kamu lupa password akun praktikum di server, sikap apa yang benar?", "a": "Melapor secara jujur kepada guru pengampu untuk di-reset, bukan mencoba meretas akun teman."}], "hardSkills": [{"q": "Jelaskan arti huruf r, w, dan x pada hak akses file Linux beserta nilai angkanya!", "a": "r (Read = 4) untuk membaca, w (Write = 2) untuk menulis/mengedit, x (Execute = 1) untuk menjalankan program atau masuk folder."}, {"q": "Tuliskan perintah untuk membuat user baru bernama 'siswa02' dan memasukkannya ke grup 'tkj'!", "a": "sudo adduser siswa02 lalu sudo usermod -aG tkj siswa02."}, {"q": "Apa arti dari perintah 'chmod 750 folder_tugas'?", "a": "Pemilik (Owner) punya akses penuh rwx (7), Group hanya boleh baca & masuk r-x (5), dan orang lain (Others) tidak punya akses sama sekali (0)."}, {"q": "Perintah apa yang digunakan untuk melihat detail pemilik dan hak akses semua file dalam sebuah folder?", "a": "ls -l"}, {"q": "Mengapa hak akses 'chmod 777' tidak disarankan untuk folder penting di server?", "a": "Karena memberikan izin baca, edit, dan hapus kepada semua orang termasuk user asing."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 3: User & Hak Akses Linux",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Jika sebuah file diberi hak akses 'chmod 700 data.txt', siapa saja yang boleh membaca dan mengeditnya?", "options": ["Hanya pemilik file itu sendiri", "Semua user di server", "Hanya grup tamu", "Semua orang dari internet"], "correctIndex": 0, "explanation": "Angka 700 berarti Owner = rwx (7), Group = --- (0), Others = --- (0)."}, {"question": "Perintah di Ubuntu Server untuk membuat akun pengguna baru secara interaktif adalah?", "options": ["sudo adduser nama_user", "sudo mkdir nama_user", "sudo chmod nama_user", "sudo ping nama_user"], "correctIndex": 0, "explanation": "adduser membuat user baru beserta folder /home dan passwordnya."}, {"question": "Nilai angka untuk izin Read (4) + Write (2) + Execute (1) adalah?", "options": ["7", "5", "6", "3"], "correctIndex": 0, "explanation": "4 + 2 + 1 = 7 (akses penuh)."}, {"question": "Perintah untuk melihat detail pemilik dan hak akses file/folder di Linux adalah?", "options": ["ls -l", "ip a", "df -h", "clear"], "correctIndex": 0, "explanation": "ls -l menampilkan daftar file beserta permission, owner, group, dan ukurannya."}]
-    });
   }
 });
 </script>

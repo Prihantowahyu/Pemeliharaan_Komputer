@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./cbt-anti-cheat.css">
+<link rel="stylesheet" href="./server-hp-lab.css">
 <style>
   :root {
     --bg-void: #030712;
@@ -511,12 +511,10 @@ function printL6() {
   </section>
 
   <!-- CBT ULANGAN HARIAN & UJIAN PRAKTIK ANTI-CURANG -->
-  <section id="cbt-exam-section">
-    <div class="sec-tag">Evaluasi Mandiri &amp; CBT</div>
-    <h2>Ulangan Harian &amp; Uji Praktik Mandiri (Anti-Cheat CBT)</h2>
-    <p class="sec-desc">Sistem evaluasi interaktif terproteksi anti-kecurangan (Fullscreen Lockdown, Tab-Switch Detection, Acak Soal &amp; Pilihan, Rekap Nilai Otomatis &amp; Cetak Berita Acara Guru).</p>
-    
-    <div id="cbtAppArea"></div>
+  <section class="card reveal" style="background:rgba(11,22,44,0.82);border:1px solid rgba(0,240,255,0.22);border-radius:20px;padding:24px 20px;margin:24px 0;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;color:#f8fafc;">📝 Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:14px;">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
   </section>
 
   <!-- RUBRIK PENILAIAN GURU -->
@@ -541,18 +539,11 @@ function printL6() {
   </footer>
 </div>
 
-<script src="./cbt-anti-cheat.js"></script>
+<script src="./server-hp-lab.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.CBTEngine) {
-    window.CBTEngine.init({
-      cbtKey: 'gn6',
-      containerId: 'cbtAppArea',
-      title: 'Diagnosa Kerusakan dengan Software Diagnostic Tools &amp; Teknologi AI Prediktif',
-      subject: 'Pemeliharaan Komputer & Jaringan',
-      durationMinutes: 30,
-      questions: [{"question": "Software diagnostik open-source/gratis apa yang paling komprehensif untuk memantau ratusan telemetri sensor suhu, clock, dan voltase secara real-time?", "options": ["Paint 3D", "HWiNFO64", "VLC Media Player", "Adobe Reader"], "correctIndex": 1, "explanation": "HWiNFO64 adalah tool telemetri sensor terstandar industri untuk memantau status CPU, GPU, Motherboard, dan PSU."}, {"question": "Mode pengujian apa pada software Prime95 yang menghasilkan beban termal prosesor paling ekstrem untuk menguji kemampuan pendingin CPU?", "options": ["Custom Blend", "Small FFTs (Fast Fourier Transforms)", "Large In-place FFTs", "Memory Benchmark"], "correctIndex": 1, "explanation": "Small FFTs memusatkan kalkulasi intensif pada FPU di dalam cache L1/L2 prosesor sehingga menghasilkan suhu panas maksimal."}, {"question": "Software stress test apa yang menggunakan rendering donut bulu 3D OpenGL untuk menguji ketahanan suhu dan VRM kartu grafis (GPU)?", "options": ["CrystalDiskInfo", "FurMark (GPU Burn-in Test)", "MemTest86", "WinRAR Benchmark"], "correctIndex": 1, "explanation": "FurMark membebani seluruh core shader grafis 100% untuk mendeteksi artefak dan kegagalan termal GPU."}, {"question": "Software diagnostik apa yang dijalankan via bootable USB tanpa melalui sistem operasi Windows untuk menguji sel memori RAM dari kerusakan fisik?", "options": ["CCleaner", "MemTest86", "DirectX Diagnostic Tool", "CPU-Z"], "correctIndex": 1, "explanation": "MemTest86 berjalan secara mandiri di level bare-metal hardware untuk menguji seluruh alamat memori tanpa terhalang proteksi OS."}, {"question": "Pada Windows Event Viewer, nomor Event ID berapa yang mencatat insiden sistem mati/restart mendadak (Kernel-Power crash)?", "options": ["Event ID 100", "Event ID 41 (Kernel-Power)", "Event ID 7036", "Event ID 1000"], "correctIndex": 1, "explanation": "Event ID 41 menandakan ungraceful shutdown di mana komputer kehilangan daya listrik seketika tanpa proses shutdown normal."}, {"question": "Tool bawaan Windows apa yang dapat diakses dengan perintah 'perfmon /rel' untuk melihat grafik riwayat stabilitas dan insiden crash harian komputer?", "options": ["Task Manager", "Reliability Monitor (Grafik Indeks Stabilitas 1-10)", "Device Manager", "Disk Management"], "correctIndex": 1, "explanation": "Reliability Monitor menampilkan timeline grafik indeks stabilitas sistem dan daftar error aplikasi secara kronologis."}, {"question": "Apa yang dimaksud dengan parameter 'Distance to TjMax' pada pembacaan sensor suhu prosesor?", "options": ["Jarak fisik antara soket prosesor dan slot RAM", "Selisih derajat Celcius antara suhu prosesor saat ini dengan batas maksimal termal aman (TjMax) sebelum throttling", "Kecepatan putaran kipas pendingin dalam RPM", "Ketebalan pasta termal"], "correctIndex": 1, "explanation": "Distance to TjMax = Suhu Maksimal - Suhu Saat Ini. Semakin kecil angkanya mendekati 0°C, semakin dekat prosesor dengan batas bahaya overheating."}, {"question": "Toleransi batas penurunan tegangan (voltage drop) pada jalur 12V Power Supply sesuai standar ATX Power Supply Design Guide adalah berapa persen?", "options": ["Maksimal ±20%", "Maksimal ±5% (tegangan tidak boleh turun di bawah 11.40 Volt)", "Boleh turun hingga 8 Volt", "Tidak ada batasan toleransi"], "correctIndex": 1, "explanation": "Standar ATX menetapkan batas regulasi tegangan ±5%. Jalur 12V minimal 11.40V dan maksimal 12.60V untuk mencegah crash."}, {"question": "Fitur diagnosa prediktif berbasis AI pada software storage modern memanfaatkan tren data S.M.A.R.T. untuk apa?", "options": ["Mempercepat koneksi WiFi", "Memprediksi estimasi tanggal kegagalan fisik disk (MTBF) sebelum terjadi data loss permanen", "Mengubah HDD menjadi SSD secara otomatis", "Menambah kapasitas storage"], "correctIndex": 1, "explanation": "Algoritma Machine Learning menganalisis laju kenaikan bad sector dan error read rate untuk memperingatkan pengguna sebelum disk mati total."}, {"question": "Jika software MemTest86 mendeteksi error pada 'Pass 1 Test 7', tindakan awal teknisi adalah?", "options": ["Langsung membuang seluruh motherboard komputer", "Membersihkan pin emas RAM dengan penghapus antistatis, menonaktifkan XMP, dan menguji keping RAM satu per satu untuk isolasi modul rusak", "Menginstal ulang Windows", "Mengganti kabel monitor"], "correctIndex": 1, "explanation": "Isolasi per modul RAM dan pembersihan pin kontak adalah langkah wajib untuk memastikan keping RAM mana yang benar-benar rusak."}]
-    });
+  if (window.ServerEssayLab) {
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana sikap bijak memanfaatkan asisten AI atau software diagnosa dalam pekerjaan teknisi SMK?", "a": "Menggunakan AI sebagai alat bantu mempercepat analisis gejala, namun tetap memverifikasi hasilnya secara langsung pada perangkat."}, {"q": "Mengapa teknisi tetap wajib memahami dasar hardware meskipun sudah ada software diagnosa otomatis?", "a": "Software tidak bisa bekerja jika PC mati total atau tidak bisa masuk OS; pemahaman dasar tetap menjadi fondasi utama."}, {"q": "Bagaimana cara menyampaikan hasil diagnosa dari software (misal kesehatan SSD tinggal 20%) kepada pengguna tanpa menakut-nakuti?", "a": "Menyampaikan fakta dengan tenang, menunjukkan angkanya, dan menyarankan segera membackup data penting sebelum diganti."}, {"q": "Mengapa kejujuran menyertakan hasil tes alat ukur/software dalam laporan servis meningkatkan kepercayaan?", "a": "Pelanggan melihat bukti objektif, bukan sekadar perkiraan lisan."}, {"q": "Apa manfaat mendiskusikan hasil log diagnosa bersama tim di bengkel sekolah?", "a": "Melatih kemampuan analisis bersama dan memperkaya pengalaman menghadapi berbagai variasi kerusakan."}], "hardSkills": [{"q": "Sebutkan fungsi software diagnosa CrystalDiskInfo dan apa arti status 'Caution' atau 'Bad'!", "a": "Membaca data S.M.A.R.T. kesehatan HDD/SSD; status Caution/Bad menandakan ada sektor rusak (bad sector) atau keausan tinggi sehingga disk berisiko mati."}, {"q": "Software apa yang umum digunakan untuk memantau suhu prosesor/VGA dan menguji kestabilan RAM?", "a": "HWMonitor / HWiNFO untuk memantau suhu dan voltase; MemTest86 / Windows Memory Diagnostic untuk menguji error RAM."}, {"q": "Apa fungsi fitur S.M.A.R.T. pada hard disk dan SSD?", "a": "Self-Monitoring, Analysis, and Reporting Technology; sistem pemantauan internal disk untuk mendeteksi dini tanda-tanda kegagalan mekanik/chip."}, {"q": "Bagaimana cara menyusun prompt yang efektif saat berkonsultasi dengan AI tentang masalah komputer?", "a": "Sertakan gejala spesifik, kode error/beep persisnya, spesifikasi singkat, dan perubahan terakhir sebelum error terjadi."}, {"q": "Perintah bawaan Windows di CMD apa yang dipakai untuk mengecek dan memperbaiki kerusakan file sistem yang korup?", "a": "sfc /scannow"}]});
   }
 });
 </script>

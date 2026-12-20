@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -138,18 +137,12 @@
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Genap_Pert_9_proyek-infrastruktur-terintegrasi.html" class="btn se">← Genap Pert. 9: Proyek Terpadu</a>
     <a href="index.html#server" class="btn pr">🏁 Selesai — Kembali ke Portal Utama</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -160,15 +153,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Bagaimana cara mengelola rasa gugup saat menghadapi Uji Kompetensi Keahlian (UKK) praktik di depan penguji?", "a": "Mempersiapkan diri jauh hari dengan latihan rutin, membaca soal dengan tenang, dan mengerjakan langkah demi langkah dari yang paling dasar."}, {"q": "Mengapa kejujuran dan kemandirian selama ujian UKK menjadi nilai karakter utama lulusan SMK?", "a": "Karena di dunia industri nanti, teknisi dinilai dari kemampuan nyata dan integritas pribadinya."}, {"q": "Jika saat ujian UKK terjadi error tak terduga, sikap profesional apa yang sebaiknya ditunjukkan di depan penguji?", "a": "Tetap tenang, membaca pesan error/log, melakukan troubleshooting sistematis tanpa panik."}, {"q": "Mengapa merapikan kembali area kerja dan menutup sesi remote setelah ujian selesai itu penting?", "a": "Menunjukkan kedisiplinan kerja (K3) dan kebiasaan profesional seorang teknisi jaringan."}, {"q": "Setelah lulus UKK, bagaimana sikap belajar berkelanjutan yang harus terus dijaga di bidang IT?", "a": "Terus mengikuti perkembangan teknologi server dan cloud serta rajin mempraktikkan ilmu baru."}], "hardSkills": [{"q": "Tuliskan 5 perintah kunci untuk memverifikasi IP server, DNS, Web Server, Samba, dan Print Server CUPS saat UKK!", "a": "ip a (IP), nslookup smk.local (DNS), curl http://localhost (Web), testparm -s (Samba), dan lpstat -p (Print Server CUPS)."}, {"q": "Jika halaman web tidak bisa dibuka lewat nama domain 'smk.local' namun bisa dibuka lewat IP '192.168.10.1', layanan apa yang bermasalah?", "a": "DNS Server (BIND9)."}, {"q": "Bagaimana langkah cepat mengecek apakah seluruh aturan port firewall sudah sesuai kisi-kisi UKK?", "a": "sudo ufw status"}, {"q": "Sebutkan perbedaan fungsi File Sharing Samba dan Print Server CUPS!", "a": "Samba untuk berbagi folder/file ke Windows, Android, dan Linux; CUPS untuk berbagi satu printer agar bisa dipakai mencetak bersama di jaringan."}, {"q": "Apa yang harus dilakukan jika setelah mengedit file konfigurasi layanan, perubahan belum terlihat saat diuji dari HP?", "a": "Me-restart layanan terkait menggunakan perintah sudo systemctl restart nama_layanan."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Ujian Akhir UKK: Infrastruktur Server SMK",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Pada uji kompetensi, siswa diminta memastikan 1 printer di server bisa dipakai oleh seluruh komputer lab. Layanan yang dikonfigurasi adalah?", "options": ["Print Server (CUPS)", "Mail Server (Postfix)", "DHCP Server", "FTP Server"], "correctIndex": 0, "explanation": "CUPS adalah layanan Print Server standar di Linux."}, {"question": "Agar folder tugas di server Linux bisa diakses langsung oleh Windows dan HP Android, protokol file sharing yang digunakan adalah?", "options": ["Samba (SMB)", "DNS", "SSH", "SMTP"], "correctIndex": 0, "explanation": "Samba kompatibel dengan Windows, Android, dan Linux."}, {"question": "Jika halaman web tidak bisa dibuka lewat nama domain 'smk.local' namun bisa dibuka lewat IP '192.168.10.1', layanan yang bermasalah adalah?", "options": ["DNS Server (BIND9)", "Print Server (CUPS)", "File Server (Samba)", "Backup (tar)"], "correctIndex": 0, "explanation": "DNS bertugas menerjemahkan nama domain ke IP."}, {"question": "Perintah yang digunakan untuk menguji apakah file konfigurasi Samba tidak memiliki kesalahan penulisan adalah?", "options": ["testparm -s", "nginx -t", "free -h", "lsblk"], "correctIndex": 0, "explanation": "testparm memeriksa sintaks smb.conf."}]
-    });
   }
 });
 </script>

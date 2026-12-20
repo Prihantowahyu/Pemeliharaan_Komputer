@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -157,18 +156,12 @@ write_enable=YES</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="Server_Pert_6_konfigurasi-web-server-apache-nginx.html" class="btn se">← Pert. 6: Web Server</a>
     <a href="Server_Pert_8_konfigurasi-mail-server-postfix.html" class="btn pr">Pert. 8: Mail Server →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -179,15 +172,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa kejujuran dan tidak menghapus file milik teman di folder FTP bersama itu sangat penting?", "a": "Karena folder FTP sering dipakai bersama di kelas; menghapus atau mengubah file orang lain merugikan tugas teman."}, {"q": "Bagaimana sikap disiplin keamanan saat mengatur akun akses FTP Server sekolah?", "a": "Selalu mematikan login anonim (anonymous_enable=NO) dan menggunakan password yang aman."}, {"q": "Jika ada teman yang bingung cara menghubungkan aplikasi File Manager HP ke FTP Server, bagaimana sikapmu?", "a": "Membimbing langkah demi langkah mulai dari memasukkan IP, port 21, hingga username dan password."}, {"q": "Mengapa kerapian penamaan file yang diunggah ke FTP Server memudahkan guru menilai tugas?", "a": "File yang diberi nama jelas (misal Nama_Kelas_Tugas.pdf) mudah dicari dan tidak tertukar."}, {"q": "Apa sikap tanggung jawab yang perlu dilakukan sebelum mengunggah file besar ke server sekolah?", "a": "Memastikan ukuran file wajar dan bebas dari virus/malware agar tidak memenuhi disk server."}], "hardSkills": [{"q": "Apa kepanjangan dan fungsi utama dari FTP Server?", "a": "File Transfer Protocol; berfungsi untuk mengunggah (upload) dan mengunduh (download) file antara client/HP dan server."}, {"q": "Berapa nomor port standar yang digunakan oleh layanan FTP?", "a": "Port 21."}, {"q": "Jelaskan fungsi 3 baris pengaturan di /etc/vsftpd.conf: anonymous_enable=NO, local_enable=YES, write_enable=YES!", "a": "anonymous_enable=NO menolak tamu tanpa akun; local_enable=YES mengizinkan user Linux login; write_enable=YES mengizinkan upload file."}, {"q": "Aplikasi apa di HP Android yang bisa dipakai untuk mengakses FTP Server sekolah?", "a": "File Manager jaringan seperti CX File Explorer, Solid Explorer, atau client FTP di Termux."}, {"q": "Tuliskan perintah untuk mengecek apakah layanan vsftpd sedang berjalan aktif di Ubuntu Server!", "a": "sudo systemctl status vsftpd"}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 7: FTP Server (vsftpd)",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Nomor port standar yang digunakan layanan FTP adalah?", "options": ["21", "80", "53", "631"], "correctIndex": 0, "explanation": "FTP menggunakan port 21 untuk perintah kontrol dan koneksi login."}, {"question": "Agar user yang login FTP bisa mengunggah (upload) file ke server, baris di vsftpd.conf yang harus bernilai YES adalah?", "options": ["write_enable=YES", "anonymous_enable=YES", "read_only=YES", "deny_upload=YES"], "correctIndex": 0, "explanation": "write_enable=YES mengizinkan operasi tulis/upload file ke server."}, {"question": "Mengapa 'anonymous_enable=NO' disarankan pada FTP Server sekolah?", "options": ["Agar tidak sembarang orang tanpa akun bisa masuk ke server", "Agar kecepatan internet naik", "Agar server tidak perlu IP Address", "Agar file otomatis terhapus"], "correctIndex": 0, "explanation": "Mematikan login anonim menjaga keamanan data dari akses tanpa izin."}, {"question": "Aplikasi di HP Android yang dapat dipakai untuk mengakses FTP Server sekolah adalah?", "options": ["File Manager jaringan seperti CX File Explorer / Termux", "Kalkulator", "Kamera", "Pemutar Musik"], "correctIndex": 0, "explanation": "CX File Explorer atau client FTP di Android dapat terhubung langsung ke server FTP lewat WiFi."}]
-    });
   }
 });
 </script>

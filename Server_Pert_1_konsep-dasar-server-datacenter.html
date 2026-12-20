@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cbt-anti-cheat.css">
 <link rel="stylesheet" href="server-hp-lab.css">
 <style>
   :root{--bg:#030712;--panel:rgba(11,22,44,.82);--border:rgba(0,240,255,.25);--cyan:#00f0ff;--em:#10b981;--vi:#8b5cf6;--am:#f59e0b;--red:#ef4444;--t1:#f8fafc;--t2:#94a3b8;--t3:#64748b;--fh:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace;--r1:8px;--r2:14px;--r3:20px}
@@ -83,7 +82,7 @@
     <div class="mb"><div class="k">Target Siswa</div><div class="v">SMK TKJ (Mudah & Praktis)</div></div>
     <div class="mb"><div class="k">Alat Praktik</div><div class="v">📱 HP Android / Simulator Web</div></div>
     <div class="mb"><div class="k">Mode Belajar</div><div class="v">Teori + Praktik Langsung</div></div>
-    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + Kuis CBT</div></div>
+    <div class="mb"><div class="k">Evaluasi</div><div class="v">Misi Lab + 10 Essay</div></div>
   </div>
 
   <section class="sc">
@@ -166,18 +165,12 @@ df -h</pre></div>
     <div id="essayLabContainer"></div>
   </section>
 
-  <section class="sc">
-    <h2 class="st"><span class="sn">4</span> Kuis Evaluasi Mandiri (CBT)</h2>
-    <div id="cbtAppArea"></div>
-  </section>
-
   <div class="footer-deck">
     <a href="index.html#server" class="btn se">← Daftar Modul</a>
     <a href="Server_Pert_2_instalasi-linux-server.html" class="btn pr">Pert. 2: Persiapan & Instalasi Server →</a>
   </div>
 </main>
 
-<script src="cbt-anti-cheat.js"></script>
 <script src="server-hp-lab.js"></script>
 <script>
 window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('pFill').style.width=((window.scrollY/h)*100)+'%'});
@@ -188,15 +181,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(window.ServerEssayLab){
     window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Jika kamu menjadi teknisi TKJ di sekolah dan ada guru yang bingung membedakan PC biasa dengan Server, bagaimana cara kamu menjelaskannya dengan bahasa yang sopan dan mudah dipahami?", "a": "Gunakan analogi sederhana seperti warung makan (client memesan, server melayani banyak orang sekaligus 24 jam) dengan tutur kata ramah dan tidak menggurui."}, {"q": "Mengapa sikap teliti dan tanggung jawab sangat penting saat menjaga ruang server agar tetap menyala 24 jam?", "a": "Karena satu kesalahan kecil (seperti mencabut kabel listrik tanpa izin) bisa membuat layanan sekolah untuk ratusan siswa terhenti."}, {"q": "Saat teman kelompokmu kesulitan memahami fungsi File Server dan Print Server saat praktik HP, apa sikap kerja sama yang sebaiknya kamu lakukan?", "a": "Membantu menjelaskan pelan-pelan menggunakan contoh nyata di sekolah dan memberi kesempatan teman mencoba langsung."}, {"q": "Bagaimana sikap profesional seorang siswa SMK ketika menemukan perangkat server di lab dalam kondisi berdebu atau kabelnya berantakan?", "a": "Melaporkan ke guru/kepala lab terlebih dahulu, lalu membersihkan atau merapikan kabel sesuai prosedur K3 tanpa mematikan sistem sembarangan."}, {"q": "Mengapa kejujuran dalam mencatat hasil pengecekan spesifikasi perangkat (RAM/Disk) itu penting bagi seorang teknisi?", "a": "Agar perencanaan upgrade atau perbaikan sekolah didasarkan pada data nyata sehingga tidak merugikan anggaran."}], "hardSkills": [{"q": "Jelaskan perbedaan utama antara komputer Client (PC/HP) dan komputer Server dari segi fungsi dan waktu operasional!", "a": "Client dipakai oleh 1 pengguna dan dimatikan setelah selesai; Server melayani banyak client secara bersamaan dan menyala terus-menerus (24 jam)."}, {"q": "Sebutkan fungsi dari File Server, Print Server, dan Web Server beserta masing-masing 1 contoh penggunaannya di sekolah!", "a": "File Server: berbagi folder tugas/modul; Print Server: berbagi 1 printer untuk banyak PC; Web Server: menyajikan web portal/e-learning sekolah."}, {"q": "Mengapa sistem operasi Server umumnya menggunakan tampilan teks (CLI) dibandingkan tampilan grafis (GUI)?", "a": "Karena mode teks (CLI) jauh lebih ringan memakan RAM/CPU, lebih stabil, dan mudah diremote dari jarak jauh termasuk lewat HP."}, {"q": "Tuliskan perintah Linux (di Ubuntu atau Termux HP) untuk mengecek kapasitas RAM dan sisa ruang penyimpanan disk!", "a": "Cek RAM: free -h; Cek ruang disk: df -h."}, {"q": "Jika sebuah sekolah hanya punya 1 printer di ruang guru namun ada 15 komputer yang perlu mencetak, layanan server apa yang harus disiapkan?", "a": "Print Server (misalnya menggunakan layanan CUPS di Linux Server)."}]});
-  }
-  if(window.CBTEngine){
-    window.CBTEngine.init({
-      containerId:'cbtAppArea',
-      title:"Kuis Pertemuan 1: Pengenalan Server Dasar",
-      subject:'Infrastruktur Server SMK (Praktik HP)',
-      durationMinutes:20,
-      questions:[{"question": "Jika di ruang lab sekolah hanya ada 1 printer tetapi ingin dipakai mencetak oleh 20 komputer sekaligus lewat jaringan, server yang dibutuhkan adalah?", "options": ["Print Server", "Web Server", "Mail Server", "Game Server"], "correctIndex": 0, "explanation": "Print Server bertugas mengelola antrean cetak dan membagikan satu printer ke banyak client dalam jaringan."}, {"question": "Layanan server yang bertugas menyimpan dan membagikan folder/dokumen agar bisa diakses bersama di jaringan disebut?", "options": ["File Server", "Print Server", "DNS Server", "DHCP Server"], "correctIndex": 0, "explanation": "File Server menyediakan ruang penyimpanan terpusat untuk berbagi file."}, {"question": "Saat siswa membuka website portal e-learning sekolah di browser Chrome HP, layanan yang mengirimkan halaman web tersebut adalah?", "options": ["Web Server", "Print Server", "File Server", "FTP Server"], "correctIndex": 0, "explanation": "Web Server melayani permintaan halaman web melalui protokol HTTP/HTTPS."}, {"question": "Perintah Linux yang digunakan untuk melihat kapasitas dan sisa penggunaan RAM secara mudah dibaca (human-readable) adalah?", "options": ["free -h", "df -h", "uname -a", "ls -la"], "correctIndex": 0, "explanation": "free -h menampilkan informasi penggunaan RAM dalam satuan MB/GB."}]
-    });
   }
 });
 </script>

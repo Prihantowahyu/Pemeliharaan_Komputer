@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./cbt-anti-cheat.css">
+<link rel="stylesheet" href="./server-hp-lab.css">
 <style>
   :root {
     --bg-void: #030712;
@@ -498,12 +498,10 @@ function printL7() {
   </section>
 
   <!-- CBT ULANGAN HARIAN & UJIAN PRAKTIK ANTI-CURANG -->
-  <section id="cbt-exam-section">
-    <div class="sec-tag">Evaluasi Mandiri &amp; CBT</div>
-    <h2>Ulangan Harian &amp; Uji Praktik Mandiri (Anti-Cheat CBT)</h2>
-    <p class="sec-desc">Sistem evaluasi interaktif terproteksi anti-kecurangan (Fullscreen Lockdown, Tab-Switch Detection, Acak Soal &amp; Pilihan, Rekap Nilai Otomatis &amp; Cetak Berita Acara Guru).</p>
-    
-    <div id="cbtAppArea"></div>
+  <section class="card reveal" style="background:rgba(11,22,44,0.82);border:1px solid rgba(0,240,255,0.22);border-radius:20px;padding:24px 20px;margin:24px 0;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;color:#f8fafc;">📝 Latihan Essay: 5 Soft Skill &amp; 5 Hard Skill</h2>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:14px;">Kerjakan 5 soal Soft Skill dan 5 soal Hard Skill berikut untuk menguji pemahamanmu. Kunci jawaban dapat dibuka oleh guru menggunakan password.</p>
+    <div id="essayLabContainer"></div>
   </section>
 
   <!-- RUBRIK PENILAIAN GURU -->
@@ -529,18 +527,11 @@ function printL7() {
   </footer>
 </div>
 
-<script src="./cbt-anti-cheat.js"></script>
+<script src="./server-hp-lab.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.CBTEngine) {
-    window.CBTEngine.init({
-      cbtKey: 'gn7',
-      containerId: 'cbtAppArea',
-      title: 'Instalasi Ulang Sistem Operasi &amp; Strategi Pemulihan Darurat',
-      subject: 'Pemeliharaan Komputer & Jaringan',
-      durationMinutes: 30,
-      questions: [{"question": "Aturan baku pencadangan data 'Strategi 3-2-1' mensyaratkan hal apa saja?", "options": ["3 harddisk, 2 komputer, 1 flashdisk", "3 salinan data penting, disimpan pada 2 jenis media penyimpanan fisik berbeda, dengan minimal 1 salinan disimpan di lokasi terpisah/cloud", "Backup dilakukan 3 kali sehari selama 2 minggu untuk 1 file", "3 password berbeda untuk 2 akun"], "correctIndex": 1, "explanation": "Strategi 3-2-1 menjamin nol kehilangan data dengan redundansi media dan isolasi lokasi geografis."}, {"question": "Apa perbedaan fundamental antara proses 'Clean Install' dengan 'In-place Upgrade' pada instalasi sistem operasi Windows?", "options": ["Clean Install mempertahankan seluruh virus lama", "Clean Install memformat seluruh partisi sistem dan menginstal OS fresh tanpa sisa file/registry lama yang bermasalah", "Clean Install hanya membutuhkan waktu 2 menit", "In-place Upgrade menghapus semua data"], "correctIndex": 1, "explanation": "Clean Install membersihkan seluruh tumpukan registry dan file sampah lama, menghasilkan performa sistem operasi yang paling prima."}, {"question": "Jika sistem Windows mengalami kegagalan booting setelah pembaruan driver, fitur pemulihan apa yang dapat mengembalikan konfigurasi sistem tanpa menghapus file dokumen pribadi?", "options": ["Format C:", "System Restore Point (rstrui.exe)", "Fdisk delete all", "Clear CMOS jumper"], "correctIndex": 1, "explanation": "System Restore hanya memulihkan snapshot registry, driver, dan system files. Dokumen di folder User tidak tersentuh sama sekali."}, {"question": "Perintah WinRE (Windows Recovery Environment) apa yang digunakan di Command Prompt untuk memperbaiki dan membangun ulang file Boot Configuration Data (BCD) yang korup?", "options": ["sfc /scannow", "bootrec /rebuildbcd", "diskpart /clean", "ipconfig /flushdns"], "correctIndex": 1, "explanation": "Perintah bootrec /rebuildbcd memindai instalasi Windows dan menulis ulang konfigurasi booting BCD yang hilang."}, {"question": "Kombinasi pengaturan apa di software Rufus yang wajib dipilih saat membuat bootable USB Windows 11 untuk komputer modern dengan firmware UEFI?", "options": ["Partition Scheme: MBR & Target: BIOS (CSM)", "Partition Scheme: GPT & Target: UEFI (non CSM)", "Partition Scheme: Floppy & Target: MS-DOS", "File System: FAT16"], "correctIndex": 1, "explanation": "Windows 11 mewajibkan instalasi berbasis UEFI native yang mensyaratkan skema partisi GPT pada media instalasi."}, {"question": "Fitur pemulihan darurat sistem Windows yang dapat diakses dengan menekan tombol Shift saat mengklik menu Restart disebut?", "options": ["Safe Mode BIOS", "Windows Recovery Environment (WinRE / Advanced Startup)", "Task Manager", "Device Manager"], "correctIndex": 1, "explanation": "Menu Advanced Startup (WinRE) memuat opsi Startup Repair, System Restore, Command Prompt Recovery, dan Startup Settings."}, {"question": "Jenis backup apa yang membuat salinan identik (klon sektor) seluruh partisi Windows beserta aplikasi dan konfigurasinya menjadi satu file image (.vhd)?", "options": ["Copy Paste folder Desktop", "System Image Backup", "Export Bookmark Browser", "Create Shortcut"], "correctIndex": 1, "explanation": "System Image Backup mencadangkan seluruh kondisi drive C: secara bit-by-bit untuk pemulihan instan ke hardware baru."}, {"question": "Urutan instalasi driver hardware pasca clean install Windows yang paling tepat adalah?", "options": ["Driver Audio → Game → Wallpaper", "Chipset Driver Motherboard → Driver Grafis (VGA) → Driver Jaringan (LAN/WiFi) → Driver Audio & Periferal", "Driver Printer → Direct X → Antivirus", "Bebas tanpa urutan"], "correctIndex": 1, "explanation": "Chipset driver harus diinstal pertama kali agar sistem operasi mengenali jalur komunikasi bus controller motherboard dengan benar."}, {"question": "Berapa alokasi kapasitas ruang disk minimum yang direkomendasikan untuk System Protection Restore Point pada drive C:?", "options": ["100 Megabyte", "5% - 10% dari total kapasitas drive (sekitar 10-20 GB)", "90% dari total harddisk", "1 Gigabyte"], "correctIndex": 1, "explanation": "Kapasitas 5-10% cukup untuk menampung 3-5 titik snapshot pemulihan sistem sebelum snapshot terlama ditimpa otomatis."}, {"question": "Bagaimana cara memastikan seluruh driver hardware telah terpasang sempurna tanpa konflik setelah proses instalasi ulang?", "options": ["Melihat tampilan desktop Windows", "Membuka Device Manager (devmgmt.msc) dan memastikan tidak ada tanda seru kuning (warning) atau unknown device", "Mengecek kapasitas RAM di Task Manager", "Membuka browser Google"], "correctIndex": 1, "explanation": "Device Manager menampilkan status seluruh perangkat keras. Tidak adanya tanda seru kuning membuktikan driver terkonfigurasi 100%."}]
-    });
+  if (window.ServerEssayLab) {
+    window.ServerEssayLab.init({"containerId": "essayLabContainer", "password": "230587", "softSkills": [{"q": "Mengapa memilih opsi perbaikan ringan (System Restore / Reset Keep My Files) lebih bijak sebelum memutuskan format total?", "a": "Menghemat waktu dan menjaga data serta sebagian pengaturan pengguna tetap aman."}, {"q": "Bagaimana sikap komunikatif yang baik saat meminta persetujuan pemilik sebelum menjalankan Reset PC?", "a": "Menjelaskan aplikasi apa saja yang mungkin terhapus dan memastikan data penting sudah diamankan."}, {"q": "Mengapa ketenangan dan ketelitian penting saat menggunakan menu Windows Recovery Environment (WinRE)?", "a": "Di menu WinRE terdapat banyak opsi perbaikan (Startup Repair, Uninstall Updates, Command Prompt) yang harus dipilih sesuai gejala."}, {"q": "Apa kebiasaan baik setelah berhasil memulihkan komputer yang sempat gagal booting?", "a": "Membuat Restore Point baru yang sehat sebagai cadangan di masa depan."}, {"q": "Mengapa mencatat penyebab error sebelum melakukan recovery membantu pembelajaran siswa?", "a": "Agar siswa tahu pemicu masalah (misal update gagal atau driver rusak) dan bisa menghindarinya nanti."}], "hardSkills": [{"q": "Jelaskan perbedaan antara opsi 'Keep my files' dan 'Remove everything' pada fitur Reset this PC di Windows!", "a": "Keep my files menginstal ulang Windows sambil mempertahankan file pribadi; Remove everything menghapus semua file pribadi, aplikasi, dan pengaturan seperti baru."}, {"q": "Apa fungsi fitur 'Startup Repair' di menu Troubleshoot Windows Recovery?", "a": "Memperbaiki file booting sistem yang rusak secara otomatis ketika Windows gagal masuk ke desktop."}, {"q": "Bagaimana cara masuk ke Safe Mode pada Windows 10/11 saat sistem tidak bisa masuk ke mode normal?", "a": "Masuk ke WinRE (Shift + Restart atau gagal boot 3x) → Troubleshoot → Advanced options → Startup Settings → Restart → pilih angka 4 (Safe Mode)."}, {"q": "Mengapa Safe Mode sangat membantu saat menghapus driver atau software bermasalah?", "a": "Karena Safe Mode hanya memuat driver dan layanan dasar minimal sehingga aplikasi/driver pengganggu tidak aktif berjalan."}, {"q": "Perintah CMD apa di menu Recovery yang digunakan untuk mengecek integritas disk (bad sector / error file system) pada drive C:?", "a": "chkdsk C: /f /r"}]});
   }
 });
 </script>
